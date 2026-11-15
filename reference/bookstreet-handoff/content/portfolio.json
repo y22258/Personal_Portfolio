@@ -1,0 +1,348 @@
+{
+  "chapters": [
+    {
+      "id": "ch1",
+      "mode": 0,
+      "summary": "臺大機械系。從機構和熱流開始，在自駕電動車專題第一次碰到控制和車上網路。",
+      "title": "濫觴",
+      "years": "2018-2022"
+    },
+    {
+      "id": "ch2",
+      "mode": 1,
+      "summary": "進鴻華先進寫車用中介軟體，在功能安全的規範下做大型軟體。",
+      "title": "成長",
+      "years": "2022 – 2023"
+    },
+    {
+      "id": "ch3",
+      "mode": 2,
+      "summary": "到 Bellwether 做 eVTOL 飛行控制，後來帶飛控團隊，把控制、感測、軟體整合到一台會飛的機器上。",
+      "title": "整合",
+      "years": "2023 – 至今"
+    },
+    {
+      "id": "ch4",
+      "mode": 3,
+      "summary": "下班後自己做的研發。把車用軟體架構的觀念搬到無人機上，從硬體、韌體做到地面站。",
+      "title": "現在",
+      "years": "2026 – 至今"
+    }
+  ],
+  "contact": {
+    "closing": "",
+    "email": "y22258@gmail.com",
+    "github": "",
+    "linkedin": "https://www.linkedin.com/in/po-yen-hung-2773b8251",
+    "phone": "",
+    "resume": "https://docs.google.com/document/d/1bPVDyV_TK9VAwR6BfLsW5Gtl1OuxquZiTBUMx6_QLD0/edit?usp=sharing"
+  },
+  "domains": [
+    {
+      "color": "#D94F3D",
+      "id": "ctrl",
+      "label": "控制"
+    },
+    {
+      "color": "#3E7CB1",
+      "id": "sys",
+      "label": "系統整合"
+    },
+    {
+      "color": "#9B6BB0",
+      "id": "sw",
+      "label": "軟體架構"
+    }
+  ],
+  "interests": [
+    {
+      "chapterId": "ch1",
+      "icon": "book",
+      "id": "in1",
+      "label": "閱讀",
+      "story": ""
+    },
+    {
+      "chapterId": "ch1",
+      "icon": "coffee",
+      "id": "in2",
+      "label": "咖啡",
+      "story": ""
+    },
+    {
+      "chapterId": "ch1",
+      "icon": "dance",
+      "id": "in3",
+      "label": "跳舞",
+      "story": ""
+    },
+    {
+      "chapterId": "ch1",
+      "draft": true,
+      "icon": "gear",
+      "id": "in4",
+      "label": "Maker",
+      "story": "下班後自己動手做：無人機平台、地面站、自動調參 Dongle，從電路板做到 App。"
+    }
+  ],
+  "profile": {
+    "intro": "希望成為能夠找出解法的人，而不是知道解法的人，才能在未知的世界中持續找到前進的方向。",
+    "name": "洪柏彥",
+    "role": "系統整合與控制系統開發工程師",
+    "tagline": "背著興趣，推著書車，在人生的路上不停的交換彼此的經驗。"
+  },
+  "stations": [
+    {
+      "chapterId": "ch1",
+      "domains": [
+        "ctrl",
+        "sys"
+      ],
+      "draft": true,
+      "gave": "《機構與馬達》",
+      "gaveDetail": "光達的安裝機構、CAN bus 架構，以及給 AI 導航用的馬達控制。",
+      "got": "《車子是一個系統》",
+      "gotDetail": "感測、通訊、控制要一起設計，車子才動得起來。",
+      "id": "st1",
+      "media": "",
+      "oneLiner": "幫一台自駕電動車裝上光達、規劃 CAN bus、做馬達控制。",
+      "org": "國立臺灣大學 機械工程學系",
+      "quote": "",
+      "role": "專題成員",
+      "story": "大學的專題。這是我第一次把機構、通訊和控制放在同一台車上。",
+      "themeId": "th1",
+      "title": "XV 自駕電動車",
+      "when": "2018 – 2022"
+    },
+    {
+      "chapterId": "ch1",
+      "domains": [
+        "sys"
+      ],
+      "draft": true,
+      "gave": "《散熱與防護結構》",
+      "gaveDetail": "動力系統的熱管理設計與防護結構；用 AutoCAD、Inventor 出 CAD 與製造圖，支援底盤整合。",
+      "got": "《圖要能被做出來》",
+      "gotDetail": "設計要考慮製造和組裝，不是畫得出來就好。",
+      "id": "st7",
+      "media": "",
+      "oneLiner": "設計電動車動力系統的散熱和防護結構。",
+      "org": "捷能動力 ZEPT（實習）",
+      "quote": "",
+      "role": "機構實習生",
+      "story": "第一次進業界。畫的圖真的會被拿去做出來。",
+      "themeId": "th1",
+      "title": "電動車動力系統熱管理",
+      "when": "2022.02 – 2022.06"
+    },
+    {
+      "chapterId": "ch2",
+      "domains": [
+        "sw",
+        "sys"
+      ],
+      "draft": true,
+      "gave": "《執行管理與通訊管理》",
+      "gaveDetail": "設計 Execution Management 模組與 Communication Management 層（SOME/IP、DDS），在 ISO 26262 下開發。",
+      "got": "《安全是流程》",
+      "gotDetail": "在功能安全的要求下寫軟體：每個設計決定都要能追溯、能驗證。",
+      "id": "st2",
+      "media": "",
+      "oneLiner": "下一代電動車 AUTOSAR Adaptive 中介軟體的核心開發者。",
+      "org": "鴻華先進 Foxtron",
+      "quote": "",
+      "role": "核心開發者",
+      "story": "從機械轉到軟體的第一站，一開始就是車用等級的中介軟體。",
+      "themeId": "th2",
+      "title": "AUTOSAR Adaptive 中介軟體",
+      "when": "2022.05 – 2023.02"
+    },
+    {
+      "chapterId": "ch2",
+      "domains": [
+        "ctrl",
+        "sys"
+      ],
+      "draft": true,
+      "gave": "《充電握手與動力控制》",
+      "gaveDetail": "實作 GB/T、IEC 62196 充電握手與 VCU 動力控制邏輯；帶工程實習生，並建立一項產學合作。",
+      "got": "《把事情教會別人》",
+      "gotDetail": "講得清楚，比自己做得快更難。",
+      "id": "st3",
+      "media": "",
+      "oneLiner": "實作充電握手流程和整車控制器的動力邏輯，也開始帶實習生。",
+      "org": "鴻華先進 Foxtron",
+      "quote": "",
+      "role": "開發者・實習生導師",
+      "story": "這一站除了寫程式，我第一次帶人。",
+      "themeId": "th2",
+      "title": "電動車充電握手與 VCU 控制",
+      "when": "2022.05 – 2023.02"
+    },
+    {
+      "chapterId": "ch3",
+      "demo": "hover",
+      "domains": [
+        "ctrl"
+      ],
+      "draft": true,
+      "gave": "《推力向量控制》",
+      "gaveDetail": "帶領飛控團隊並擔任計畫主持人；完成推力向量控制，以及結合被動升力的穩定巡航；從機身到飛控，設計並製作多旋翼與 VTOL。",
+      "got": "《帶一個團隊飛起來》",
+      "gotDetail": "從自己解問題，變成讓整個團隊能解問題。",
+      "id": "st4",
+      "media": "",
+      "oneLiner": "新構型 eVTOL：在 20° 俯仰／滾轉下穩定懸停，垂直飛行姿態精度 ±1°。",
+      "org": "Bellwether Advanced Mobility Solutions（BAMS）",
+      "quote": "",
+      "role": "飛控團隊負責人",
+      "story": "我在這裡從寫控制器的人，變成帶飛控團隊的人。上面的模擬可以自己試試看：飛控裡要調的就是這四個數字，讓一台推力向量飛行器在風裡穩住有多難。",
+      "themeId": "th3",
+      "title": "推力向量 eVTOL 飛行控制",
+      "when": "2023.02 – 至今"
+    },
+    {
+      "chapterId": "ch3",
+      "domains": [
+        "ctrl",
+        "sys"
+      ],
+      "draft": true,
+      "gave": "《容錯感測融合》",
+      "gaveDetail": "具備備援安全架構的容錯感測融合；用 AI 視覺自主偵測障礙物並即時避障。",
+      "got": "《先想它會怎麼壞》",
+      "gotDetail": "關鍵任務系統的設計，要從失效開始想。",
+      "id": "st5",
+      "media": "",
+      "oneLiner": "感測器壞掉也要飛得穩，看到障礙物要自己閃。",
+      "org": "Bellwether Advanced Mobility Solutions（BAMS）",
+      "quote": "",
+      "role": "飛控團隊負責人",
+      "story": "飛行器不能假設每個零件都正常。",
+      "themeId": "th3",
+      "title": "容錯感測融合與 AI 避障",
+      "when": "2023.02 – 至今"
+    },
+    {
+      "chapterId": "ch4",
+      "domains": [
+        "sw",
+        "sys"
+      ],
+      "draft": true,
+      "gave": "《AUTOSAR 觀念的無人機平台》",
+      "gaveDetail": "研讀 AUTOSAR R25-11 規格後獨立設計：任務電腦上的中介軟體 AAM，加上即時飛控層 ACM（PX4 上的 AUTOSAR Classic 觀念），兩者以認證協定連接。已在 Raspberry Pi 5＋Pixhawk 實機驗證。",
+      "got": "《從規格書蓋出一個平台》",
+      "gotDetail": "沒有現成的程式可以看，只能從規格讀懂每個設計的理由。",
+      "id": "st6",
+      "media": "",
+      "oneLiner": "把手機的模式搬到無人機：App 商店、簽章 OTA、智慧鑰匙。590 個自動測試。",
+      "org": "個人研發",
+      "quote": "",
+      "role": "唯一的架構師與開發者",
+      "story": "AUTOSAR 的平台軟體沒有公開，所以我從規格書自己讀、自己設計。",
+      "themeId": "th4",
+      "title": "軟體定義無人機平台（AAM / ACM）",
+      "when": "2026 – 至今"
+    },
+    {
+      "chapterId": "ch4",
+      "domains": [
+        "sw",
+        "sys"
+      ],
+      "draft": true,
+      "gave": "《地面站與數據鏈》",
+      "gaveDetail": "機上視覺（標記、物件、裂縫偵測）、離線語音指令、跟隨模式；遙測與影像都在實際的無線電鏈路上驗證過。",
+      "got": "《外場不會照計畫走》",
+      "gotDetail": "實際飛過，才知道哪些功能真的用得到。",
+      "id": "st8",
+      "media": "",
+      "oneLiner": "一條遠距無線電，同時傳遙測和兩路影像的自製地面站。",
+      "org": "個人研發",
+      "quote": "",
+      "role": "唯一的設計與開發者",
+      "story": "為推力向量飛行器做的地面站，已經在外場試飛用過。",
+      "themeId": "th4",
+      "title": "地面站與整合數據鏈",
+      "when": "2026 – 至今"
+    },
+    {
+      "chapterId": "ch4",
+      "demo": "hover",
+      "domains": [
+        "ctrl"
+      ],
+      "draft": true,
+      "explain": true,
+      "gave": "《自動調參》",
+      "gaveDetail": "調參的同時建立機身的數位分身；同一個核心支援 PX4 與 ArduPilot。演算法已用實際飛行資料驗證，硬體原型製作中。",
+      "got": "《把經驗做成工具》",
+      "gotDetail": "把自己調參的經驗，變成別人也能用的東西。",
+      "id": "st9",
+      "media": "",
+      "oneLiner": "插上去，就能在飛行中自動調好控制增益，用手機 App 設定。",
+      "org": "個人研發",
+      "quote": "",
+      "role": "硬體、韌體、演算法都自己做",
+      "story": "調 PID 很花時間，所以我把它做成一個插上去就會自己調的裝置。上面的模擬照我實際的流程跑一遍：按「讓我的 Autotune 來」，五個步驟會一步一步亮起來。",
+      "themeId": "th4",
+      "title": "PID 自動調參 Dongle",
+      "when": "2026 – 至今"
+    },
+    {
+      "chapterId": "ch4",
+      "domains": [
+        "sw"
+      ],
+      "draft": true,
+      "gave": "《公司資料留在公司裡》",
+      "gaveDetail": "桌面與 Android；後端自己架設、自己維運。工程知識庫有固定模板與定期複審；每份下載的文件都有追蹤碼與浮水印；還有一個在公司資料上運作的 AI 助理。",
+      "got": "《做給同事用》",
+      "gotDetail": "使用者就坐在旁邊，回饋最直接。",
+      "id": "st10",
+      "media": "",
+      "oneLiner": "把聊天、通話、出勤、薪資、報帳、任務和研發追蹤放進一套自架系統，已被公司採用。",
+      "org": "個人研發",
+      "quote": "",
+      "role": "自行發起・唯一的開發者",
+      "story": "公司需要一套資料留在自己手上的協作工具，我就自己寫了。",
+      "themeId": "th5",
+      "title": "企業溝通與研發協作平台",
+      "when": "2026 – 至今"
+    }
+  ],
+  "themes": [
+    {
+      "chapterId": "ch1",
+      "id": "th1",
+      "summary": "機械系出身，從車子的結構、散熱，一路碰到感測與控制。",
+      "title": "電動車與自駕"
+    },
+    {
+      "chapterId": "ch2",
+      "id": "th2",
+      "summary": "在 ISO 26262 下開發下一代電動車的 AUTOSAR Adaptive 中介軟體。",
+      "title": "車用軟體架構"
+    },
+    {
+      "chapterId": "ch3",
+      "id": "th3",
+      "summary": "帶飛控團隊，讓新構型的 eVTOL 穩定懸停、巡航。",
+      "title": "飛行控制"
+    },
+    {
+      "chapterId": "ch4",
+      "id": "th4",
+      "summary": "一個人做的軟體定義無人機：機上平台、地面站、自動調參。",
+      "title": "無人機平台"
+    },
+    {
+      "chapterId": "ch4",
+      "id": "th5",
+      "summary": "自己發起、自己寫，後來被公司採用的內部協作平台。",
+      "title": "團隊協作工具"
+    }
+  ],
+  "updatedAt": "2026-11-15T07:50:00.000Z"
+}

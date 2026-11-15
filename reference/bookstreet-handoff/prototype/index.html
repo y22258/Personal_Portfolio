@@ -1,0 +1,1685 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body style="margin:0">
+<title>書店街 Kenney 角色版</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+/* Layout: full-window 3D trail running into fog; HUD pinned to the four corners; overlays (intro, shop, catalog) centered. Single deliberate look (warm dusk pixel world, dark UI chrome). */
+:root{
+  --ink:#2B1D2E; --paper:#F4EBDD; --panel:#2B1D2E; --panel-2:#3A2A36; --line:#6B5560; --muted:#C9B8A6;
+  --accent:#2F6E5E; --gold:#F2B33D; --sky:#F6D7B0;
+  --f-display:'DotGothic16','Noto Sans TC',system-ui,sans-serif; --f-body:'Noto Sans TC',system-ui,sans-serif;
+  color-scheme:light;
+}
+html,body{height:100%}
+body{background:var(--sky);color:var(--paper);font-family:var(--f-body);overflow:hidden}
+#stage{position:fixed;inset:0}
+#stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#stage canvas.dragging{cursor:grabbing}
+.hud{position:fixed;z-index:5;pointer-events:none}
+.hud > *{pointer-events:auto}
+.top{top:0;left:0;right:0;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between}
+.brand{background:var(--panel);border:3px solid var(--paper);padding:6px 12px;display:flex;flex-direction:column}
+.brand b{font-family:var(--f-display);font-weight:400;font-size:18px;line-height:1.3}
+.brand span{font-size:12px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{all:unset;cursor:pointer;min-height:40px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;background:var(--panel);color:var(--paper);border:3px solid var(--paper);font-family:var(--f-display);font-size:15px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.35)}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.primary{background:var(--accent)}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.sm{min-height:34px;font-size:13px;padding:0 10px}
+.chip{all:unset;cursor:pointer;min-height:34px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);border:3px solid var(--ink);font-size:13px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--gold)}
+.chip i{width:8px;height:12px;border:2px solid var(--ink);display:inline-block}
+.row2{top:calc(66px + env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:rgba(43,29,46,.82);padding:6px 8px;border:3px solid var(--ink)}
+.group > span{font-family:var(--f-display);font-size:13px;color:var(--muted);margin-right:2px}
+.bl{left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 24px))}
+.card{background:var(--panel);border:3px solid var(--paper);padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.card h3 small{color:var(--gold);font-size:13px}
+.pack{display:flex;gap:6px;flex-wrap:wrap}
+.slot{width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--gold);background:var(--panel-2);position:relative}
+.slot.off{border:2px dashed var(--line);background:transparent}
+.slot em{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--muted);white-space:nowrap}
+.mode{font-size:12px;color:var(--muted)}
+.mode b{color:var(--paper);font-weight:700}
+.br{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.vol{display:flex;align-items:center;gap:6px;background:var(--panel);border:3px solid var(--paper);padding:2px 8px 2px 2px;width:186px;box-sizing:border-box}
+.vol button{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;color:var(--paper);font-size:18px;flex:none}
+.vol button:focus-visible,.vol input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.vol button[aria-pressed="true"]{color:var(--muted);text-decoration:line-through}
+.vol input{flex:1;min-width:0;accent-color:var(--gold);height:28px;margin:0}
+#mini{width:180px;height:180px;border:3px solid var(--paper);background:#CFE0A8;cursor:crosshair;image-rendering:pixelated;display:block}
+.hint{font-size:12px;color:var(--ink);background:rgba(244,235,221,.9);border:2px solid var(--ink);padding:4px 8px;max-width:300px;text-align:right}
+.prompt{left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;align-items:center;width:min(560px,calc(100vw - 24px))}
+.dlg{background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(43,29,46,.6);padding:12px 14px;display:flex;flex-direction:column;gap:6px;width:100%}
+.dlg .k{font-family:var(--f-display);font-size:12px;color:#5A4250}
+.dlg .h{font-family:var(--f-display);font-size:20px;line-height:1.3}
+.dlg p{margin:0;font-size:14px;line-height:1.7;color:#3A2A36}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.dlg .btn{border-color:var(--ink)}
+.tag{position:fixed;z-index:4;transform:translate(-50%,-100%);pointer-events:none;background:var(--panel);color:var(--paper);border:2px solid var(--paper);padding:2px 8px;font-family:var(--f-display);font-size:13px;white-space:nowrap}
+.tag.hi{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+.overlay{position:fixed;inset:0;z-index:20;background:rgba(43,29,46,.55);display:flex;align-items:center;justify-content:center;padding-block:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);width:min(980px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column}
+.sheet header{padding:14px 18px;border-bottom:4px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sheet header .k{font-family:var(--f-display);font-size:13px;color:#5A4250}
+.sheet header h2{margin:2px 0 0;font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.25;text-wrap:balance}
+.sheet .body{padding:18px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px}
+.sheet .foot{border-top:4px solid var(--ink);padding:12px 18px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sheet .btn{border-color:var(--ink)}
+.media{min-height:200px;border:4px dashed #8E7A66;background:#FFF8EC;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:#5A4250;font-size:14px;line-height:1.7}
+.todo{color:#9A5B2E}
+.side{border:3px solid var(--ink);background:#fff;padding:12px;display:flex;gap:12px}
+.side .cov{width:46px;height:62px;flex-shrink:0;border:3px solid var(--ink);box-shadow:inset 7px 0 0 rgba(0,0,0,.25)}
+.side .t{font-family:var(--f-display);font-size:12px;color:#5A4250}
+.side .n{font-weight:700;font-size:16px}
+.side p{margin:2px 0 0;font-size:13px;line-height:1.6;color:#3A2A36;white-space:pre-line}
+.badge{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 8px;border:2px solid #2F6E5E;background:#E4F2EE;color:#22504A;margin-top:4px}
+.quote{background:var(--ink);color:var(--paper);padding:10px 12px;font-size:14px;line-height:1.7}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);padding:2px 8px;font-size:12px;font-weight:700;background:#fff}
+.tags i{width:6px;height:10px;border:2px solid var(--ink);display:inline-block}
+.intro{width:min(820px,100%);text-align:center;align-items:center;padding:28px 22px;gap:14px}
+.intro .role{font-family:var(--f-display);font-size:14px;letter-spacing:.18em;color:#6B4A3A}
+.intro h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(30px,6vw,52px);line-height:1.15;text-wrap:balance}
+.intro .tagline{margin:0;font-size:17px;color:#4A3340;max-width:40ch}
+.intro .me{margin:0;font-size:14px;color:#5A4250;max-width:52ch;line-height:1.7}
+.entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin-top:6px}
+.entry{all:unset;cursor:pointer;text-align:left;border:4px solid var(--ink);padding:14px;display:flex;flex-direction:column;gap:4px;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18)}
+.entry b{font-family:var(--f-display);font-weight:400;font-size:20px}
+.entry span{font-size:13px;line-height:1.6}
+.entry:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cat{padding:18px;display:flex;flex-direction:column;gap:14px}
+.cat-ch{display:flex;flex-direction:column;gap:8px}
+.cat-ch h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:17px;display:flex;align-items:center;gap:8px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.bk{border:3px solid var(--ink);background:#fff;display:flex;flex-direction:column}
+.bk .sp{height:10px;border-bottom:3px solid var(--ink)}
+.bk .in{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex-grow:1}
+.bk .in b{font-family:var(--f-display);font-weight:400;font-size:16px;line-height:1.35}
+.bk .in small{font-size:12px;color:#5A4250}
+.bk .acts{display:flex;border-top:3px solid var(--ink)}
+.bk .acts button{all:unset;cursor:pointer;flex:1;text-align:center;min-height:40px;font-family:var(--f-display);font-size:14px}
+.bk .acts button + button{border-left:3px solid var(--ink);background:var(--accent);color:#fff}
+.bk .acts button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.contact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.contact-list div{border:3px solid var(--ink);background:#fff;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+.contact-list a{color:#2F6E5E;font-weight:700}
+.contact-list div b{display:block;font-family:var(--f-display);font-weight:400;font-size:12px;color:#5A4250}
+.shop-body{grid-template-columns:minmax(200px,0.7fr) minmax(0,1.6fr)!important}
+.shelf{display:flex;flex-direction:column;gap:8px;border-right:3px dashed #C9B8A6;padding-right:16px}
+.shelf-book{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:3px solid var(--ink);background:#fff;padding:8px 10px;min-height:44px}
+.shelf-book[aria-pressed="true"]{background:var(--gold)}
+.shelf-book:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.shelf-book .spn{width:10px;height:34px;border:2px solid var(--ink)}
+.shelf-book b{display:block;font-family:var(--f-display);font-weight:400;font-size:15px;line-height:1.35}
+.shelf-book small{display:block;font-size:12px;color:#5A4250}
+.shelf-book i{font-style:normal;font-size:11px;font-weight:700;color:#22504A;white-space:nowrap}
+.bk-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.bk-list button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0;min-height:28px}
+.bk-list button:hover{text-decoration:underline}
+.bk-list button:focus-visible{outline:2px solid var(--gold)}
+.bk-list .dot{width:8px;height:12px;border:2px solid var(--ink);flex-shrink:0}
+@media (max-width:760px){.shop-body{grid-template-columns:minmax(0,1fr)!important}.shelf{border-right:0;padding-right:0;border-bottom:3px dashed #C9B8A6;padding-bottom:12px}}
+button.slot{cursor:pointer;padding:0;font:inherit;color:inherit}
+button.slot:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pack-grid{padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pk{border:3px solid var(--ink);background:#fff;padding:12px;display:flex;gap:14px;align-items:flex-start}
+.pk canvas{width:128px;height:128px;flex-shrink:0;border:3px solid var(--ink);image-rendering:pixelated;max-width:100%}
+.pk-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pk-text .k{font-family:var(--f-display);font-size:12px;color:#5A4250}
+.pk-text h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:22px}
+.pk-text p{margin:0;font-size:14px;line-height:1.7;color:#3A2A36;white-space:pre-line}
+.pk.later{background:#F7F2EA}
+@media (max-width:760px){.pack-grid{grid-template-columns:minmax(0,1fr)}.pk canvas{width:96px;height:96px}}
+.role{font-size:13px;color:#5A4250}.role b{color:var(--ink);background:#FFF1D1;border:2px solid var(--ink);padding:1px 8px;font-weight:700}
+.hv{border:3px solid var(--ink);background:#fff;padding:10px;display:flex;flex-direction:column;gap:8px}
+.hv-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hv-head b{font-family:var(--f-display);font-weight:400;font-size:17px}.hv-head span{font-size:12px;color:#5A4250}
+.hv canvas{width:100%;height:auto;border:3px solid var(--ink);display:block}
+.hv-row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:center}
+.hv-row label{font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:6px}
+.hv-row output{font-family:var(--f-display);font-weight:400;color:#2F6E5E}
+.hv-row input{width:100%;min-height:28px;accent-color:#2F6E5E}
+.hv-acts{display:flex;gap:8px;flex-wrap:wrap}
+.hv-msg{margin:0;font-size:13px;line-height:1.6;color:#3A2A36;min-height:42px}
+.hv-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:s}
+.hv-steps li{counter-increment:s;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px;padding:6px 8px;border:2px solid #C9B8A6;background:#FBF6EE}
+.hv-steps li::before{content:counter(s);grid-row:1 / span 3;font-family:var(--f-display);font-size:16px;width:26px;height:26px;display:grid;place-items:center;border:2px solid var(--ink);background:#fff}
+.hv-steps li b{font-family:var(--f-display);font-weight:400;font-size:15px}
+.hv-steps li span{grid-column:2;font-size:13px;line-height:1.6;color:#3A2A36}
+.hv-steps li em{grid-column:2;font-style:normal;font-size:13px;font-weight:700;color:#22504A}
+.hv-steps li.on{border-color:var(--ink);background:#FFF1D1}.hv-steps li.on::before{background:var(--gold)}
+.hv-steps li.done{border-color:#2F6E5E}.hv-steps li.done::before{background:#2F6E5E;color:#fff}
+.hv-why{border-top:3px dashed #C9B8A6;padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.hv-why>b{font-family:var(--f-display);font-weight:400;font-size:16px}
+.hv-why ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.65;color:#3A2A36}
+.hv-row{grid-template-columns:150px minmax(0,1fr)!important}
+#hvLamRow{grid-template-columns:230px minmax(0,1fr)!important}
+.hero-pick{width:100%;display:flex;flex-direction:column;gap:8px;align-items:center}
+.hero-pick>span{font-size:13px;color:#5A4250}
+.heroes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%}
+.hero{all:unset;cursor:pointer;border:3px solid var(--ink);background:#fff;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.hero canvas{width:72px;height:72px;image-rendering:pixelated;border:2px solid var(--ink)}
+.hero b{font-family:var(--f-display);font-weight:400;font-size:18px}
+.hero span{font-size:12px;line-height:1.5;color:#3A2A36}
+.hero[aria-pressed="true"]{background:var(--gold);box-shadow:4px 4px 0 var(--ink);transform:translate(-2px,-2px)}
+.hero:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn[aria-disabled="true"]{opacity:.6}
+.pk-text h3 .you{font-family:var(--f-body);font-size:11px;font-weight:700;background:var(--gold);border:2px solid var(--ink);padding:0 6px;margin-left:8px;vertical-align:middle}
+@media (max-width:760px){.heroes{grid-template-columns:repeat(2,minmax(0,1fr))}.hero span{display:none}}
+.overlay.select{background:none;display:block;padding:0;pointer-events:none}
+.overlay.select>*{pointer-events:auto}
+.sel-top{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 32px));text-align:center;background:rgba(244,235,221,.94);color:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:10px 18px;display:flex;flex-direction:column;gap:2px;align-items:center}
+.sel-top .role{font-family:var(--f-display);font-size:12px;letter-spacing:.18em;color:#6B4A3A}
+.sel-top h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(24px,4vw,38px);line-height:1.2}
+.sel-top .tagline{margin:0;font-size:14px;color:#4A3340}
+.sel-arrow{all:unset;cursor:pointer;position:absolute;top:42%;transform:translateY(-50%);width:64px;height:84px;display:grid;place-items:center;font-size:30px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.sel-arrow.l{left:max(calc(50% - 330px),16px)}.sel-arrow.r{right:max(calc(50% - 330px),16px)}
+.sel-arrow:hover{background:var(--gold)}.sel-arrow:active{transform:translateY(calc(-50% + 3px))}
+.sel-arrow:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sel-bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(1080px,calc(100% - 32px));background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.4fr);gap:0}
+.sel-class{padding:14px 18px;border-right:4px solid var(--ink);display:flex;flex-direction:column;gap:6px}
+.sel-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sel-head .k{font-family:var(--f-display);font-size:13px;color:#5A4250}
+.sel-dots{display:flex;gap:6px}.sel-dots i{width:12px;height:12px;border:2px solid var(--ink);background:#fff;display:block}.sel-dots i.on{background:var(--gold)}
+.sel-class h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:34px;line-height:1.15}
+.sel-class p{margin:0;font-size:14px;line-height:1.65;color:#3A2A36}
+.sel-move b{display:inline-block;font-family:var(--f-display);font-weight:400;background:var(--gold);border:2px solid var(--ink);padding:0 8px;margin-right:8px}
+.sel-note{font-size:12px!important;color:#5A4250!important}
+.sel-go{padding:14px 18px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.sel-go .me{margin:0;font-size:13px;line-height:1.65;color:#5A4250}
+.sel-go .entries{margin-top:0}
+body.selecting .hud{display:none}
+@media (max-width:860px){.sel-bottom{grid-template-columns:minmax(0,1fr)}.sel-class{border-right:0;border-bottom:4px solid var(--ink)}.sel-go .me,.sel-note,.sel-top .tagline{display:none}.sel-arrow{top:34%;width:52px;height:64px}.sel-class h2{font-size:26px}.entry span{display:none}}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  .sheet .body{grid-template-columns:minmax(0,1fr)}
+  .entries,.contact-list{grid-template-columns:minmax(0,1fr)}
+  #mini{width:120px;height:120px}
+  .vol{width:126px}
+  .hint{display:none}
+  .row2{top:calc(112px + env(safe-area-inset-top,0px))}
+  .bl .mode{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div id="stage"></div>
+
+<div class="hud top">
+  <div class="brand"><b id="brandName">書店街</b><span id="brandRole"></span></div>
+  <div class="bar">
+    <button type="button" class="btn primary" data-act="tour">▶ 完整旅程</button>
+    <button type="button" class="btn" data-act="free">◆ 自由探索</button>
+    <button type="button" class="btn gold" data-act="catalog">■ 圖書目錄</button>
+  </div>
+</div>
+<div class="hud row2">
+  <div class="group" id="chapters"><span>章節</span></div>
+  <div class="group" id="bookmarks"><span>技能書籤</span></div>
+</div>
+<div class="hud bl">
+  <div class="card">
+    <h3><span>背包・一路陪著我的興趣</span><small id="packName"></small></h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn sm primary" data-act="ability" id="abBtn">空白鍵｜特色動作</button><button type="button" class="btn sm" data-act="pack">打開背包</button><button type="button" class="btn sm" data-act="intro">換角色</button><a class="btn sm" id="plBtn" target="_blank" rel="noopener" style="display:none">♪ 歌單</a></div>
+    <div class="mode" id="heroTxt"></div>
+    <div class="pack" id="pack" style="margin-bottom:16px"></div>
+    <div class="mode">所在：<b id="whereTxt">出發點</b>　腳步：<b id="modeTxt">—</b></div>
+    <div class="mode">背包裡換回的書：<b id="cartTxt">0</b></div>
+  </div>
+</div>
+<div class="hud br">
+  <span class="hint">WASD／方向鍵移動・點地面或小地圖自動前往・拖曳旋轉視角・滾輪縮放・E 進店・空白鍵 特色動作・一直往前走就是未知</span>
+  <canvas id="mini" width="180" height="180" aria-label="小地圖，點擊可前往該位置"></canvas>
+  <div class="vol"><button type="button" id="muteBtn" aria-pressed="false" aria-label="音樂開關" title="音樂開關">♪</button><input type="range" id="volRange" min="0" max="100" value="40" aria-label="音樂音量"></div>
+</div>
+<div class="hud prompt" id="promptBox"></div>
+
+<div class="overlay select" id="introOv">
+  <div class="sel-top">
+    <span class="role" id="introRole"></span>
+    <h1 id="introTitle"></h1>
+    <p class="tagline" id="introTag"></p>
+  </div>
+  <button type="button" class="sel-arrow l" data-act="hero-prev" aria-label="上一個角色">◀</button>
+  <button type="button" class="sel-arrow r" data-act="hero-next" aria-label="下一個角色">▶</button>
+  <div class="sel-bottom" role="dialog" aria-modal="true" aria-labelledby="selName">
+    <div class="sel-class">
+      <div class="sel-head"><span class="k" id="selIdx"></span><div class="sel-dots" id="selDots"></div></div>
+      <h2 id="selName"></h2>
+      <p id="selDesc"></p>
+      <p class="sel-move"><b id="selMove"></b><span id="selMoveDesc"></span></p>
+      <p style="margin:8px 0 0"><a class="btn sm" id="selPl" target="_blank" rel="noopener" style="display:none">♪ 歌單</a></p>
+      <p class="sel-note">四個角色，是我的四個興趣。用 ◀ ▶ 或鍵盤左右鍵切換。</p>
+    </div>
+    <div class="sel-go">
+      <p class="me" id="introMe"></p>
+      <div class="entries">
+      <button type="button" class="entry" data-act="tour" style="background:#2F6E5E;color:#fff"><b>▶ 完整旅程</b><span>從出發點一路走過每一章，聽我說每一段的故事，最後走到已知的盡頭。</span></button>
+      <button type="button" class="entry" data-act="free" style="background:#F4EBDD;color:#2B1D2E"><b>◆ 自由探索</b><span>路上、路外都能走。越往前，地圖越少，最後是一片還沒人走過的霧。</span></button>
+      <button type="button" class="entry" data-act="catalog" style="background:#F2B33D;color:#2B1D2E"><b>■ 圖書目錄</b><span>30 秒看完所有經歷與作品，可以直接傳送到任何一站。</span></button>
+    </div>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="shopOv" hidden></div>
+<div class="overlay" id="catOv" hidden></div>
+<div class="overlay" id="packOv" hidden></div>
+<div id="tags"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="character.js"></script>
+<script>
+(function(){
+/* ================= content (snapshot from 書店街編輯台) ================= */
+const DATA = {"chapters":[{"id":"ch1","mode":0,"summary":"臺大機械系。從機構和熱流開始，在自駕電動車專題第一次碰到控制和車上網路。","title":"濫觴","years":"2018-2022"},{"id":"ch2","mode":1,"summary":"進鴻華先進寫車用中介軟體，在功能安全的規範下做大型軟體。","title":"成長","years":"2022 – 2023"},{"id":"ch3","mode":2,"summary":"到 Bellwether 做 eVTOL 飛行控制，後來帶飛控團隊，把控制、感測、軟體整合到一台會飛的機器上。","title":"整合","years":"2023 – 至今"},{"id":"ch4","mode":3,"summary":"下班後自己做的研發。把車用軟體架構的觀念搬到無人機上，從硬體、韌體做到地面站。","title":"現在","years":"2026 – 至今"}],"contact":{"closing":"","email":"y22258@gmail.com","github":"","linkedin":"https://www.linkedin.com/in/po-yen-hung-2773b8251","phone":"","resume":"https://docs.google.com/document/d/1bPVDyV_TK9VAwR6BfLsW5Gtl1OuxquZiTBUMx6_QLD0/edit?usp=sharing"},"domains":[{"color":"#D94F3D","id":"ctrl","label":"控制"},{"color":"#3E7CB1","id":"sys","label":"系統整合"},{"color":"#9B6BB0","id":"sw","label":"軟體架構"}],"interests":[{"chapterId":"ch1","icon":"book","id":"in1","label":"閱讀","story":""},{"chapterId":"ch1","icon":"coffee","id":"in2","label":"咖啡","story":""},{"chapterId":"ch1","icon":"dance","id":"in3","label":"跳舞","story":""},{"chapterId":"ch1","draft":true,"icon":"gear","id":"in4","label":"Maker","story":"下班後自己動手做：無人機平台、地面站、自動調參 Dongle，從電路板做到 App。"}],"profile":{"intro":"希望成為能夠找出解法的人，而不是知道解法的人，才能在未知的世界中持續找到前進的方向。","name":"洪柏彥","role":"系統整合與控制系統開發工程師","tagline":"背著興趣，推著書車，在人生的路上不停的交換彼此的經驗。"},"stations":[{"chapterId":"ch1","domains":["ctrl","sys"],"draft":true,"gave":"《機構與馬達》","gaveDetail":"光達的安裝機構、CAN bus 架構，以及給 AI 導航用的馬達控制。","got":"《車子是一個系統》","gotDetail":"感測、通訊、控制要一起設計，車子才動得起來。","id":"st1","media":"","oneLiner":"幫一台自駕電動車裝上光達、規劃 CAN bus、做馬達控制。","org":"國立臺灣大學 機械工程學系","quote":"","role":"專題成員","story":"大學的專題。這是我第一次把機構、通訊和控制放在同一台車上。","themeId":"th1","title":"XV 自駕電動車","when":"2018 – 2022"},{"chapterId":"ch1","domains":["sys"],"draft":true,"gave":"《散熱與防護結構》","gaveDetail":"動力系統的熱管理設計與防護結構；用 AutoCAD、Inventor 出 CAD 與製造圖，支援底盤整合。","got":"《圖要能被做出來》","gotDetail":"設計要考慮製造和組裝，不是畫得出來就好。","id":"st7","media":"","oneLiner":"設計電動車動力系統的散熱和防護結構。","org":"捷能動力 ZEPT（實習）","quote":"","role":"機構實習生","story":"第一次進業界。畫的圖真的會被拿去做出來。","themeId":"th1","title":"電動車動力系統熱管理","when":"2022.02 – 2022.06"},{"chapterId":"ch2","domains":["sw","sys"],"draft":true,"gave":"《執行管理與通訊管理》","gaveDetail":"設計 Execution Management 模組與 Communication Management 層（SOME/IP、DDS），在 ISO 26262 下開發。","got":"《安全是流程》","gotDetail":"在功能安全的要求下寫軟體：每個設計決定都要能追溯、能驗證。","id":"st2","media":"","oneLiner":"下一代電動車 AUTOSAR Adaptive 中介軟體的核心開發者。","org":"鴻華先進 Foxtron","quote":"","role":"核心開發者","story":"從機械轉到軟體的第一站，一開始就是車用等級的中介軟體。","themeId":"th2","title":"AUTOSAR Adaptive 中介軟體","when":"2022.05 – 2023.02"},{"chapterId":"ch2","domains":["ctrl","sys"],"draft":true,"gave":"《充電握手與動力控制》","gaveDetail":"實作 GB/T、IEC 62196 充電握手與 VCU 動力控制邏輯；帶工程實習生，並建立一項產學合作。","got":"《把事情教會別人》","gotDetail":"講得清楚，比自己做得快更難。","id":"st3","media":"","oneLiner":"實作充電握手流程和整車控制器的動力邏輯，也開始帶實習生。","org":"鴻華先進 Foxtron","quote":"","role":"開發者・實習生導師","story":"這一站除了寫程式，我第一次帶人。","themeId":"th2","title":"電動車充電握手與 VCU 控制","when":"2022.05 – 2023.02"},{"chapterId":"ch3","demo":"hover","domains":["ctrl"],"draft":true,"gave":"《推力向量控制》","gaveDetail":"帶領飛控團隊並擔任計畫主持人；完成推力向量控制，以及結合被動升力的穩定巡航；從機身到飛控，設計並製作多旋翼與 VTOL。","got":"《帶一個團隊飛起來》","gotDetail":"從自己解問題，變成讓整個團隊能解問題。","id":"st4","media":"","oneLiner":"新構型 eVTOL：在 20° 俯仰／滾轉下穩定懸停，垂直飛行姿態精度 ±1°。","org":"Bellwether Advanced Mobility Solutions（BAMS）","quote":"","role":"飛控團隊負責人","story":"我在這裡從寫控制器的人，變成帶飛控團隊的人。上面的模擬可以自己試試看：飛控裡要調的就是這四個數字，讓一台推力向量飛行器在風裡穩住有多難。","themeId":"th3","title":"推力向量 eVTOL 飛行控制","when":"2023.02 – 至今"},{"chapterId":"ch3","domains":["ctrl","sys"],"draft":true,"gave":"《容錯感測融合》","gaveDetail":"具備備援安全架構的容錯感測融合；用 AI 視覺自主偵測障礙物並即時避障。","got":"《先想它會怎麼壞》","gotDetail":"關鍵任務系統的設計，要從失效開始想。","id":"st5","media":"","oneLiner":"感測器壞掉也要飛得穩，看到障礙物要自己閃。","org":"Bellwether Advanced Mobility Solutions（BAMS）","quote":"","role":"飛控團隊負責人","story":"飛行器不能假設每個零件都正常。","themeId":"th3","title":"容錯感測融合與 AI 避障","when":"2023.02 – 至今"},{"chapterId":"ch4","domains":["sw","sys"],"draft":true,"gave":"《AUTOSAR 觀念的無人機平台》","gaveDetail":"研讀 AUTOSAR R25-11 規格後獨立設計：任務電腦上的中介軟體 AAM，加上即時飛控層 ACM（PX4 上的 AUTOSAR Classic 觀念），兩者以認證協定連接。已在 Raspberry Pi 5＋Pixhawk 實機驗證。","got":"《從規格書蓋出一個平台》","gotDetail":"沒有現成的程式可以看，只能從規格讀懂每個設計的理由。","id":"st6","media":"","oneLiner":"把手機的模式搬到無人機：App 商店、簽章 OTA、智慧鑰匙。590 個自動測試。","org":"個人研發","quote":"","role":"唯一的架構師與開發者","story":"AUTOSAR 的平台軟體沒有公開，所以我從規格書自己讀、自己設計。","themeId":"th4","title":"軟體定義無人機平台（AAM / ACM）","when":"2026 – 至今"},{"chapterId":"ch4","domains":["sw","sys"],"draft":true,"gave":"《地面站與數據鏈》","gaveDetail":"機上視覺（標記、物件、裂縫偵測）、離線語音指令、跟隨模式；遙測與影像都在實際的無線電鏈路上驗證過。","got":"《外場不會照計畫走》","gotDetail":"實際飛過，才知道哪些功能真的用得到。","id":"st8","media":"","oneLiner":"一條遠距無線電，同時傳遙測和兩路影像的自製地面站。","org":"個人研發","quote":"","role":"唯一的設計與開發者","story":"為推力向量飛行器做的地面站，已經在外場試飛用過。","themeId":"th4","title":"地面站與整合數據鏈","when":"2026 – 至今"},{"chapterId":"ch4","demo":"hover","domains":["ctrl"],"draft":true,"explain":true,"gave":"《自動調參》","gaveDetail":"調參的同時建立機身的數位分身；同一個核心支援 PX4 與 ArduPilot。演算法已用實際飛行資料驗證，硬體原型製作中。","got":"《把經驗做成工具》","gotDetail":"把自己調參的經驗，變成別人也能用的東西。","id":"st9","media":"","oneLiner":"插上去，就能在飛行中自動調好控制增益，用手機 App 設定。","org":"個人研發","quote":"","role":"硬體、韌體、演算法都自己做","story":"調 PID 很花時間，所以我把它做成一個插上去就會自己調的裝置。上面的模擬照我實際的流程跑一遍：按「讓我的 Autotune 來」，五個步驟會一步一步亮起來。","themeId":"th4","title":"PID 自動調參 Dongle","when":"2026 – 至今"},{"chapterId":"ch4","domains":["sw"],"draft":true,"gave":"《公司資料留在公司裡》","gaveDetail":"桌面與 Android；後端自己架設、自己維運。工程知識庫有固定模板與定期複審；每份下載的文件都有追蹤碼與浮水印；還有一個在公司資料上運作的 AI 助理。","got":"《做給同事用》","gotDetail":"使用者就坐在旁邊，回饋最直接。","id":"st10","media":"","oneLiner":"把聊天、通話、出勤、薪資、報帳、任務和研發追蹤放進一套自架系統，已被公司採用。","org":"個人研發","quote":"","role":"自行發起・唯一的開發者","story":"公司需要一套資料留在自己手上的協作工具，我就自己寫了。","themeId":"th5","title":"企業溝通與研發協作平台","when":"2026 – 至今"}],"themes":[{"chapterId":"ch1","id":"th1","summary":"機械系出身，從車子的結構、散熱，一路碰到感測與控制。","title":"電動車與自駕"},{"chapterId":"ch2","id":"th2","summary":"在 ISO 26262 下開發下一代電動車的 AUTOSAR Adaptive 中介軟體。","title":"車用軟體架構"},{"chapterId":"ch3","id":"th3","summary":"帶飛控團隊，讓新構型的 eVTOL 穩定懸停、巡航。","title":"飛行控制"},{"chapterId":"ch4","id":"th4","summary":"一個人做的軟體定義無人機：機上平台、地面站、自動調參。","title":"無人機平台"},{"chapterId":"ch4","id":"th5","summary":"自己發起、自己寫，後來被公司採用的內部協作平台。","title":"團隊協作工具"}],"updatedAt":"2026-11-15T07:50:00.000Z"};
+/* ================= constants ================= */
+const CH_COLORS = ['#C9A27E','#7FBCD9','#7EC29A','#F09A88','#B9A0D6','#E8C46A','#9FB8C9','#D6A3B8'];
+const MODES = ['開關式（會晃、會過衝）','閉迴路 PID（平穩）','感測融合（自動避障）','自主導航（點哪去哪）'];
+const PACK_NAMES = ['腰包','書包','大背包','冒險背包'];
+const PAL = {K:'#2B1D2E',R:'#C8553D',r:'#8E3A2A',W:'#F4EBDD',Y:'#F2B33D',d:'#6E4426',g:'#C9D2DC',G:'#5E6B7A',B:'#3E7CB1'};
+const ICONS = {
+  book:["KKKKKKKK","KrRRRRRK","KrRWWRRK","KrRRRRRK","KrRWWWRK","KrRRRRRK","KrRRRRRK","KKKKKKKK"],
+  coffee:["..g.g...","...g....","KKKKKK..","KddddKKK","KWWWWK.K","KWWWWKKK","KWWWWK..",".KKKK..."],
+  shoe:["........",".KKK....",".KWWK...",".KWYWKK.",".KWWWWWK","KRRRRRRK","KKKKKKKK","........"],
+  dance:["..KK....","..KK..K.",".KRRRK..","K.RR....","..RR....",".K..K...","K....K..","........"],
+  gear:["...YY...",".YYYYYY.",".YY..YY.","YY....YY","YY....YY",".YY..YY.",".YYYYYY.","...YY..."],
+  drone:["gg....gg","..K..K..","..KKKK..",".KBBBBK.",".KBBBBK.","..KKKK..","..K..K..","........"],
+  note:["....KKKK","....KYYK","....K..K","....K..K",".KKKK..K","KYYYK.KK","KYYYKKYK",".KKK.KK."],
+  camera:["........",".KKK....","KKKKKKKK","KgggggGK","KgKKKgGK","KgKBKgGK","KgKKKgGK","KKKKKKKK"]
+};
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const has = v => typeof v === 'string' && v.trim().length > 0;
+const todo = (v, t) => has(v) ? esc(v) : '<span class="todo">【待補：' + t + '】</span>';
+
+const linkOr = (v, t, label) => has(v) ? '<a href="'+esc(v)+'" target="_blank" rel="noopener">'+esc(label || v)+'</a>' : todo(v, t);
+const contactRows = c => '<div><b>Email</b>'+todo(c.email,'Email')+'</div>'+(has(c.phone)?'<div><b>電話</b>'+esc(c.phone)+'</div>':'')+'<div><b>LinkedIn</b>'+linkOr(c.linkedin,'LinkedIn','linkedin.com/in/po-yen-hung')+'</div><div><b>履歷</b>'+linkOr(c.resume,'履歷連結','打開履歷（Google 文件）')+'</div>'+(has(c.github)?'<div><b>GitHub</b>'+linkOr(c.github,'GitHub')+'</div>':'');
+const P = DATA.profile, CHS = DATA.chapters, DOMS = DATA.domains;
+const chIdx = id => CHS.findIndex(c => c.id === id);
+const domOf = id => DOMS.find(d => d.id === id) || {label:id, color:'#999'};
+const STATIONS = DATA.stations.slice().sort((a,b) => (chIdx(a.chapterId) - chIdx(b.chapterId)) || (DATA.stations.indexOf(a) - DATA.stations.indexOf(b)));
+const nCh = Math.max(1, CHS.length);
+/* A theme is one shop on the road; its books are the experiences filed under it.
+   An experience with no theme becomes a shop of its own. */
+const THEMES = [];
+CHS.forEach(c => {
+  (DATA.themes || []).filter(t => t.chapterId === c.id).forEach(t => {
+    const books = STATIONS.filter(s => s.themeId === t.id);
+    THEMES.push({id:t.id, chapterId:c.id, title:t.title || '未命名的主題', summary:t.summary || '', books});
+  });
+  STATIONS.filter(s => s.chapterId === c.id && !(DATA.themes || []).some(t => t.id === s.themeId && t.chapterId === c.id))
+    .forEach(s => THEMES.push({id:'solo-' + s.id, chapterId:c.id, title:s.title || '未命名', summary:'', books:[s]}));
+});
+THEMES.forEach(t => { t.doms = [...new Set(t.books.flatMap(b => b.domains))]; });
+const themeOfBook = id => THEMES.find(t => t.books.some(b => b.id === id));
+
+/* The trail: s = distance from the start, heading toward -z. Chapters are settlements along it;
+   past the last chapter the trail runs on into the fog forever. */
+const SEG = CHS.map((c,i) => Math.max(34, 18 + 14 * THEMES.filter(t => chIdx(t.chapterId) === i).length));
+const SEG_START = []; { let a = 10; SEG.forEach((L,i) => { SEG_START[i] = a; a += L; }); }
+const KNOWN_END = SEG_START[nCh-1] + SEG[nCh-1];
+const FRONTIER = KNOWN_END + 14;
+const SIDE_LIMIT = 46;
+const pathX = s => 7 * Math.sin(s / 26) + 3 * Math.sin(s / 9.7 + 1.3);
+const pathSlope = s => (7/26) * Math.cos(s / 26) + (3/9.7) * Math.cos(s / 9.7 + 1.3);
+const sOf = z => -z;
+
+function iconSVG(key, size){
+  const rows = ICONS[key] || ICONS.book; let r = '';
+  rows.forEach((row,y) => { for(let x=0;x<row.length;x++){ const c=row[x]; if(c!=='.') r += '<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+PAL[c]+'"/>'; } });
+  return '<svg viewBox="0 0 8 8" width="'+size+'" height="'+size+'" shape-rendering="crispEdges" aria-hidden="true">'+r+'</svg>';
+}
+
+/* ================= three.js setup ================= */
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const SKY_KNOWN = new THREE.Color('#F6D7B0'), SKY_FOG = new THREE.Color('#C7CCD3');
+scene.background = SKY_KNOWN.clone();
+scene.fog = new THREE.Fog(SKY_KNOWN.clone(), 55, 120);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 260);
+const hemi = new THREE.HemisphereLight('#FFF4E0', '#8E7A66', 0.52); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#FFE6C2', 0.5);
+sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, {left:-36, right:36, top:36, bottom:-36, near:1, far:110});
+scene.add(sun); scene.add(sun.target);
+const ped = new THREE.Group(); scene.add(ped); ped.visible = false; // little stage under the character on the select screen
+const fill = new THREE.DirectionalLight('#FFF4E0', 0); scene.add(fill); scene.add(fill.target); // lights the face on the select screen
+const lantern = new THREE.PointLight('#FFD98A', 0, 16, 1.6); scene.add(lantern);
+
+function resize(){
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+
+const matCache = {};
+const mat = c => matCache[c] || (matCache[c] = new THREE.MeshLambertMaterial({color:c}));
+const boxGeo = new THREE.BoxGeometry(1,1,1);
+const matFCache = {};
+const matF = c => matFCache[c] || (matFCache[c] = new THREE.MeshLambertMaterial({color:c, flatShading:true}));
+function cyl(rt, rb, h, color, x, y, z, parent, seg, material){
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 10), material || matF(color)); m.position.set(x, y + h/2, z);
+  m.castShadow = true; m.receiveShadow = true; (parent || scene).add(m); return m;
+}
+function blob(r, color, x, y, z, parent, sx, sy, sz){
+  const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), matF(color)); m.position.set(x, y, z); m.scale.set(sx || 1, sy || 1, sz || 1); m.rotation.y = x * 1.7 + z * 0.9;
+  m.castShadow = true; m.receiveShadow = true; (parent || scene).add(m); return m;
+}
+function hipRoof(w, d, h, color, y, parent){
+  const geo = new THREE.ConeGeometry(Math.SQRT1_2, h, 4); geo.rotateY(Math.PI / 4);
+  const m = new THREE.Mesh(geo, matF(color)); m.scale.set(w, 1, d); m.position.set(0, y + h/2, 0); m.castShadow = true; (parent || scene).add(m); return m;
+}
+function box(w, h, d, color, x, y, z, parent){
+  const m = new THREE.Mesh(boxGeo, mat(color));
+  m.scale.set(w, h, d); m.position.set(x, y + h/2, z);
+  m.castShadow = true; m.receiveShadow = true;
+  (parent || scene).add(m); return m;
+}
+function shade(hex, f){ const c = new THREE.Color(hex); c.multiplyScalar(f); return '#' + c.getHexString(); }
+function mix(a, b, t){ const c = new THREE.Color(a); c.lerp(new THREE.Color(b), t); return '#' + c.getHexString(); }
+function textTexture(text, bg, fg, w, h){
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  let size = Math.floor(h * 0.56);
+  do { ctx.font = size + 'px DotGothic16, "Noto Sans TC", sans-serif'; size -= 2; } while(ctx.measureText(text).width > w * 0.92 && size > 10);
+  ctx.fillText(text, w/2, h/2 + 2);
+  const t = new THREE.CanvasTexture(cv); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.LinearFilter; return t;
+}
+function signPlane(text, bg, fg, w, h, parent, x, y, z, ry){
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map:textTexture(text, bg, fg, 512, Math.round(512*h/w)), fog:true}));
+  m.position.set(x, y, z); m.rotation.y = ry || 0; (parent || scene).add(m); return m;
+}
+
+/* ================= world ================= */
+const obstacles = []; // {x,z,r}
+const blockers = [];  // {x,z,hw,hd,rot}
+const shops = [];
+const kiosks = {};
+function rnd(seed){ seed = (seed % 2147483646) + 1; return function(){ seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+function chapterAtS(s){ if(s < SEG_START[0]) return -1; if(s >= KNOWN_END) return -2; for(let i = nCh-1; i >= 0; i--) if(s >= SEG_START[i]) return i; return -1; }
+function groundColorAt(s){
+  const ci = chapterAtS(s);
+  if(ci >= 0) return mix('#BFD79A', CH_COLORS[ci % CH_COLORS.length], 0.62);
+  if(ci === -1) return '#C9DBA4';
+  const t = Math.min(1, (s - KNOWN_END) / 120);
+  return mix('#A9BC8E', '#7F8C7A', t);
+}
+
+const CHUNK = 16;
+const chunks = new Map();
+function buildChunk(j){
+  const s0 = j * CHUNK, s1 = s0 + CHUNK, sm = (s0 + s1) / 2;
+  const grp = new THREE.Group(); scene.add(grp);
+  const frontier = s0 >= KNOWN_END;
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(SIDE_LIMIT * 2 + 30, CHUNK + 0.4), mat(groundColorAt(sm)));
+  g.rotation.x = -Math.PI/2; g.position.set(pathX(sm), 0, -sm); g.receiveShadow = true; grp.add(g);
+  const R = rnd(j * 7919 + 13);
+  for(let s = s0; s < s1; s += 2){
+    const fade = frontier ? Math.max(0, 1 - (s - KNOWN_END) / 90) : 1;
+    const x = pathX(s + 1), a = -Math.atan(pathSlope(s + 1));
+    if(fade > 0.05){
+      const seg = box(4 * (0.45 + 0.55 * fade), 0.06, 2.1, frontier ? mix('#B9A88A', groundColorAt(s), 1 - fade) : '#D8C3A0', x, 0, -(s + 1), grp);
+      seg.rotation.y = a; seg.castShadow = false;
+    } else if(R() < 0.35){
+      const st = box(0.9, 0.06, 0.9, '#9A9484', x + (R() - 0.5) * 1.6, 0, -(s + 1), grp); st.castShadow = false;
+    }
+  }
+  const nDecor = frontier ? 9 : 6;
+  for(let k = 0; k < nDecor; k++){
+    const s = s0 + R() * CHUNK, side = R() < 0.5 ? -1 : 1, off = 4 + R() * (SIDE_LIMIT - 6);
+    const x = pathX(s) + side * off, z = -s;
+    if(!frontier && shops.some(sh => Math.hypot(x - sh.pos.x, z - sh.pos.z) < 6)) continue;
+    if(Object.values(kiosks).some(kk => Math.hypot(x - kk.pos.x, z - kk.pos.z) < 5)) continue;
+    const pick = R();
+    if(frontier){
+      if(pick < 0.55) tree(x, z, grp, true); else if(pick < 0.85) rock(x, z, grp, 0.6 + R() * 1.4); else stump(x, z, grp);
+    } else {
+      if(pick < 0.55) tree(x, z, grp, false); else if(pick < 0.8) crate(x, z, grp); else lamp(x, z, grp);
+    }
+  }
+  chunks.set(j, grp);
+}
+function ensureChunks(s){
+  const j0 = Math.floor((s - 140) / CHUNK), j1 = Math.floor((s + 150) / CHUNK);
+  for(let j = Math.max(-2, j0); j <= j1; j++) if(!chunks.has(j)) buildChunk(j);
+  for(const [j, grp] of chunks){
+    if(j < j0 - 2 || j > j1 + 2){
+      scene.remove(grp);
+      const lo = j * CHUNK, hi = lo + CHUNK;
+      for(let i = obstacles.length - 1; i >= 0; i--){ const os = -obstacles[i].z; if(obstacles[i].chunk === j && os >= lo - 1 && os <= hi + 1) obstacles.splice(i, 1); }
+      chunks.delete(j);
+    }
+  }
+}
+function tree(x, z, parent, wild){
+  const h = wild ? 1.7 : 1.3, c1 = wild ? '#5E8A55' : '#6FA35A', c2 = wild ? '#729E64' : '#86B86C';
+  cyl(0.16, 0.26, h, '#7A5236', x, 0, z, parent, 7);
+  if((Math.round(x * 3 + z * 5) & 1) && !wild){ blob(1.15, c1, x, h + 0.75, z, parent, 1, 0.95, 1); blob(0.7, c2, x + 0.25, h + 1.75, z - 0.1, parent); }
+  else { const k1 = new THREE.Mesh(new THREE.ConeGeometry(1.15, 1.7, 7), matF(c1)); k1.position.set(x, h + 0.7, z); const k2 = new THREE.Mesh(new THREE.ConeGeometry(0.85, 1.4, 7), matF(c2)); k2.position.set(x, h + 1.7, z); [k1,k2].forEach(k => { k.castShadow = true; (parent || scene).add(k); }); }
+  obstacles.push({x, z, r:0.9, chunk:Math.floor(-z / CHUNK)});
+}
+function rock(x, z, parent, s){ blob(s * 0.62, '#8F8C84', x, s * 0.3, z, parent, 1.1, 0.75, 0.9); blob(s * 0.36, '#A7A39A', x + s * 0.4, s * 0.2, z + s * 0.2, parent, 1, 0.8, 1); obstacles.push({x, z, r:s * 0.6, chunk:Math.floor(-z / CHUNK)}); }
+function stump(x, z, parent){ cyl(0.34, 0.42, 0.5, '#6E4426', x, 0, z, parent, 8); cyl(0.3, 0.3, 0.03, '#C9A27E', x, 0.5, z, parent, 8); obstacles.push({x, z, r:0.5, chunk:Math.floor(-z / CHUNK)}); }
+function crate(x, z, parent){ box(0.9, 0.9, 0.9, '#C98A3E', x, 0, z, parent); box(0.96, 0.1, 0.96, '#8E5A26', x, 0, z, parent); box(0.96, 0.1, 0.96, '#8E5A26', x, 0.8, z, parent); box(0.12, 0.9, 0.94, '#A8702E', x, 0, z, parent); obstacles.push({x, z, r:0.65, chunk:Math.floor(-z / CHUNK)}); }
+function lamp(x, z, parent){ cyl(0.08, 0.14, 3, '#2B1D2E', x, 0, z, parent, 6); cyl(0.3, 0.2, 0.12, '#2B1D2E', x, 3.36, z, parent, 6); const gl = new THREE.Mesh(new THREE.IcosahedronGeometry(0.26, 0), new THREE.MeshBasicMaterial({color:'#FFD98A'})); gl.position.set(x, 3.18, z); (parent || scene).add(gl); obstacles.push({x, z, r:0.3, chunk:Math.floor(-z / CHUNK)}); }
+
+const gates = [];
+function gateAt(s, label, color, ruined){
+  const x = pathX(s), a = -Math.atan(pathSlope(s));
+  const g = new THREE.Group(); g.position.set(x, 0, -s); g.rotation.y = a; scene.add(g);
+  box(0.5, 4, 0.5, '#2B1D2E', -3, 0, 0, g); box(0.5, ruined ? 2.2 : 4, 0.5, '#2B1D2E', 3, 0, 0, g);
+  if(!ruined) box(6.6, 1.2, 0.5, '#2B1D2E', 0, 4, 0, g); else { const b = box(3.8, 0.9, 0.5, '#2B1D2E', -1.3, 3.6, 0, g); b.rotation.z = -0.12; }
+  if(label){ signPlane(label, color, '#2B1D2E', ruined ? 3.4 : 6.2, 1.0, g, ruined ? -1.3 : 0, ruined ? 4.05 : 4.6, 0.27, 0); signPlane(label, color, '#2B1D2E', ruined ? 3.4 : 6.2, 1.0, g, ruined ? -1.3 : 0, ruined ? 4.05 : 4.6, -0.27, Math.PI); }
+  [-3, 3].forEach(o => obstacles.push({x: x + Math.cos(a) * o, z: -s - Math.sin(a) * o, r:0.5}));
+  g.traverse(o => { if(o.isMesh){ o.material = o.material.clone(); o.material.transparent = true; o.castShadow = false; } });
+  gates.push({g, x, z:-s, op:1});
+}
+
+function buildShop(th, k, nInCh){
+  const i = chIdx(th.chapterId); const col = CH_COLORS[Math.max(0,i) % CH_COLORS.length];
+  const s = SEG_START[i] + 9 + (SEG[i] - 14) * ((k + 0.5) / nInCh);
+  const side = k % 2 ? 1 : -1;
+  const nb = th.books.length;
+  const W = 4.6 + Math.min(4, Math.max(0, nb - 1)) * 0.9, H = 3.2 + Math.min(3, nb - 1) * 0.5, D = 3.6;
+  const p = {x: pathX(s) + side * (8 + D/2), z: -s};
+  const g = new THREE.Group(); g.position.set(p.x, 0, p.z);
+  const ry = -side * Math.PI / 2; g.rotation.y = ry; scene.add(g);
+  const st = {title: th.title, domains: th.doms};
+  box(W, H, D, col, 0, 0, 0, g);
+  box(W + 0.4, 0.4, D + 0.4, '#2B1D2E', 0, H, 0, g);
+  hipRoof(W + 0.5, D + 0.5, 1.5, shade(col, 0.62), H + 0.4, g); box(0.4, 0.9, 0.4, shade(col, 0.45), W * 0.28, H + 0.7, -D * 0.2, g);
+  for(let a = 0; a < 5; a++) box(W/5, 0.25, 1.0, a % 2 ? '#F4EBDD' : shade(col, 0.6), -W/2 + W/10 + a*W/5, H - 0.9, D/2 + 0.45, g);
+  box(1.1, 1.9, 0.12, '#2B1D2E', W/2 - 0.85, 0, D/2 + 0.02, g);
+  const winW = W - 2.2; box(winW, 1.1, 0.12, '#FFF1DE', -W/2 + 0.4 + winW/2, 0.85, D/2 + 0.02, g);
+  th.books.forEach((b,j) => { const c = b.domains[0] ? domOf(b.domains[0]).color : '#C9B8A6'; box(0.26, 0.55 + (j % 2) * 0.12, 0.1, c, -W/2 + 0.65 + j * 0.36, 0.95, D/2 + 0.1, g); });
+  signPlane(st.title || '未命名的主題', '#2B1D2E', '#F4EBDD', W - 0.2, 0.7, g, 0, H - 0.35, D/2 + 0.07, 0);
+  const beacon = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 14, 8, 1, true), new THREE.MeshBasicMaterial({color:'#F2B33D', transparent:true, opacity:0.35, depthWrite:false}));
+  beacon.position.set(0, H + 7.5, 0); beacon.visible = false; g.add(beacon);
+  const app = {x: p.x - side * (D/2 + 1.6), z: p.z};
+  blockers.push({x:p.x, z:p.z, hw:W/2 + 0.2, hd:D/2 + 0.2, rot:ry});
+  shops.push({th, id:th.id, group:g, pos:p, approach:app, s, chapter:i, beacon, color:col, top:new THREE.Vector3(p.x, H + 2.4, p.z)});
+}
+
+function buildKiosk(key, label, color, s, side){
+  const x = pathX(s) + side * 6.5, z = -s, facing = -side * Math.PI / 2;
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = facing; scene.add(g);
+  box(3, 2.4, 2, color, 0, 0, 0, g); box(3.4, 0.3, 2.4, '#2B1D2E', 0, 2.4, 0, g); hipRoof(3.5, 2.5, 1.0, shade(color, 0.6), 2.7, g);
+  signPlane(label, '#2B1D2E', '#F4EBDD', 2.8, 0.6, g, 0, 2.0, 1.02, 0);
+  box(0.9, 1.5, 0.1, '#2B1D2E', 0, 0, 1.02, g);
+  blockers.push({x, z, hw:1.7, hd:1.2, rot:facing});
+  kiosks[key] = {pos:{x,z}, approach:{x: x - side * 2.4, z}, label, top:new THREE.Vector3(x, 3.6, z)};
+}
+
+function buildStart(){
+  const x0 = pathX(0);
+  const plaza = new THREE.Mesh(new THREE.CircleGeometry(7, 24), mat('#E8D9C0'));
+  plaza.rotation.x = -Math.PI/2; plaza.position.set(x0, 0.05, -2); plaza.receiveShadow = true; scene.add(plaza);
+  const post = new THREE.Group(); post.position.set(x0 + 3.2, 0, 2.5); scene.add(post);
+  box(0.35, 2.6, 0.35, '#6E4426', 0, 0, 0, post);
+  signPlane('出發點', '#F4EBDD', '#2B1D2E', 2.2, 0.6, post, 0, 2.3, 0.2, 0);
+  obstacles.push({x: x0 + 3.2, z: 2.5, r:0.4});
+  // behind the start there is nothing: a low hedge closes it off
+  for(let x = -SIDE_LIMIT; x <= SIDE_LIMIT; x += 1.6) box(1.6, 0.9, 0.9, '#6FA35A', x0 + x, 0, 8, scene);
+}
+
+/* ================= playable characters: each interest is a hero with one signature move ================= */
+const HERO_DEF = {
+  book:   {shirt:'#2F6E5E', move:'翻書',     cd:8,   desc:'翻開書，遠處每間店在講什麼都看得到。', doing:'書攤開拿在手上，邊走邊讀，讀完一頁翻一頁。', playlist:'https://open.spotify.com/playlist/37i9dQZF1DX5qwHeIGQ14o'},
+  coffee: {shirt:'#7A4A2A', move:'沖一杯',   cd:8,   desc:'手沖一杯喝下去，衝刺幾秒。', doing:'卡其色圍裙，細嘴壺不離手，走到哪沖到哪。', playlist:'https://open.spotify.com/playlist/37i9dQZF1DWTr1aQUUVrXx'},
+  dance:  {shirt:'#9B6BB0', move:'跳一段',   cd:1.6, desc:'跳起來越過路上的障礙，落地鎖住，附近的店會跟著亮。', doing:'跳 Locking：轉手、鎖住、指出去，每一拍都停得乾淨。', playlist:'https://open.spotify.com/playlist/1PJafYDr8PayrvF38Na8Hn'},
+  gear:   {shirt:'#D9822B', move:'做一盞燈', cd:1.5, desc:'在腳邊做一盞燈留下來。走進迷霧時，可以一路留下路標。', doing:'一手麵包板、一手烙鐵，板子上插滿線，身邊跟著自己做的小無人機。', playlist:'https://open.spotify.com/playlist/67rpmdQUzd7YjPH6zQXb2z'}
+};
+const HEROES = DATA.interests.filter(it => HERO_DEF[it.icon]).map(it => Object.assign({key:it.icon, label:it.label || ''}, HERO_DEF[it.icon]));
+const hero = {key:(HEROES[0] || {key:'book'}).key, orbit:[], drone:null, rotors:[], fx:null, cdUntil:0, boostUntil:0, revealUntil:0, jump:0, spin:0, idleT:0, lanterns:[]};
+const heroDef = () => HEROES.find(h => h.key === hero.key) || Object.assign({key:'book', label:''}, HERO_DEF.book);
+
+// small pooled particles (steam, pages, notes, sparks)
+const parts = [];
+for(let i = 0; i < 28; i++){ const m = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({color:'#fff', transparent:true})); m.visible = false; scene.add(m); parts.push({m, life:0, max:1, vx:0, vy:0, vz:0, spin:0}); }
+function spawn(color, x, y, z, vx, vy, vz, life, size){
+  const p = parts.find(q => q.life <= 0) || parts[0];
+  p.m.material.color.set(color); p.m.scale.set(size, size, size * 0.4); p.m.position.set(x, y, z); p.m.visible = true;
+  p.vx = vx; p.vy = vy; p.vz = vz; p.life = p.max = life; p.spin = (Math.random() - 0.5) * 8;
+}
+function tickParts(dt){
+  parts.forEach(p => { if(p.life <= 0) return; p.life -= dt; if(p.life <= 0){ p.m.visible = false; return; }
+    p.m.position.x += p.vx * dt; p.m.position.y += p.vy * dt; p.m.position.z += p.vz * dt; p.m.rotation.y += p.spin * dt; p.m.rotation.x += p.spin * 0.6 * dt; p.m.material.opacity = Math.min(1, p.life / p.max * 1.6); });
+}
+function heroParts(level, shirt){ // arms, props and a signature companion that grows with the chapter
+  const b = player.body, k = hero.key;
+  const armF = x => box(0.22, 0.22, 0.7, shirt, x, 1.1, 0.35, b), armD = x => box(0.22, 0.75, 0.22, shirt, x, 0.72, 0, b), armU = x => { const m = box(0.22, 0.75, 0.22, shirt, x * 1.25, 1.3, 0, b); m.rotation.z = -x * 0.9; return m; };
+  hero.orbit = []; hero.drone = null; hero.rotors = []; hero.openBook = hero.cup = hero.tool = null;
+  if(k === 'book'){ // reads while walking; the stack in the arms gets taller every chapter
+    armF(0.55); armF(-0.55);
+    const cs = ['#C8553D','#3E7CB1','#E8B64C','#5A9E6F'];
+    for(let i = 0; i < level; i++) box(0.62 - i * 0.04, 0.15, 0.46, cs[i], (i % 2 ? 0.03 : -0.03), 1.21 + i * 0.16, 0.66, b);
+    const open = box(0.7, 0.05, 0.4, '#F4EBDD', 0, 1.23 + level * 0.16, 0.66, b); open.rotation.x = -0.35; hero.openBook = open;
+  }
+  if(k === 'coffee'){ // carries a tray; one more cup per chapter
+    armF(0.55); armD(-0.55); box(0.95, 0.12, 0.6, '#4A2E22', 0, 1.2, 0.02, b); box(0.5, 0.5, 0.06, '#4A2E22', 0, 0.75, 0.29, b);
+    { const c = new THREE.Group(); box(0.22, 0.26, 0.22, '#F4EBDD', 0, 0, 0, c); box(0.16, 0.04, 0.16, '#6E4426', 0, 0.26, 0, c); b.add(c); hero.cup = c; }
+    box(0.9, 0.05, 0.6, '#6E4426', 0.35, 1.22, 0.78, b);
+    for(let i = 0; i < level; i++){ const cx = 0.08 + (i % 2) * 0.5, cz = 0.64 + Math.floor(i / 2) * 0.28; box(0.2, 0.24, 0.2, '#F4EBDD', cx, 1.27, cz, b); box(0.14, 0.04, 0.14, '#6E4426', cx, 1.5, cz, b); }
+  }
+  if(k === 'dance'){ // free hands, headphones; one more note circling overhead per chapter
+    armU(0.55); armD(-0.55);
+    box(0.86, 0.1, 0.16, '#2B1D2E', 0, 2.38, 0, b); box(0.14, 0.34, 0.3, '#F2B33D', 0.42, 1.78, 0, b); box(0.14, 0.34, 0.3, '#F2B33D', -0.42, 1.78, 0, b);
+    box(0.4, 0.14, 0.44, '#F4EBDD', -0.2, 0, 0.04, b); box(0.4, 0.14, 0.44, '#F4EBDD', 0.2, 0, 0.04, b);
+    for(let i = 0; i < level; i++){ const n = new THREE.Group(); box(0.2, 0.16, 0.08, NOTE_COLS[i], 0, 0, 0, n); box(0.05, 0.36, 0.05, '#2B1D2E', 0.08, 0.1, 0, n); b.add(n); hero.orbit.push(n); }
+  }
+  if(k === 'gear'){ // tools in hand; a little drone he built follows along and gets more complete every chapter
+    armF(0.55); armD(-0.55);
+    box(0.78, 0.16, 0.12, '#2B1D2E', 0, 2.18, 0.34, b); box(0.24, 0.2, 0.1, '#7FBCD9', 0.2, 2.16, 0.4, b); box(0.24, 0.2, 0.1, '#7FBCD9', -0.2, 2.16, 0.4, b);
+    { const tl = new THREE.Group(); tl.position.set(0.55, 1.15, 0.74); box(0.1, 0.5, 0.1, '#8B93A3', 0, 0, 0, tl); box(0.26, 0.14, 0.1, '#8B93A3', 0, 0.47, 0, tl); b.add(tl); hero.tool = tl; }
+    box(0.95, 0.16, 0.6, '#6E4426', 0, 0.72, 0.02, b);
+    const d = new THREE.Group(); player.group.add(d); hero.drone = d;
+    box(0.5, 0.16, 0.5, '#2B1D2E', 0, 0, 0, d); box(1.2, 0.06, 0.1, '#5E6B7A', 0, 0.05, 0, d); box(0.1, 0.06, 1.2, '#5E6B7A', 0, 0.05, 0, d);
+    if(level >= 2) [[0.6,0],[-0.6,0],[0,0.6],[0,-0.6]].forEach(([x,z]) => { const r = box(0.5, 0.03, 0.08, '#C9D2DC', x, 0.14, z, d); hero.rotors.push(r); });
+    if(level >= 3) box(0.2, 0.18, 0.2, '#3E7CB1', 0, -0.18, 0.2, d);
+    if(level >= 4) box(0.14, 0.14, 0.14, '#FFE08A', 0, -0.16, -0.2, d);
+  }
+}
+function placeLantern(){
+  const x = player.x + Math.sin(player.heading + 1.2) * 1.6, z = player.z + Math.cos(player.heading + 1.2) * 1.6;
+  const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+  cyl(0.07, 0.11, 1.5, '#6E4426', 0, 0, 0, g, 6);
+  const glow = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 0), new THREE.MeshBasicMaterial({color:'#FFE08A', fog:false})); glow.position.set(0, 1.75, 0); g.add(glow);
+  const halo = new THREE.Mesh(new THREE.CircleGeometry(2.6, 20), new THREE.MeshBasicMaterial({color:'#FFE08A', transparent:true, opacity:0.22, fog:false, depthWrite:false})); halo.rotation.x = -Math.PI/2; halo.position.y = 0.08; g.add(halo);
+  hero.lanterns.push({g, x, z}); if(hero.lanterns.length > 40){ const old = hero.lanterns.shift(); scene.remove(old.g); }
+  for(let i = 0; i < 8; i++) spawn(i % 2 ? '#FFE08A' : '#F2B33D', x, 1.6, z, (Math.random()-0.5)*3, 1 + Math.random()*2.5, (Math.random()-0.5)*3, 0.6, 0.14);
+  markExplored(x, z, 3);
+}
+function heroMove(){
+  if(anyOv() || player.t < hero.cdUntil) return;
+  const d = heroDef(); hero.cdUntil = player.t + d.cd; hero.fx = {type:hero.key, t:0};
+  const fx = Math.sin(player.heading), fz = Math.cos(player.heading);
+  if(hero.key === 'book'){ hero.revealUntil = player.t + 6; markExplored(player.x, player.z, 11); for(let i = 0; i < 10; i++) spawn('#F4EBDD', player.x + fx, 1.6, player.z + fz, (Math.random()-0.5)*5, 1.5 + Math.random()*2, (Math.random()-0.5)*5, 1.1, 0.28); }
+  if(hero.key === 'coffee'){ hero.boostUntil = player.t + 4; if(KM.brew) KM.brew.until = player.t + 1.6; }
+  if(hero.key === 'dance'){ hero.jump = 1; shops.forEach(sh => { if(Math.hypot(player.x - sh.pos.x, player.z - sh.pos.z) < 11) sh.cheer = player.t + 2.2; }); }
+  if(hero.key === 'gear'){ placeLantern(); }
+  ui.lastPrompt = null;
+}
+const NOTE_COLS = ['#D94F3D','#3E7CB1','#F2B33D','#9B6BB0','#5A9E6F'];
+function tickHero(dt, sp){
+  tickParts(dt);
+  const t = player.t; let jumpY = 0, spin = 0;
+  if(hero.fx){ hero.fx.t += dt; if(hero.fx.t > 1.1) hero.fx = null; }
+  if(hero.key === 'dance'){
+    if(hero.jump > 0){ hero.jump -= dt / 1.0; const k = 1 - Math.max(0, hero.jump); jumpY = Math.sin(k * Math.PI) * ($('introOv').hidden ? 1.7 : 0.7); spin = k * Math.PI * 2; if(Math.random() < 0.5) spawn(NOTE_COLS[Math.floor(Math.random()*5)], player.x, 1 + jumpY, player.z, (Math.random()-0.5)*4, 2, (Math.random()-0.5)*4, 0.7, 0.2); }
+    else if(sp > 1){ jumpY = Math.abs(Math.sin(t * 7)) * 0.22; spin = Math.sin(t * 7) * 0.18; }
+    else { spin = Math.sin(t * 3.5) * 0.35; jumpY = Math.abs(Math.sin(t * 3.5)) * 0.1; }
+  }
+  if(hero.key === 'coffee'){
+    const boosting = t < hero.boostUntil;
+    if(Math.random() < (boosting ? 0.6 : 0.05)) spawn(boosting ? '#FFFFFF' : '#E8E0D6', player.x + Math.sin(player.heading + 0.5) * 0.9 - (boosting ? player.vx * 0.12 : 0), boosting ? 0.5 : 1.7, player.z + Math.cos(player.heading + 0.5) * 0.9 - (boosting ? player.vz * 0.12 : 0), 0, boosting ? 0.6 : 0.9, 0, boosting ? 0.5 : 1.1, boosting ? 0.26 : 0.14);
+  }
+  if(hero.key === 'gear' && hero.fx && hero.fx.t < 0.5) spin = Math.sin(hero.fx.t * 30) * 0.15;
+  if(hero.key === 'book' && t < hero.revealUntil && Math.random() < 0.08) spawn('#F4EBDD', player.x + (Math.random()-0.5)*2, 2.4, player.z + (Math.random()-0.5)*2, 0, 0.8, 0, 0.9, 0.16);
+  shops.forEach(sh => { if(sh.cheer && sh.cheer > t){ sh.group.position.y = Math.abs(Math.sin(t * 9)) * 0.18; sh.beacon.visible = true; sh.beacon.material.color.set(NOTE_COLS[Math.floor(t * 6) % 5]); } else if(sh.cheer){ sh.cheer = 0; sh.group.position.y = 0; sh.beacon.visible = !!(ui.bm && sh.th.doms.includes(ui.bm)); if(sh.beacon.visible) sh.beacon.material.color.set(domOf(ui.bm).color); } });
+  // each character keeps doing its thing: always on the select screen, and in the world after standing still for a moment
+  hero.idleT = sp < 0.3 ? (hero.idleT || 0) + dt : 0;
+  const choosing = !$('introOv').hidden, perform = choosing || hero.idleT > 2;
+  const fxs = Math.sin(player.heading), fzs = Math.cos(player.heading);
+  if(KM.ready){ tickModel(dt, sp, perform); if(hero.key === 'dance' && hero.jump <= 0){ if(sp <= 1){ jumpY = KM.dY || 0; spin = KM.dYaw || 0; } else { spin = 0; jumpY = Math.abs(Math.sin(t * 7)) * 0.12; } } }
+  if(player.body) player.body.rotation.x = (perform && hero.key === 'book' && !KM.ready) ? 0.1 : 0;
+  if(hero.openBook){ hero.openBook.rotation.x = -0.35 + (perform ? Math.sin(t * 2.4) * 0.2 : 0); if(perform && Math.random() < 0.02) spawn('#F4EBDD', player.x + fxs * 0.7, 1.9, player.z + fzs * 0.7, (Math.random()-0.5)*1.5, 1.2, (Math.random()-0.5)*1.5, 0.9, 0.16); }
+  if(hero.cup){ const ph = (t % 3.4) / 3.4, lift = perform && ph < 0.55 ? Math.sin(ph / 0.55 * Math.PI) : 0; hero.cup.position.set(-0.55 + 0.32 * lift, 0.5 + 1.2 * lift, 0.12 + 0.3 * lift); hero.cup.rotation.x = -0.5 * lift; if(perform && Math.random() < 0.12) spawn('#FFFFFF', player.x + fxs * 0.8 + fzs * 0.3, 1.6, player.z + fzs * 0.8 - fxs * 0.3, 0, 0.7, 0, 1.0, 0.12); }
+  if(hero.tool){ hero.tool.rotation.z = perform ? Math.sin(t * 9) * 0.55 : 0; if(perform && Math.random() < 0.18) spawn(Math.random() < 0.5 ? '#FFE08A' : '#F2B33D', player.x + fxs * 0.9 + fzs * 0.5, 1.5, player.z + fzs * 0.9 - fxs * 0.5, (Math.random()-0.5)*3, 1 + Math.random()*2, (Math.random()-0.5)*3, 0.4, 0.09); }
+  if(hero.key === 'dance' && !KM.ready && choosing && hero.jump <= 0 && t - (hero.lastAuto || 0) > 2.6){ hero.jump = 1; hero.lastAuto = t; }
+  (hero.orbit || []).forEach((n, i) => { const a = t * 2.2 + i * Math.PI * 2 / hero.orbit.length; n.position.set(Math.cos(a) * 0.95, 2.75 + Math.sin(t * 4 + i) * 0.12, Math.sin(a) * 0.95); n.rotation.y = -a; });
+  if(hero.drone){ hero.drone.position.set(-1.25, 2.5 + Math.sin(t * 2.4) * 0.14 - jumpY, 0.5 + Math.sin(t * 1.3) * 0.15); hero.drone.rotation.z = Math.sin(t * 1.7) * 0.08; hero.rotors.forEach(r => { r.rotation.y = t * 30; }); }
+  const ab = $('abBtn'); if(ab){ const left = hero.cdUntil - t, d = heroDef(); const txt = left > 0.05 ? d.move + '（' + Math.ceil(left) + ' 秒）' : '空白鍵｜' + d.move; if(ab.textContent !== txt){ ab.textContent = txt; ab.setAttribute('aria-disabled', left > 0.05); } }
+  return {jumpY, spin};
+}
+function setHero(key){
+  hero.key = key; hero.fx = null; hero.cdUntil = 0; hero.boostUntil = 0; hero.revealUntil = 0; hero.jump = 0;
+  if(player.body) buildPlayer(player.level);
+  renderHeroes(); const w = $('heroTxt'); if(w) w.textContent = heroDef().label + '：' + heroDef().desc;
+}
+function renderHeroes(){
+  const h = heroDef(), i = Math.max(0, HEROES.findIndex(x => x.key === hero.key));
+  ['plBtn','selPl'].forEach(id => { const a = $(id); if(!a) return; if(h.playlist){ a.href = h.playlist; a.textContent = '♪ ' + h.label + '歌單（Spotify）'; a.style.display = ''; } else a.style.display = 'none'; });
+  if(!$('selName')) return;
+  $('selIdx').textContent = '選擇角色　' + (i + 1) + ' / ' + HEROES.length;
+  $('selName').textContent = h.label; $('selDesc').textContent = h.doing || '';
+  $('selMove').textContent = '空白鍵｜' + h.move; $('selMoveDesc').textContent = h.desc;
+  $('selDots').innerHTML = HEROES.map((x, k) => '<i class="' + (k === i ? 'on' : '') + '"></i>').join('');
+}
+function cycleHero(d){ const i = Math.max(0, HEROES.findIndex(x => x.key === hero.key)); setHero(HEROES[(i + d + HEROES.length) % HEROES.length].key); hero.swapT = player.t; }
+function syncSel(){ document.body.classList.toggle('selecting', !$('introOv').hidden); }
+
+/* ================= rigged character (Kenney "Mini Characters", CC0) =================
+   One person for all four heroes. The model supplies idle / walk / sprint / holding clips;
+   props are plain boxes placed each frame at anchors measured on the skeleton. */
+const KM = {ready:false, model:null, mixer:null, acts:{}, bones:{}, rest:{}, anchors:{}, props:[], wWalk:0, wRun:0, hold:null, torso:null, head:null};
+const KALL = {}; // one rigged character per hero
+function loadKenney(){
+  if(!THREE.GLTFLoader || !window.KENNEY_GLB) return; // without the models the box character stays
+  Object.keys(window.KENNEY_GLB).forEach(key => {
+    try {
+      const bin = atob(window.KENNEY_GLB[key]), buf = new Uint8Array(bin.length); for(let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+      new THREE.GLTFLoader().parse(buf.buffer, '', g => { try { setupKenney(g, key); } catch(e){ console.error('character model', key, e); } }, e => console.error('character model', key, e));
+    } catch(e){ console.error('character model', key, e); }
+  });
+}
+function setupKenney(g, key){
+  const m = g.scene; KM.model = m; KM.bones = {}; KM.rest = {}; KM.anchors = {}; KM.acts = {};
+  m.traverse(o => {
+    if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; const mt = o.material; if(mt){ mt.metalness = 0; mt.roughness = 1; if(mt.map){ mt.map.encoding = THREE.LinearEncoding; mt.map.magFilter = THREE.NearestFilter; mt.map.needsUpdate = true; } mt.needsUpdate = true; } }
+    if(o.isBone) KM.bones[o.name] = o;
+  });
+  let b3 = new THREE.Box3().setFromObject(m); const s = 2.35 / (b3.max.y - b3.min.y); m.scale.setScalar(s); m.position.y = -b3.min.y * s; m.updateMatrixWorld(true);
+  // per-bone bounding boxes in the bind pose (model sits at the origin, so world space == body space here)
+  const bb = {}; const v = new THREE.Vector3();
+  m.traverse(o => { if(!o.isSkinnedMesh) return; const pos = o.geometry.attributes.position, si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
+    for(let i = 0; i < pos.count; i++){ let best = 0, bw = -1; const ws = [sw.getX(i), sw.getY(i), sw.getZ(i), sw.getW(i)], js = [si.getX(i), si.getY(i), si.getZ(i), si.getW(i)]; for(let k = 0; k < 4; k++){ if(ws[k] > bw){ bw = ws[k]; best = js[k]; } }
+      const bone = o.skeleton.bones[best]; if(!bone) continue; v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); (bb[bone.name] || (bb[bone.name] = new THREE.Box3())).expandByPoint(v); } });
+  const A = KM.anchors; const c = new THREE.Vector3();
+  ['arm-right','arm-left'].forEach(n => { const box = bb[n], bone = KM.bones[n]; if(!box || !bone) return; box.getCenter(c); const tip = new THREE.Vector3(Math.abs(box.min.x) > Math.abs(box.max.x) ? box.min.x : box.max.x, c.y, c.z); A[n] = bone.worldToLocal(tip); });
+  ['arm-right','arm-left'].forEach(n => { if(bb[n]){ bb[n].getCenter(c); A['side-' + n] = Math.sign(c.x) || 1; } });
+  const hb = bb['head'], hbone = KM.bones['head'];
+  if(hb && hbone){ hb.getCenter(c); KM.head = {size:hb.getSize(new THREE.Vector3()), c:hbone.worldToLocal(c.clone())}; }
+  KM.torso = (bb['torso'] || b3).clone();
+  if(KM.bones['torso']){ KM.torso.getCenter(c); A['torso'] = KM.bones['torso'].worldToLocal(c.clone()); }
+  ['arm-right','arm-left','leg-right','leg-left','torso','head','root'].forEach(n => { if(KM.bones[n]) KM.rest[n] = KM.bones[n].quaternion.clone(); });
+  KM.mixer = new THREE.AnimationMixer(m); g.animations.forEach(cl => { KM.acts[cl.name] = KM.mixer.clipAction(cl); });
+  if(A['arm-right'] && A['arm-left'] && KM.head && KM.acts.idle && KM.acts.walk) KALL[key] = {model:m, mixer:KM.mixer, acts:KM.acts, bones:KM.bones, rest:KM.rest, anchors:KM.anchors, head:KM.head, torso:KM.torso};
+  buildPlayer(player.level);
+}
+function kProp(obj, bones, off){ player.body.add(obj); KM.props.push({obj, bones, off:off || new THREE.Vector3()}); return obj; }
+function buildPlayerModel(level){
+  const g = player.group; while(g.children.length) g.remove(g.children[0]);
+  const body = new THREE.Group(); g.add(body); player.body = body; body.add(KM.model);
+  KM.props = []; hero.orbit = []; hero.drone = null; hero.rotors = []; hero.openBook = hero.cup = hero.tool = null; KM.cup = null; KM.brew = null; KM.book = null; KM.solder = null;
+  const T = KM.torso, H = KM.head.size, k = hero.key;
+  // backpack on the torso; grows with the chapter and shows the traded books
+  const pk = [[0.5,0.4,0.28],[0.7,0.6,0.36],[0.85,0.8,0.46],[0.95,1.0,0.56]][level-1];
+  const by = T.min.y + 0.02, bz = T.min.z - pk[2]/2;
+  box(pk[0], pk[1], pk[2], '#C8553D', 0, by, bz, body); box(pk[0] + 0.04, 0.1, pk[2] + 0.04, '#F2B33D', 0, by + pk[1]*0.55, bz, body);
+  const cols = ['#3E7CB1','#E8B64C','#5A9E6F','#9B6BB0'];
+  for(let i = 0; i < level; i++) box(0.14, 0.28 + (i % 2) * 0.07, 0.24, cols[i], -0.26 + i * 0.17, by + pk[1], bz, body);
+  if(level >= 3){ box(0.05, 0.8, 0.05, '#2B1D2E', pk[0]/2, by + pk[1] - 0.2, bz, body); player.lamp = box(0.22, 0.22, 0.22, '#FFE7A8', pk[0]/2, by + pk[1] + 0.6, bz, body); } else player.lamp = null;
+  if(k === 'book'){ // one open book held in both hands: two halves in a shallow V, text lines, and a page that turns
+    const bk = new THREE.Group(), cover = ['#C8553D','#3E7CB1','#5A9E6F','#9B6BB0'][level - 1];
+    box(0.06, 0.05, 0.5, cover, 0, -0.03, 0, bk);
+    [1, -1].forEach(sd => { const h = new THREE.Group(); h.rotation.z = sd * 0.2; bk.add(h);
+      box(0.38, 0.03, 0.52, cover, sd * 0.19, -0.03, 0, h); box(0.35, 0.05, 0.47, '#F4EBDD', sd * 0.185, 0, 0, h);
+      for(let i = 0; i < 5; i++) box(i === 4 ? 0.14 : 0.25, 0.006, 0.022, '#8E7F73', sd * (i === 4 ? 0.13 : 0.185), 0.05, 0.17 - i * 0.075, h); });
+    const pv = new THREE.Group(); bk.add(pv); const pg = box(0.34, 0.008, 0.46, '#FFF8EC', 0.17, 0.055, 0, pv); pg.castShadow = false; pv.rotation.z = 0.2;
+    bk.scale.setScalar(1.3); KM.book = {grp:kProp(bk, ['arm-right','arm-left'], new THREE.Vector3(0, 0.2, 0.26)), page:pv};
+  }
+  if(k === 'coffee'){
+    const ts = T.getSize(new THREE.Vector3()), khaki = '#C9B27C', strap = '#8E7A4E';
+    if(KM.anchors['torso']){ // khaki apron: bib, skirt, neck strap, waist tie and a pocket; follows the torso bone
+      const ap = new THREE.Group(), fz = ts.z / 2 + 0.09;
+      box(ts.x * 0.6, ts.y * 0.62, 0.05, khaki, 0, -ts.y * 0.2, fz, ap);
+      box(ts.x * 0.86, ts.y * 0.75, 0.05, khaki, 0, -ts.y * 0.92, fz + 0.01, ap);
+      box(ts.x + 0.08, 0.07, ts.z + 0.1, strap, 0, -ts.y * 0.22, 0, ap);
+      box(0.06, ts.y * 0.3, 0.05, strap, ts.x * 0.24, ts.y * 0.38, fz - 0.02, ap); box(0.06, ts.y * 0.3, 0.05, strap, -ts.x * 0.24, ts.y * 0.38, fz - 0.02, ap);
+      box(ts.x * 0.34, ts.y * 0.24, 0.03, strap, 0, -ts.y * 0.6, fz + 0.04, ap);
+      ap.traverse(o => { if(o.isMesh){ const c = o.material.color.clone(); o.material = new THREE.MeshLambertMaterial({color:c, emissive:c, emissiveIntensity:0.38}); } });
+      kProp(ap, ['torso']);
+    }
+    const steel = new THREE.MeshLambertMaterial({color:'#C9D2DC', flatShading:true}), glass = new THREE.MeshLambertMaterial({color:'#DDEBF0', transparent:true, opacity:0.45});
+    const kettle = new THREE.Group(); // gooseneck kettle; the spout points along local +x and is mirrored toward the dripper each frame
+    cyl(0.13, 0.17, 0.2, null, 0, 0, 0, kettle, 10, steel); cyl(0.09, 0.12, 0.04, '#2B1D2E', 0, 0.2, 0, kettle, 8); cyl(0.03, 0.03, 0.05, '#2B1D2E', 0, 0.24, 0, kettle, 6);
+    { const s1 = box(0.26, 0.03, 0.03, '#C9D2DC', 0.24, 0.04, 0, kettle); s1.rotation.z = 0.5; const s2 = box(0.14, 0.03, 0.03, '#C9D2DC', 0.4, 0.14, 0, kettle); s2.rotation.z = -0.3; box(0.04, 0.22, 0.04, '#2B1D2E', -0.2, 0.02, 0, kettle); box(0.1, 0.04, 0.04, '#2B1D2E', -0.15, 0.2, 0, kettle); }
+    const server = new THREE.Group(); // glass server with a dripper on top; the coffee level rises while pouring
+    cyl(0.15, 0.13, 0.22, null, 0, 0, 0, server, 10, glass);
+    const fillM = cyl(0.12, 0.11, 0.18, '#5A3320', 0, 0.01, 0, server, 10); fillM.castShadow = false;
+    cyl(0.2, 0.07, 0.17, '#F4EBDD', 0, 0.23, 0, server, 10); cyl(0.21, 0.21, 0.02, '#8E7A4E', 0, 0.4, 0, server, 10);
+    const stream = box(0.025, 1, 0.025, '#6B3F26', 0, 0, 0, body); stream.castShadow = false; stream.visible = false;
+    KM.brew = {kettle:kProp(kettle, ['arm-right'], new THREE.Vector3(0, 0.02, 0.05)), server:kProp(server, ['arm-left'], new THREE.Vector3(0, -0.06, 0.05)), fill:fillM, stream, until:0, k:0};
+    // more coffee gear hangs on the pack every chapter
+    if(level >= 2) box(0.2, 0.32, 0.2, '#8B93A3', -pk[0]/2 - 0.1, by + 0.1, bz, body);
+    if(level >= 3){ box(0.26, 0.2, 0.26, '#4A2E22', pk[0]/2 + 0.13, by + 0.3, bz + 0.05, body); box(0.18, 0.1, 0.18, '#F4EBDD', pk[0]/2 + 0.13, by + 0.5, bz + 0.05, body); }
+    if(level >= 4) box(0.3, 0.3, 0.12, '#6E4426', 0, by + 0.2, bz - pk[2]/2 - 0.06, body);
+  }
+  if(k === 'dance'){
+    const hp = new THREE.Group(); box(H.x * 0.9, 0.1, 0.18, '#2B1D2E', 0, H.y * 0.47, 0, hp);
+    [1, -1].forEach(sd => { const e = cyl(H.y * 0.24, H.y * 0.24, 0.16, '#F2B33D', sd * H.x * 0.43, -H.y * 0.08, 0, hp, 10); e.rotation.z = Math.PI / 2; e.position.y = H.y * 0.08; const e2 = cyl(H.y * 0.14, H.y * 0.14, 0.2, '#2B1D2E', sd * H.x * 0.43, 0, 0, hp, 8); e2.rotation.z = Math.PI / 2; e2.position.y = H.y * 0.08; });
+    kProp(hp, ['head']);
+    for(let i = 0; i < level; i++){ const n = new THREE.Group(); box(0.2, 0.16, 0.08, NOTE_COLS[i], 0, 0, 0, n); box(0.05, 0.36, 0.05, '#2B1D2E', 0.08, 0.1, 0, n); body.add(n); hero.orbit.push(n); }
+  }
+  if(k === 'gear'){
+    // the worker's hard hat already says 'maker'; no goggles on top of it
+    const bd = new THREE.Group(), W = 0.74, D = 0.48; // breadboard: rails, hole rows, parts, and a tangle of jumper wires above
+    box(W, 0.05, D, '#F1ECE0', 0, 0, 0, bd); box(W - 0.04, 0.006, 0.02, '#D94F3D', 0, 0.05, D/2 - 0.04, bd); box(W - 0.04, 0.006, 0.02, '#3E7CB1', 0, 0.05, D/2 - 0.075, bd);
+    box(W - 0.04, 0.006, 0.02, '#D94F3D', 0, 0.05, -D/2 + 0.04, bd); box(W - 0.04, 0.006, 0.02, '#3E7CB1', 0, 0.05, -D/2 + 0.075, bd); box(W - 0.04, 0.006, 0.03, '#CFC8B8', 0, 0.05, 0, bd);
+    for(let i = 0; i < 12; i++) [-0.11, 0.11].forEach(z => box(0.012, 0.004, 0.14, '#B9B1A0', -W/2 + 0.06 + i * (W - 0.12) / 11, 0.05, z, bd));
+    box(0.2, 0.05, 0.1, '#2B1D2E', -0.12, 0.05, 0, bd); box(0.05, 0.07, 0.05, '#D94F3D', 0.2, 0.05, 0.1, bd); box(0.05, 0.07, 0.05, '#5A9E6F', 0.27, 0.05, 0.1, bd); box(0.09, 0.04, 0.04, '#E8B64C', 0.12, 0.05, -0.1, bd);
+    const wc = ['#D94F3D','#E8752B','#F2B33D','#5A9E6F','#3E7CB1','#9B6BB0','#F4EBDD','#2B1D2E'];
+    const wire = (ax, az, bx, bz, h, col) => { const a = new THREE.Vector3(ax, 0.05, az), b = new THREE.Vector3(bx, 0.05, bz), mid = a.clone().add(b).multiplyScalar(0.5); mid.y = h;
+      bd.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, b), 8, 0.013, 5, false), mat(col))); };
+    // tidy wiring: one ribbon of parallel jumpers across the board, plus short power leads to the rails
+    for(let i = 0; i < 8; i++){ const x = 0.04 + i * 0.04; wire(x, -0.13, x, 0.13, 0.3 + i * 0.012, wc[i]); }
+    for(let i = 0; i < 4; i++){ const x = -0.3 + i * 0.05; wire(x, D/2 - 0.04 - (i % 2) * 0.035, x, 0.1, 0.13, i % 2 ? '#3E7CB1' : '#D94F3D'); }
+    for(let i = 0; i < 3; i++){ const x = -0.2 + i * 0.07; wire(x, -D/2 + 0.04, x, -0.1, 0.13, wc[2 + i]); }
+    bd.rotation.x = 0.5; bd.scale.setScalar(1.3);
+    const iron = new THREE.Group(); // soldering iron; the group's origin is the tip, the handle runs up along +y
+    cyl(0.008, 0.02, 0.16, '#C9D2DC', 0, 0, 0, iron, 6); cyl(0.03, 0.03, 0.1, '#8B93A3', 0, 0.16, 0, iron, 8); cyl(0.045, 0.04, 0.36, '#3E7CB1', 0, 0.26, 0, iron, 8); cyl(0.05, 0.05, 0.04, '#F2B33D', 0, 0.26, 0, iron, 8);
+    const hot = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({color:'#FF9A3D'})); hot.scale.set(0.03, 0.04, 0.03); hot.position.y = 0.02; iron.add(hot);
+    KM.solder = {board:kProp(bd, ['arm-right','arm-left'], new THREE.Vector3(0, 0.02, 0.34)), iron:kProp(iron, ['arm-right'], new THREE.Vector3(0, -0.3, 0.1)), hot, k:0, spot:new THREE.Vector3(), next:0, tgt:new THREE.Vector3()};
+    const d = new THREE.Group(); g.add(d); hero.drone = d;
+    box(0.5, 0.16, 0.5, '#2B1D2E', 0, 0, 0, d); box(1.2, 0.06, 0.1, '#5E6B7A', 0, 0.05, 0, d); box(0.1, 0.06, 1.2, '#5E6B7A', 0, 0.05, 0, d);
+    if(level >= 2) [[0.6,0],[-0.6,0],[0,0.6],[0,-0.6]].forEach(([x,z]) => { hero.rotors.push(box(0.5, 0.03, 0.08, '#C9D2DC', x, 0.14, z, d)); });
+    if(level >= 3) box(0.2, 0.18, 0.2, '#3E7CB1', 0, -0.18, 0.2, d);
+    if(level >= 4) box(0.14, 0.14, 0.14, '#FFE08A', 0, -0.16, -0.2, d);
+  }
+  KM.hold = ({book:'holding-both', coffee:'holding-both', gear:'holding-both'})[k] || null;
+  KM.mixer.stopAllAction(); KM.wWalk = 0; KM.wRun = 0;
+  ['idle','walk','sprint'].forEach(n => { const a = KM.acts[n]; if(a){ a.reset(); a.setEffectiveWeight(n === 'idle' ? 1 : 0); a.play(); } });
+  ['holding-both','holding-right','interact-right','crouch'].forEach(n => { const a = KM.acts[n]; if(a){ a.reset(); a.setEffectiveWeight(0); a.play(); } });
+  g.traverse(o => { if(o.isMesh) o.castShadow = true; });
+}
+const aQ = new THREE.Quaternion(), aQ2 = new THREE.Quaternion(), aQ3 = new THREE.Quaternion(), aO = new THREE.Vector3(), aC = new THREE.Vector3(), aT = new THREE.Vector3(), aI = new THREE.Quaternion();
+/* Turn one arm so its hand points at a body-space point (isPoint) or along a body-space direction. w = 0..1 blends from the clip pose. */
+function aimArm(n, x, y, z, isPoint, w){
+  const b = KM.bones[n], a = KM.anchors[n]; if(!b || !a || w <= 0.001) return;
+  b.updateWorldMatrix(true, false); b.getWorldPosition(aO); aC.copy(a); b.localToWorld(aC); aC.sub(aO).normalize();
+  aT.set(x, y, z); if(isPoint){ player.body.localToWorld(aT); aT.sub(aO); } else aT.transformDirection(player.body.matrixWorld); aT.normalize();
+  aQ.setFromUnitVectors(aC, aT); aI.set(0, 0, 0, 1); aI.slerp(aQ, Math.min(1, w));
+  b.getWorldQuaternion(aQ2); b.parent.getWorldQuaternion(aQ3); b.quaternion.copy(aQ3.invert().multiply(aI).multiply(aQ2));
+}
+/* Locking: an 8-count loop of twirl / lock / point / lock ... every pose is hit fast and then held.
+   Pose = [R out, R up, R fwd, L out, L up, L fwd, torso yaw, torso lean, crouch, hop, kick R, kick L, twirl] */
+const LOCK = {
+  twirl: [0.35, 0.25, 0.9,  0.35, 0.25, 0.9,   0,    0.05, 0,   0,    0,   0,   1],
+  lock:  [0.6, -0.3,  0.75, 0.6, -0.3,  0.75,  0,    0.26, 0.7, 0,    0,   0,   0],
+  ptR:   [0.85, 0.4,  0.5,  0.7, -0.7,  0.05,  0.4, -0.05, 0,   0,    0,   0.6, 0],
+  ptL:   [0.7, -0.7,  0.05, 0.85, 0.4,  0.5,  -0.4, -0.05, 0,   0,    0.6, 0,   0],
+  up:    [0.3,  1,    0.2,  0.3,  1,    0.2,   0,   -0.1,  0,   0.3,  0,   0,   0],
+  deep:  [0.75,-0.2,  0.6,  0.75,-0.2,  0.6,   0,    0.32, 1,   0,    0,   0,   0]
+};
+const LOCK_SEQ = ['twirl','lock','ptR','lock','ptL','lock','up','deep'], LOCK_BEAT = 0.5, lockP = new Array(13).fill(0);
+function tickModel(dt, sp, perform){
+  const t = player.t, boosting = t < hero.boostUntil;
+  const tw = sp > 0.6 && !boosting ? 1 : 0, tr = sp > 0.6 && boosting ? 1 : 0, k = Math.min(1, dt * 10);
+  KM.wWalk += (tw - KM.wWalk) * k; KM.wRun += (tr - KM.wRun) * k;
+  const A = KM.acts; A.walk.setEffectiveWeight(KM.wWalk); if(A.sprint) A.sprint.setEffectiveWeight(KM.wRun); A.idle.setEffectiveWeight(Math.max(0, 1 - KM.wWalk - KM.wRun));
+  A.walk.setEffectiveTimeScale(0.6 + sp / 8);
+  const B = KM.bones, dancing = hero.key === 'dance' && perform && hero.jump <= 0 && sp < 0.5;
+  let P = null;
+  if(dancing){ const bt = (MU.on && MU.ctx && MU.ctx.state === 'running' && MU.style === 'dance') ? Math.max(0, MU.ctx.currentTime - MU.t0) / LOCK_BEAT : t / LOCK_BEAT, i = Math.floor(bt) % 8, u0 = Math.min(1, (bt % 1) / 0.3), u = 1 - Math.pow(1 - u0, 3), a = LOCK[LOCK_SEQ[(i + 7) % 8]], b = LOCK[LOCK_SEQ[i]];
+    for(let j = 0; j < 13; j++) lockP[j] = a[j] + (b[j] - a[j]) * u; P = lockP; }
+  ['holding-both','holding-right'].forEach(n => { if(A[n]) A[n].setEffectiveWeight(KM.hold === n ? 8 : 0); });
+  if(A.crouch) A.crouch.setEffectiveWeight(P ? P[8] * 2.5 : 0);
+  for(const n in KM.rest) KM.bones[n].quaternion.copy(KM.rest[n]);
+  KM.mixer.update(dt);
+  player.body.updateWorldMatrix(true, false);
+  const sR = KM.anchors['side-arm-right'] || 1, sL = KM.anchors['side-arm-left'] || -1;
+  KM.dY = 0; KM.dYaw = 0;
+  if(hero.key === 'dance'){
+    if(P){ // torso first so the arms are aimed on top of it
+      if(B['torso']){ B['torso'].rotateY(sR * P[6]); B['torso'].rotateX(P[7]); }
+      if(B['head']){ B['head'].rotateY(sR * P[6] * 0.5); B['head'].rotateX(-P[7] * 0.8); }
+      if(B['leg-right']) B['leg-right'].rotateX(-P[10]); if(B['leg-left']) B['leg-left'].rotateX(-P[11]);
+      const tw2 = P[12], ang = t * Math.PI * 2 / LOCK_BEAT * 2, co = Math.cos(ang) * 0.45 * tw2, si = Math.sin(ang) * 0.45 * tw2;
+      aimArm('arm-right', sR * (P[0] + co), P[1] + si, P[2], false, 1); aimArm('arm-left', sL * (P[3] - co), P[4] + si, P[5], false, 1);
+      KM.dY = P[9]; KM.dYaw = sR * P[6] * 0.3;
+    } else if(hero.jump > 0){ aimArm('arm-right', sR * 0.35, 1, 0.2, false, 1); aimArm('arm-left', sL * 0.35, 1, 0.2, false, 1); }
+    else if(sp > 0.5){ const beat = Math.sin(t * 7); // walking: pump the arms on the beat
+      aimArm('arm-right', sR * 0.7, -0.3 + beat * 0.5, 0.6, false, 0.8); aimArm('arm-left', sL * 0.7, -0.3 - beat * 0.5, 0.6, false, 0.8); if(B['head']) B['head'].rotateX(Math.abs(beat) * 0.12); }
+  }
+  if(hero.key === 'book' && perform && B['head']) B['head'].rotateX(0.09 + Math.sin(t * 0.9) * 0.02);
+  if(KM.brew && KM.brew.k > 0.02){ const b = KM.brew, kp = b.kettle.position, sp2 = b.server.position; // the pouring arm follows the kettle, the other hand lifts the server a little
+    if(B['torso']) B['torso'].rotateX(0.07 * b.k); if(B['head']) B['head'].rotateX(0.06 * b.k);
+    aimArm('arm-right', kp.x, kp.y + 0.1, kp.z, true, b.k); }
+  if(KM.solder && KM.solder.k > 0.02){ const so = KM.solder; if(B['head']) B['head'].rotateX(0.07 * so.k);
+    aimArm('arm-right', so.tgt.x + (KM.anchors['side-arm-right'] || 1) * 0.3, so.tgt.y + 0.2, so.tgt.z, true, so.k); }
+}
+const kV = new THREE.Vector3(), kW = new THREE.Vector3();
+function poseProps(){
+  player.group.updateMatrixWorld(true);
+  const anchor = n => n === 'head' ? KM.head.c : KM.anchors[n];
+  KM.props.forEach(p => { kV.set(0,0,0); p.bones.forEach(n => { kW.copy(anchor(n)); KM.bones[n].localToWorld(kW); kV.add(kW); }); kV.multiplyScalar(1 / p.bones.length); player.body.worldToLocal(kV); p.obj.position.copy(kV).add(p.off); });
+  if(KM.brew){ // hand pour: the kettle swings over the dripper, tilts, and a thin stream circles into it
+    const B = KM.brew, t = player.t, choosing = !$('introOv').hidden, perform = choosing || (hero.idleT || 0) > 2, ph = (t % 7) / 7;
+    const want = (t < B.until || (perform && ph < 0.68)) ? 1 : 0; B.k += (want - B.k) * 0.12;
+    const dir = Math.sign(B.server.position.x - B.kettle.position.x) || 1;
+    kW.copy(B.server.position); kW.x += -dir * 0.34 + Math.cos(t * 3.2) * 0.06; kW.y += 0.44 + Math.sin(t * 1.6) * 0.03; kW.z += Math.sin(t * 3.2) * 0.06;
+    B.kettle.position.lerp(kW, B.k); B.kettle.scale.x = dir; B.kettle.rotation.z = -dir * 0.75 * B.k;
+    const pouring = B.k > 0.85; B.stream.visible = pouring;
+    if(pouring){ const top = B.kettle.position.y - 0.02, bot = B.server.position.y + 0.38; B.stream.scale.y = Math.max(0.02, top - bot); B.stream.position.set(B.server.position.x + Math.cos(t * 3.2) * 0.06, (top + bot) / 2, B.server.position.z + Math.sin(t * 3.2) * 0.06);
+      if(Math.random() < 0.2){ B.server.getWorldPosition(kV); spawn('#FFFFFF', kV.x, kV.y + 0.5, kV.z, (Math.random()-0.5)*0.3, 0.6, (Math.random()-0.5)*0.3, 1.1, 0.1); } }
+    const lvl = perform || t < B.until ? Math.min(1, ph / 0.68) : 0.6; B.fill.scale.y = 0.15 + 0.85 * lvl; B.fill.position.y = 0.01 + 0.09 * (0.15 + 0.85 * lvl);
+  }
+  if(KM.book){ const choosing = !$('introOv').hidden, perform = choosing || (hero.idleT || 0) > 2, ph = (player.t % 3.4) / 3.4; // turn a page every few seconds
+    const f = perform && ph > 0.78 ? (ph - 0.78) / 0.22 : 0; KM.book.page.rotation.z = 0.2 + (Math.PI - 0.4) * (f * f * (3 - 2 * f)); KM.book.page.visible = f > 0;
+    KM.book.grp.rotation.x = 0.12 + Math.sin(player.t * 1.1) * 0.03; }
+  if(KM.solder){ const so = KM.solder, t = player.t, choosing = !$('introOv').hidden, perform = choosing || (hero.idleT || 0) > 2;
+    so.k += ((perform ? 1 : 0) - so.k) * 0.12;
+    if(t > so.next){ so.next = t + 0.9 + Math.random() * 0.5; so.spot.set(-0.3 + Math.random() * 0.26, 0.07, (Math.random() - 0.5) * 0.2); }
+    const dab = Math.abs(Math.sin((so.next - t) * 5)); so.board.updateMatrixWorld(true);
+    kW.copy(so.spot); kW.y += 0.02 + dab * 0.12; so.board.localToWorld(kW); player.body.worldToLocal(kW); so.tgt.copy(kW);
+    so.iron.position.lerp(kW, so.k); so.iron.rotation.set(0.5 * so.k, 0, -0.95 * so.k * (KM.anchors['side-arm-right'] || 1));
+    so.hot.visible = so.k > 0.5;
+    if(so.k > 0.8 && dab < 0.25){ so.iron.getWorldPosition(kV); if(Math.random() < 0.5) spawn(Math.random() < 0.5 ? '#FFE08A' : '#FF9A3D', kV.x, kV.y, kV.z, (Math.random()-0.5)*2.2, 0.8 + Math.random()*1.6, (Math.random()-0.5)*2.2, 0.35, 0.06);
+      if(Math.random() < 0.15) spawn('#E8E0D6', kV.x, kV.y + 0.05, kV.z, (Math.random()-0.5)*0.2, 0.7, (Math.random()-0.5)*0.2, 1.2, 0.1); } }
+  if(KM.cup){ // a sip: the cup travels from the hand to the mouth and back
+    const choosing = !$('introOv').hidden, perform = choosing || (hero.idleT || 0) > 2, ph = (player.t % 3.4) / 3.4, lift = perform && ph < 0.55 ? Math.sin(ph / 0.55 * Math.PI) : 0;
+    kW.copy(KM.head.c); KM.bones['head'].localToWorld(kW); player.body.worldToLocal(kW); kW.y -= KM.head.size.y * 0.22; kW.z += KM.head.size.z / 2 + 0.16;
+    KM.cup.position.lerp(kW, lift); KM.cup.rotation.x = -0.6 * lift;
+    if(perform && Math.random() < 0.12){ KM.cup.getWorldPosition(kV); spawn('#FFFFFF', kV.x, kV.y + 0.35, kV.z, 0, 0.7, 0, 1.0, 0.12); }
+  }
+}
+
+
+/* ================= background music: four small synthesized loops, one per character =================
+   No audio files. A 16-step sequencer schedules a bar ahead on the Web Audio clock; the style follows the current hero. */
+const MU = {ctx:null, out:null, on:false, vol:0.4, muted:false, step:0, next:0, t0:0, style:null, timer:0};
+const MUS = {
+  book:   {bpm:72,  sw:0,    ch:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,65]], kick:'................', snare:'................', hat:'................'},
+  coffee: {bpm:80,  sw:0.22, ch:[[62,65,69,72],[55,59,62,65],[60,64,67,71],[57,60,64,67]], kick:'x.....x...x.....', snare:'....x.......x...', hat:'x.x.x.x.x.x.x.x.'},
+  dance:  {bpm:120, sw:0.12, ch:[[64,68,71,74],[64,68,71,74],[69,73,76,79],[71,75,78,81]], kick:'x..x..x...x..x..', snare:'....x.......x..x', hat:'xxxxxxxxxxxxxxxx'},
+  gear:   {bpm:112, sw:0,    ch:[[57,60,64,69],[53,57,60,65],[48,52,55,60],[55,59,62,67]], kick:'x...x...x...x...', snare:'........x.......', hat:'..x...x...x...x.'}
+};
+const mHz = m => 440 * Math.pow(2, (m - 69) / 12);
+function muTone(f, t, d, type, g, cut, det){
+  const c = MU.ctx, o = c.createOscillator(), a = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if(det) o.detune.setValueAtTime(det, t);
+  a.gain.setValueAtTime(0.0001, t); a.gain.exponentialRampToValueAtTime(g, t + 0.012); a.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  let n = o; if(cut){ const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(cut, t); o.connect(fl); n = fl; }
+  n.connect(a); a.connect(MU.out); o.start(t); o.stop(t + d + 0.05);
+}
+function muNoise(t, d, g, hp){
+  const c = MU.ctx; if(!MU.nb){ MU.nb = c.createBuffer(1, c.sampleRate * 0.5, c.sampleRate); const ch = MU.nb.getChannelData(0); for(let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; }
+  const s = c.createBufferSource(), a = c.createGain(), f = c.createBiquadFilter(); s.buffer = MU.nb; f.type = 'highpass'; f.frequency.value = hp;
+  a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(0.0001, t + d); s.connect(f); f.connect(a); a.connect(MU.out); s.start(t); s.stop(t + d + 0.02);
+}
+function muKick(t, g){ const c = MU.ctx, o = c.createOscillator(), a = c.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+  a.gain.setValueAtTime(g, t); a.gain.exponentialRampToValueAtTime(0.0001, t + 0.22); o.connect(a); a.connect(MU.out); o.start(t); o.stop(t + 0.25); }
+function muStep(key, n, t, sd){ // n = step 0..63 over four bars, sd = one 16th in seconds
+  const S = MUS[key], bar = Math.floor(n / 16) % 4, i = n % 16, ch = S.ch[bar];
+  if(S.kick[i] === 'x') muKick(t, key === 'coffee' ? 0.5 : 0.7);
+  if(S.snare[i] === 'x') muNoise(t, key === 'coffee' ? 0.12 : 0.16, key === 'coffee' ? 0.16 : 0.3, 1500);
+  if(S.hat[i] === 'x') muNoise(t, 0.04, (i % 4 === 2 ? 0.1 : 0.05) * (key === 'coffee' ? 0.7 : 1), 7000);
+  if(key === 'book'){ // slow broken chords, a soft bass note under each bar
+    if(i === 0) muTone(mHz(ch[0] - 24), t, sd * 15, 'sine', 0.22);
+    if(i % 2 === 0){ const o = [0, 1, 2, 3, 2, 1, 2, 3][i / 2]; muTone(mHz(ch[o] + (i >= 8 ? 12 : 0)), t, sd * 6, 'triangle', 0.13, 2600); }
+    if(i === 12 && bar % 2 === 1) muTone(mHz(ch[3] + 12), t, sd * 8, 'sine', 0.07);
+  }
+  if(key === 'coffee'){ // mellow electric-piano chords, lazy bass
+    if(i === 0 || i === 7) ch.forEach((m, k) => { muTone(mHz(m), t + k * 0.012, sd * (i ? 7 : 6), 'sine', 0.07, 0, 6); muTone(mHz(m), t + k * 0.012, sd * 3, 'triangle', 0.035, 1800, -6); });
+    if(i === 0 || i === 6 || i === 10) muTone(mHz(ch[0] - 24 + (i === 10 ? 7 : 0)), t, sd * 3.5, 'sine', 0.28);
+    if(i === 14 && bar === 3) muTone(mHz(ch[2] + 12), t, sd * 2, 'triangle', 0.07, 2400);
+  }
+  if(key === 'dance'){ // funk: syncopated bass, short chord stabs off the beat
+    const bp = [0, -1, -1, 0, -1, -1, 7, -1, 10, -1, 0, -1, -1, 12, -1, 10][i]; if(bp >= 0) muTone(mHz(ch[0] - 24 + bp), t, sd * 1.4, 'sawtooth', 0.2, 520);
+    if(i === 2 || i === 5 || i === 10 || i === 13) ch.forEach(m => muTone(mHz(m), t, sd * 0.8, 'square', 0.035, 2200));
+    if(i === 12) muNoise(t, 0.09, 0.14, 2400); // hand clap with the snare
+  }
+  if(key === 'gear'){ // steady 16th arpeggio with a filter that opens and closes over the loop
+    const cut = 700 + 1500 * (0.5 - 0.5 * Math.cos(n / 64 * Math.PI * 2)); muTone(mHz(ch[[0, 1, 2, 3, 2, 1][i % 6]] + (i % 8 >= 4 ? 12 : 0)), t, sd * 1.1, 'sawtooth', 0.07, cut);
+    if(i % 4 === 0) muTone(mHz(ch[0] - 24), t, sd * 2.5, 'square', 0.12, 380);
+    if(i === 0) ch.forEach(m => muTone(mHz(m), t, sd * 14, 'sine', 0.035));
+  }
+}
+function muTick(){
+  if(!MU.on || !MU.ctx) return; const c = MU.ctx, key = MUS[hero.key] ? hero.key : 'book';
+  if(key !== MU.style){ MU.style = key; MU.step = 0; MU.next = c.currentTime + 0.12; MU.t0 = MU.next; }
+  const S = MUS[key], sd = 60 / S.bpm / 4;
+  while(MU.next < c.currentTime + 0.25){ const sw = MU.step % 2 ? S.sw * sd : 0; muStep(key, MU.step % 64, MU.next + sw, sd); MU.step++; MU.next += sd; }
+}
+function muApply(){ if(MU.out) MU.out.gain.setTargetAtTime(MU.muted ? 0 : MU.vol * MU.vol * 1.6, MU.ctx.currentTime, 0.05);
+  const b = $('muteBtn'); if(b) b.setAttribute('aria-pressed', MU.muted || MU.vol === 0); try { localStorage.setItem('bookstreet-vol', JSON.stringify({v:MU.vol, m:MU.muted})); } catch(e){} }
+function muStart(){ // browsers only allow sound after a click or key press
+  if(MU.on) { if(MU.ctx.state === 'suspended') MU.ctx.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+  try { MU.ctx = new AC(); const comp = MU.ctx.createDynamicsCompressor(); MU.out = MU.ctx.createGain(); MU.out.gain.value = 0; MU.out.connect(comp); comp.connect(MU.ctx.destination);
+    MU.on = true; MU.style = null; muApply(); MU.timer = setInterval(muTick, 60); muTick(); } catch(e){ MU.on = false; }
+}
+(function(){
+  try { const sv = JSON.parse(localStorage.getItem('bookstreet-vol') || 'null'); if(sv && typeof sv.v === 'number'){ MU.vol = Math.max(0, Math.min(1, sv.v)); MU.muted = !!sv.m; } } catch(e){}
+  const r = $('volRange'), b = $('muteBtn'); if(!r || !b) return; r.value = Math.round(MU.vol * 100); b.setAttribute('aria-pressed', MU.muted || MU.vol === 0);
+  r.addEventListener('input', () => { MU.vol = r.value / 100; if(MU.vol > 0) MU.muted = false; muStart(); muApply(); });
+  r.addEventListener('change', () => r.blur());
+  b.addEventListener('click', () => { MU.muted = !MU.muted; if(!MU.muted && MU.vol === 0){ MU.vol = 0.4; r.value = 40; } muStart(); muApply(); });
+  ['pointerdown','keydown'].forEach(ev => window.addEventListener(ev, muStart, {passive:true}));
+  document.addEventListener('visibilitychange', () => { if(MU.ctx) document.hidden ? MU.ctx.suspend() : MU.ctx.resume(); });
+})();
+
+/* ================= player ================= */
+const player = {group:new THREE.Group(), x:0, z:2, vx:0, vz:0, ax:0, az:0, heading:Math.PI, level:1, chapter:-1, mode:0, t:0, maxS:0};
+scene.add(player.group);
+function buildPlayer(level){
+  KM.ready = !!KALL[hero.key];
+  if(KM.ready){ Object.assign(KM, KALL[hero.key]); return buildPlayerModel(level); }
+  const g = player.group; while(g.children.length) g.remove(g.children[0]);
+  const body = new THREE.Group(); g.add(body); player.body = body;
+  const shirt = heroDef().shirt;
+  box(0.35, 0.7, 0.35, '#3D4A6B', -0.2, 0, 0, body); box(0.35, 0.7, 0.35, '#3D4A6B', 0.2, 0, 0, body);
+  box(0.9, 0.9, 0.55, shirt, 0, 0.7, 0, body); box(0.95, 0.25, 0.6, '#F4EBDD', 0, 1.45, 0, body);
+  box(0.7, 0.7, 0.7, '#F2C29B', 0, 1.6, 0, body); box(0.76, 0.3, 0.76, '#4A2E22', 0, 2.1, -0.02, body); box(0.76, 0.4, 0.2, '#4A2E22', 0, 1.8, -0.3, body);
+  box(0.1, 0.1, 0.05, '#2B1D2E', 0.18, 1.95, 0.36, body); box(0.1, 0.1, 0.05, '#2B1D2E', -0.18, 1.95, 0.36, body);
+  // the backpack grows with each chapter; books traded along the way go into it
+  const pk = [[0.5,0.45,0.3,0.55],[0.75,0.8,0.4,0.75],[0.95,1.15,0.55,0.6],[1.05,1.5,0.7,0.45]][level-1];
+  const bz = -0.28 - pk[2]/2;
+  box(pk[0], pk[1], pk[2], '#C8553D', 0, pk[3], bz, body);
+  box(pk[0] + 0.04, 0.12, pk[2] + 0.04, '#F2B33D', 0, pk[3] + pk[1]*0.55, bz, body);
+  const cols = ['#3E7CB1','#E8B64C','#5A9E6F','#9B6BB0'];
+  for(let i = 0; i < level; i++) box(0.16, 0.34 + (i % 2) * 0.08, 0.3, cols[i], -0.3 + i * 0.2, pk[3] + pk[1], bz, body);
+  if(level >= 4){ box(0.9, 0.22, 0.3, '#5E6B7A', 0, pk[3] + pk[1] + 0.02, bz - 0.32, body); }
+  if(level >= 3){ box(0.06, 0.9, 0.06, '#2B1D2E', 0.5, pk[3] + pk[1] - 0.2, bz, body); player.lamp = box(0.24, 0.24, 0.24, '#FFE7A8', 0.5, pk[3] + pk[1] + 0.7, bz, body); } else player.lamp = null;
+  heroParts(level, shirt);
+  g.traverse(o => { if(o.isMesh) o.castShadow = true; });
+}
+
+/* ================= state & HUD ================= */
+const ui = {bm:null, tour:false, tourIdx:-1, target:null, pendingOpen:null, near:null, visited:new Set(), lastPrompt:'', catDom:null};
+const keys = {};
+const explored = new Set(); const CELL = 4;
+function markExplored(x, z, R){
+  if(x == null){ x = player.x; z = player.z; } R = R || 4;
+  const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+  for(let i = -R; i <= R; i++) for(let k = -R; k <= R; k++) if(i*i + k*k <= R*R) explored.add((cx + i) + ',' + (cz + k));
+}
+
+function setChapter(ci){
+  if(ci === player.chapter) return;
+  player.chapter = ci;
+  let lvl = player.level;
+  if(ci >= 0) lvl = Math.min(4, ci + 1); else if(ci === -2) lvl = Math.min(4, nCh); else lvl = 1;
+  if(lvl !== player.level || !player.body){ player.level = lvl; buildPlayer(lvl); }
+  if(ci >= 0){ const c = CHS[ci]; player.mode = c.mode != null ? +c.mode : Math.min(ci, 3); }
+  else if(ci === -2) player.mode = 3; else player.mode = CHS[0] && CHS[0].mode != null ? +CHS[0].mode : 0;
+  $('whereTxt').textContent = ci >= 0 ? ('第' + (ci+1) + '章・' + (CHS[ci].title || '')) : (ci === -2 ? '未知領域' : '出發點');
+  $('modeTxt').textContent = ci === -2 ? '探索中（燈亮著）' : MODES[player.mode];
+  renderPack(); renderChapters();
+}
+function renderPack(){
+  const ci = player.chapter >= 0 ? player.chapter : (player.chapter === -2 ? nCh - 1 : 0);
+  $('packName').textContent = PACK_NAMES[player.level - 1];
+  $('pack').innerHTML = DATA.interests.map(it => {
+    const on = chIdx(it.chapterId) <= ci;
+    return on ? '<button type="button" class="slot" data-act="pack" aria-label="打開背包：'+esc(it.label)+'">'+iconSVG(it.icon,28)+'<em>'+esc(it.label)+'</em></button>' : '<button type="button" class="slot off" data-act="pack" aria-label="打開背包：之後的章節才出現"><em>第'+(chIdx(it.chapterId)+1)+'章</em></button>';
+  }).join('') || '<span class="mode">背包還是空的</span>';
+}
+function renderChapters(){
+  $('chapters').innerHTML = '<span>章節</span>' + CHS.map((c,i) => '<button type="button" class="chip" data-act="goch" data-i="'+i+'" aria-pressed="'+(player.chapter===i)+'"><i style="background:'+CH_COLORS[i%CH_COLORS.length]+'"></i>'+(i+1)+' '+esc(c.title||'')+'</button>').join('') +
+    '<button type="button" class="chip" data-act="gofog" aria-pressed="'+(player.chapter===-2)+'"><i style="background:#9AA3AE"></i>未知</button>';
+}
+function renderBookmarks(){
+  $('bookmarks').innerHTML = '<span>技能書籤</span>' + DOMS.map(d => '<button type="button" class="chip" data-act="bm" data-id="'+d.id+'" aria-pressed="'+(ui.bm===d.id)+'"><i style="background:'+d.color+'"></i>'+esc(d.label)+'</button>').join('');
+  shops.forEach(s => { const on = ui.bm && s.th.doms.includes(ui.bm); s.beacon.visible = !!on; if(on) s.beacon.material.color.set(domOf(ui.bm).color); });
+}
+function cartCount(){ $('cartTxt').textContent = ui.visited.size + ' / ' + STATIONS.length; }
+
+/* ================= prompt / dialog ================= */
+function setPrompt(html){ if(html !== ui.lastPrompt){ $('promptBox').innerHTML = html; ui.lastPrompt = html; } }
+const FOG_LINES = [
+  [0, '地圖到這裡就沒有了。再往前，是還沒有人寫下來的地方。'],
+  [40, '路越來越淡。接下來的方向，要邊走邊找。'],
+  [110, '還在往前走。這就是我想做的事：在不知道答案的地方，找出解法。'],
+  [220, '你已經走得很遠了。要不要回聯絡站，跟我交換下一本書？']
+];
+function updatePrompt(){
+  if(ui.tour && ui.tourIdx >= 0){
+    const s = tourStop(ui.tourIdx); const arrived = !ui.target;
+    if(s.kind === 'shop'){
+      const th = s.shop.th; const st = {id:th.id, title:th.title + '・' + th.books.length + ' 本', story: th.summary || ''}; const ci = chIdx(th.chapterId);
+      setPrompt('<div class="dlg"><span class="k">完整旅程 '+(ui.tourIdx+1)+' / '+tourLen()+'・第'+(ci+1)+'章 '+esc(CHS[ci].title||'')+'</span><span class="h">'+esc(st.title||'未命名的站')+'</span><p>'+(arrived ? todo(st.story,'主題說明') : '前往中…')+'</p><div class="acts"><button type="button" class="btn sm" data-act="endtour">結束旅程，自由探索</button>'+(arrived?'<button type="button" class="btn sm" data-act="open" data-id="'+st.id+'">進店看看</button>':'')+'<button type="button" class="btn sm primary" data-act="next">下一站 →</button></div></div>');
+    } else if(s.kind === 'contact'){
+      setPrompt('<div class="dlg"><span class="k">完整旅程 '+(ui.tourIdx+1)+' / '+tourLen()+'</span><span class="h">聯絡站</span><p>'+(arrived ? (has(DATA.contact.closing) ? esc(DATA.contact.closing) : '已知的路走到這裡。') : '前往中…')+'</p><div class="acts"><button type="button" class="btn sm" data-act="endtour">結束旅程</button>'+(arrived?'<button type="button" class="btn sm" data-act="contact">看聯絡方式</button>':'')+'<button type="button" class="btn sm primary" data-act="next">繼續往前 →</button></div></div>');
+    } else {
+      setPrompt('<div class="dlg"><span class="k">完整旅程・最後一站</span><span class="h">已知的盡頭</span><p>'+(arrived ? '旅程在這裡結束，但路沒有。前面是還不知道的事，想走就繼續往霧裡走。' : '前往中…')+'</p><div class="acts"><button type="button" class="btn sm primary" data-act="endtour">自己往前走</button></div></div>');
+    }
+    return;
+  }
+  if(ui.near){
+    const n = ui.near;
+    if(n.kind === 'shop'){
+      const th = n.shop.th;
+      setPrompt('<div class="dlg"><span class="k">第'+(chIdx(th.chapterId)+1)+'章・'+th.books.length+' 段經歷</span><span class="h">'+esc(th.title)+'</span>'+(has(th.summary)?'<p>'+esc(th.summary)+'</p>':'<p>'+th.books.map(b => esc(b.title)).join('、')+'</p>')+'<div class="acts"><button type="button" class="btn sm primary" data-act="open" data-id="'+th.id+'">E　進店翻閱</button></div></div>');
+    } else setPrompt('<div class="dlg"><span class="h">'+esc(n.label)+'</span><div class="acts"><button type="button" class="btn sm primary" data-act="'+n.kind+'">E　打開</button></div></div>');
+    return;
+  }
+  const s = sOf(player.z);
+  if(s > KNOWN_END + 4){
+    const d = s - KNOWN_END; let line = FOG_LINES[0][1];
+    FOG_LINES.forEach(([at, txt]) => { if(d >= at) line = txt; });
+    setPrompt('<div class="dlg" style="background:rgba(244,235,221,.92)"><span class="k">未知領域・已走 '+Math.floor(d)+' m・最遠 '+Math.floor(Math.max(0, player.maxS - KNOWN_END))+' m</span><p>'+line+'</p>'+(d >= 220 ? '<div class="acts"><button type="button" class="btn sm primary" data-act="backcontact">回聯絡站</button></div>' : '')+'</div>');
+    return;
+  }
+  setPrompt('');
+}
+
+/* ================= overlays ================= */
+function openShop(id, bi){
+  const s = shops.find(x => x.id === id); if(!s) return;
+  const th = s.th, ci = chIdx(th.chapterId), c = CHS[ci] || {};
+  bi = Math.max(0, Math.min(th.books.length - 1, bi || 0));
+  const st = th.books[bi];
+  if(st){ ui.visited.add(st.id); cartCount(); }
+  const ti = THEMES.indexOf(th), nextTh = THEMES[ti + 1];
+  const shelf = th.books.map((b,j) => {
+    const col = b.domains[0] ? domOf(b.domains[0]).color : '#C9B8A6';
+    return '<button type="button" class="shelf-book" data-act="book" data-id="'+th.id+'" data-i="'+j+'" aria-pressed="'+(j===bi)+'"><span class="spn" style="background:'+col+'"></span><span><b>'+esc(b.title||'未命名的經歷')+'</b><small>'+esc(b.org||'')+(b.when?'・'+esc(b.when):'')+'</small></span>'+(ui.visited.has(b.id)?'<i>已交換</i>':'')+'</button>';
+  }).join('');
+  let detail = '<div class="media">這個主題還沒有經歷。</div>';
+  if(st){
+    const spine = st.domains[0] ? domOf(st.domains[0]).color : '#F2B33D';
+    detail = '<div style="display:flex;flex-direction:column;gap:10px"><div><span class="k" style="font-family:var(--f-display);font-size:12px;color:#5A4250">'+esc(st.org||'')+(st.when?'・'+esc(st.when):'')+'</span><h3 style="margin:2px 0 0;font-family:var(--f-display);font-weight:400;font-size:22px">'+esc(st.title||'未命名的經歷')+'</h3></div>'+
+      (has(st.role)?'<div class="role">我的角色：<b>'+esc(st.role)+'</b></div>':'')+(st.demo === 'hover' ? hoverHTML(!!st.explain) : '<div class="media" style="min-height:150px">'+(has(st.media)?esc(st.media):'【作品內容】截圖／系統架構圖／影片')+'</div>')+
+      '<p style="margin:0;font-size:15px;line-height:1.8;color:#3A2A36">'+todo(st.oneLiner,'一句話')+'</p><p style="margin:0;font-size:14px;line-height:1.8;color:#3A2A36;white-space:pre-line">'+todo(st.story,'導覽旁白')+'</p>'+
+      '<div class="tags">'+st.domains.map(d => '<span><i style="background:'+domOf(d).color+'"></i>'+esc(domOf(d).label)+'</span>').join('')+'</div>'+
+      '<span style="font-family:var(--f-display);font-size:18px">交換</span>'+
+      '<div class="side"><div class="cov" style="background:#2F6E5E"></div><div><div class="t">我借出的書</div><div class="n">'+todo(st.gave,'書名')+'</div><p>'+todo(st.gaveDetail,'我帶進這裡的能力')+'</p><div class="badge">✓ 複本仍在我的書架上：知識不會因為借出而變少</div></div></div>'+
+      '<div style="text-align:center;font-family:var(--f-display);font-size:20px;color:#5A4250">⇅</div>'+
+      '<div class="side"><div class="cov" style="background:'+spine+'"></div><div><div class="t">我換回的書</div><div class="n">'+todo(st.got,'書名')+'</div><p>'+todo(st.gotDetail,'我從這裡學到的')+'</p><div class="badge" style="border-color:#B07A10;background:#FFF1D1;color:#6B4A00">已收進背包</div></div></div>'+
+      (has(st.quote)?'<div class="quote">'+esc(st.quote)+'</div>':'')+'</div>';
+  }
+  $('shopOv').innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shopTitle"><header style="background:'+s.color+'"><div><span class="k">第'+(ci+1)+'章・'+esc(c.title||'')+(c.years?'　'+esc(c.years):'')+'</span><h2 id="shopTitle">'+esc(th.title)+'</h2>'+(has(th.summary)?'<p style="margin:4px 0 0;font-size:14px">'+esc(th.summary)+'</p>':'')+'</div><button type="button" class="btn sm" data-act="close">關閉</button></header>'+
+    '<div class="body shop-body"><div class="shelf"><span style="font-family:var(--f-display);font-size:14px;color:#5A4250">書架・'+th.books.length+' 本</span>'+shelf+'</div>'+detail+'</div>'+
+    '<div class="foot"><button type="button" class="btn sm" data-act="close">← 回到路上</button><button type="button" class="btn sm" data-act="catalog">打開圖書目錄</button>'+
+    (bi + 1 < th.books.length ? '<button type="button" class="btn sm primary" data-act="book" data-id="'+th.id+'" data-i="'+(bi+1)+'">下一本：'+esc(th.books[bi+1].title||'')+' →</button>' : (nextTh?'<button type="button" class="btn sm primary" data-act="gonext" data-id="'+nextTh.id+'">前往下一間店：'+esc(nextTh.title)+' →</button>':'<button type="button" class="btn sm primary" data-act="gocontact">前往聯絡站 →</button>'))+'</div></div>';
+  showOv('shopOv');
+  if(st && st.demo === 'hover') hvStart(); else HV.on = false;
+}
+function openContact(){
+  const c = DATA.contact;
+  $('shopOv').innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ctTitle" style="width:min(720px,100%)"><header style="background:#F2B33D"><div><span class="k">已知的路的盡頭</span><h2 id="ctTitle">聯絡站</h2></div><button type="button" class="btn sm" data-act="close">關閉</button></header>'+
+    '<div class="cat"><p style="margin:0;font-family:var(--f-display);font-size:20px">這一路，你陪我換到了 '+ui.visited.size+' 本書</p><p style="margin:0;font-size:15px;color:#3A2A36">'+todo(c.closing,'結尾的話')+'</p>'+
+    '<div class="contact-list">'+contactRows(c)+'</div>'+
+    '<p style="margin:0;font-size:14px;color:#5A4250">聯絡站後面，路還在繼續，只是還沒有名字。</p></div>'+
+    '<div class="foot"><button type="button" class="btn sm" data-act="close">← 回到路上</button><button type="button" class="btn sm primary" data-act="gofog">往未知走 →</button></div></div>';
+  showOv('shopOv');
+}
+function openCatalog(){
+  const f = ui.catDom || null;
+  const groups = CHS.map((c,i) => {
+    const list = THEMES.filter(t => chIdx(t.chapterId) === i && (!f || t.doms.includes(f)));
+    if(!list.length) return '';
+    return '<div class="cat-ch"><h3><i style="width:12px;height:16px;border:2px solid #2B1D2E;display:inline-block;background:'+CH_COLORS[i%CH_COLORS.length]+'"></i>第'+(i+1)+'章・'+esc(c.title||'')+(c.years?'<small style="font-family:var(--f-body);font-size:13px;color:#5A4250">　'+esc(c.years)+'</small>':'')+'</h3><div class="cat-grid">'+
+      list.map(t => '<article class="bk"><div class="sp" style="background:'+CH_COLORS[i%CH_COLORS.length]+'"></div><div class="in"><b>'+esc(t.title)+'</b>'+(has(t.summary)?'<small>'+esc(t.summary)+'</small>':'')+
+        '<ul class="bk-list">'+t.books.map((b,j) => (!f || b.domains.includes(f)) ? '<li><button type="button" data-act="open" data-id="'+t.id+'" data-i="'+j+'"><span class="dot" style="background:'+(b.domains[0]?domOf(b.domains[0]).color:'#C9B8A6')+'"></span>'+esc(b.title||'未命名的經歷')+'</button></li>' : '').join('')+'</ul></div>'+
+        '<div class="acts"><button type="button" data-act="goto" data-id="'+t.id+'">帶我去這間店</button><button type="button" data-act="open" data-id="'+t.id+'">進店翻閱</button></div></article>').join('')+'</div></div>';
+  }).join('');
+  const chips = '<button type="button" class="chip" data-act="catf" data-id="" aria-pressed="'+(!f)+'">全部</button>' + DOMS.map(d => '<button type="button" class="chip" data-act="catf" data-id="'+d.id+'" aria-pressed="'+(f===d.id)+'"><i style="background:'+d.color+'"></i>'+esc(d.label)+'</button>').join('');
+  $('catOv').innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="catTitle"><header><div><span class="k">'+esc(P.name||'')+'・'+esc(P.role||'')+'</span><h2 id="catTitle">圖書目錄</h2><p style="margin:6px 0 0;font-size:14px;color:#3A2A36;max-width:60ch">'+esc(P.intro||'')+'</p></div><button type="button" class="btn sm" data-act="close">關閉</button></header>'+
+    '<div class="cat"><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span style="font-family:var(--f-display);font-size:14px;margin-right:4px">領域</span>'+chips+'</div>'+groups+
+    '<div class="contact-list">'+contactRows(DATA.contact)+'</div></div></div>';
+  showOv('catOv');
+}
+function showOv(id){ ['introOv','shopOv','catOv','packOv'].forEach(k => $(k).hidden = k !== id); const f = $(id).querySelector(id === 'introOv' ? '.entry' : 'button'); if(f) f.focus(); syncSel(); }
+function closeOv(){ ['introOv','shopOv','catOv','packOv'].forEach(k => $(k).hidden = true); syncSel(); }
+const anyOv = () => !$('introOv').hidden || !$('shopOv').hidden || !$('catOv').hidden || !$('packOv').hidden;
+
+/* ================= backpack sheet: one looping pixel animation per interest ================= */
+const PS = 4, PG = 32; // 32x32 pixel grid drawn at 4x
+function pxr(ctx, x, y, w, h, c){ ctx.fillStyle = c; ctx.fillRect(Math.round(x)*PS, Math.round(y)*PS, w*PS, h*PS); }
+const ANIM = {
+  book(ctx, t){
+    pxr(ctx,0,0,PG,PG,'#FFF1DE');
+    pxr(ctx,3,24,26,3,'#8E3A2A'); pxr(ctx,3,26,26,1,'#2B1D2E');
+    pxr(ctx,4,12,12,13,'#2B1D2E'); pxr(ctx,16,12,12,13,'#2B1D2E');
+    pxr(ctx,5,13,10,11,'#F4EBDD'); pxr(ctx,17,13,10,11,'#F4EBDD');
+    for(let r = 0; r < 4; r++){ pxr(ctx,6,15+r*2,8 - (r%2)*2,1,'#B9A48E'); pxr(ctx,18,15+r*2,8 - ((r+1)%2)*2,1,'#B9A48E'); }
+    pxr(ctx,15,12,2,13,'#6E4426');
+    const ph = (t % 1.8) / 1.8; const c = Math.cos(ph * Math.PI); const w = Math.max(1, Math.round(10 * Math.abs(c)));
+    const lift = Math.round(Math.sin(ph * Math.PI) * 3);
+    if(c > 0){ pxr(ctx,17,13-lift,w,11,'#EFE3CF'); pxr(ctx,17+w-1,13-lift,1,11,'#2B1D2E'); }
+    else { pxr(ctx,15-w,13-lift,w,11,'#EFE3CF'); pxr(ctx,15-w,13-lift,1,11,'#2B1D2E'); }
+    if(Math.floor(t * 3) % 2) pxr(ctx,25,6,1,1,'#F2B33D'); else pxr(ctx,7,7,1,1,'#F2B33D');
+  },
+  coffee(ctx, t){
+    pxr(ctx,0,0,PG,PG,'#F6E6D6');
+    pxr(ctx,5,27,22,2,'#2B1D2E'); pxr(ctx,6,26,20,1,'#C9B8A6');
+    pxr(ctx,8,14,15,13,'#2B1D2E'); pxr(ctx,9,15,13,11,'#F4EBDD'); pxr(ctx,9,15,13,3,'#6E4426'); pxr(ctx,11,16,4,1,'#8E5A3A');
+    pxr(ctx,23,16,4,7,'#2B1D2E'); pxr(ctx,23,18,2,3,'#F6E6D6');
+    pxr(ctx,10,20,2,4,'#E8D6C0');
+    for(let k = 0; k < 3; k++){
+      for(let i = 0; i < 4; i++){
+        const p = ((t * 0.9 + i * 0.25 + k * 0.33) % 1);
+        const y = 12 - p * 11; const x = 11 + k * 4 + Math.round(Math.sin(y * 0.7 + t * 2 + k) * 1.2);
+        ctx.globalAlpha = 1 - p; pxr(ctx,x,y,1,1,'#A89C90'); ctx.globalAlpha = 1;
+      }
+    }
+  },
+  dance(ctx, t){
+    t = Math.max(0, t);
+    pxr(ctx,0,0,PG,PG,'#F1E4F5');
+    pxr(ctx,0,26,PG,6,'#3A2A36'); for(let i = 0; i < 8; i++) pxr(ctx,i*4,26,2,1, (i + Math.floor(t*4)) % 2 ? '#9B6BB0' : '#F2B33D');
+    const beat = Math.floor(t * 3.2) % 4, bob = (Math.floor(t * 6.4) % 2);
+    const x = 14 + [0,2,0,-2][beat], y = 8 + bob;
+    ctx.globalAlpha = 0.25; pxr(ctx,x-5,25,13,1,'#2B1D2E'); ctx.globalAlpha = 1;
+    pxr(ctx,x,y,4,4,'#F2C29B'); pxr(ctx,x,y,4,1,'#4A2E22'); pxr(ctx,x-1,y+1,1,2,'#F2B33D'); pxr(ctx,x+4,y+1,1,2,'#F2B33D');
+    pxr(ctx,x-1,y+4,6,6,'#9B6BB0');
+    const arms = [[[-4,-1],[7,3]],[[-4,3],[7,-1]],[[-4,-2],[7,-2]],[[-3,5],[6,5]]][beat];
+    pxr(ctx,x+arms[0][0],y+4+arms[0][1],3,1,'#F2C29B'); pxr(ctx,x+arms[1][0],y+4+arms[1][1],3,1,'#F2C29B');
+    pxr(ctx,x+arms[0][0]+ (arms[0][1] < 0 ? 0 : 2),y+4+Math.min(arms[0][1],0),1,Math.abs(arms[0][1])+1,'#9B6BB0');
+    const legs = [[0,4],[1,3],[-1,5],[0,4]][beat];
+    pxr(ctx,x+legs[0],y+10,2,6,'#3D4A6B'); pxr(ctx,x+legs[1],y+10,2,6 - (beat === 2 ? 2 : 0),'#3D4A6B');
+    pxr(ctx,x+legs[0]-1,y+16,3,1,'#F4EBDD'); pxr(ctx,x+legs[1],y+16 - (beat === 2 ? 2 : 0),3,1,'#F4EBDD');
+    for(let i = 0; i < 3; i++){ const p = (t * 0.6 + i * 0.33) % 1; const nx = 4 + i * 11 + Math.round(Math.sin(t * 2 + i) * 2), ny = 20 - p * 18; ctx.globalAlpha = 1 - p; pxr(ctx,nx,ny,2,2,['#D94F3D','#3E7CB1','#F2B33D'][i]); pxr(ctx,nx+1,ny-3,1,3,'#2B1D2E'); ctx.globalAlpha = 1; }
+  },
+  shoe(ctx, t){
+    pxr(ctx,0,0,PG,PG,'#E7F0DA');
+    pxr(ctx,0,27,PG,5,'#C8553D'); pxr(ctx,0,27,PG,1,'#F4EBDD'); pxr(ctx,0,30,PG,1,'#F4EBDD');
+    const period = 2.0, ph = (t % period) / period;
+    const hx = 34 - ph * 46; // hurdle slides past
+    pxr(ctx,hx,20,1,7,'#2B1D2E'); pxr(ctx,hx+6,20,1,7,'#2B1D2E'); pxr(ctx,hx,19,7,1,'#F4EBDD'); pxr(ctx,hx+1,19,2,1,'#2B1D2E'); pxr(ctx,hx+4,19,2,1,'#2B1D2E');
+    const rx = 9; const d = hx + 3 - (rx + 2);
+    const jump = Math.abs(d) < 7 ? Math.round(Math.cos(d / 7 * Math.PI / 2) * 7) : 0;
+    const y = 15 - jump; const f = Math.floor(t * 10) % 2;
+    pxr(ctx,rx+1,y,3,3,'#F2C29B'); pxr(ctx,rx+1,y,3,1,'#4A2E22');
+    pxr(ctx,rx,y+3,4,5,'#2F6E5E'); pxr(ctx,rx+4,y+4,2,1,'#F2C29B'); pxr(ctx,rx-2,y+4,2,1,'#F2C29B');
+    if(jump > 2){ pxr(ctx,rx+3,y+8,4,1,'#3D4A6B'); pxr(ctx,rx-3,y+8,4,1,'#3D4A6B'); pxr(ctx,rx+7,y+7,1,2,'#F4EBDD'); }
+    else if(f){ pxr(ctx,rx,y+8,1,4,'#3D4A6B'); pxr(ctx,rx+3,y+8,1,3,'#3D4A6B'); pxr(ctx,rx+4,y+11,2,1,'#3D4A6B'); }
+    else { pxr(ctx,rx+1,y+8,1,4,'#3D4A6B'); pxr(ctx,rx+2,y+8,1,4,'#3D4A6B'); }
+    for(let i = 0; i < 3; i++) pxr(ctx,rx - 4 - i*3, y + 4 + i, 2, 1, '#B9C9A6');
+  },
+  gear(ctx, t){
+    pxr(ctx,0,0,PG,PG,'#ECE6F2');
+    const cx = 14, cy = 15, a0 = t * 1.4;
+    for(let y = 0; y < PG; y++) for(let x = 0; x < PG; x++){
+      const dx = x + 0.5 - cx, dy = y + 0.5 - cy, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx) - a0;
+      const tooth = (((a % (Math.PI/4)) + Math.PI/4) % (Math.PI/4)) < Math.PI/8;
+      const R = tooth ? 10 : 8;
+      if(r < R && r >= 3){ ctx.fillStyle = r > R - 1.2 ? '#B07A10' : (dx + dy < 0 ? '#F7C65E' : '#F2B33D'); ctx.fillRect(x*PS, y*PS, PS, PS); }
+      else if(r < 3 && r >= 2){ ctx.fillStyle = '#B07A10'; ctx.fillRect(x*PS, y*PS, PS, PS); }
+    }
+    pxr(ctx,22,23,8,2,'#2B1D2E'); pxr(ctx,20,24,3,1,'#9B6BB0'); pxr(ctx,29,22,2,1,'#C9D2DC');
+    const sp = Math.floor(t * 8) % 4;
+    [[19,22],[18,25],[21,21],[17,23]].forEach(([x,y],i) => { if((i + sp) % 3 === 0) pxr(ctx,x,y,1,1,'#FFE7A8'); });
+  }
+};
+function drawStatic(ctx, key){
+  pxr(ctx,0,0,PG,PG,'#F4EBDD');
+  const rows = ICONS[key] || ICONS.book;
+  rows.forEach((row,y) => { for(let x = 0; x < row.length; x++){ const c = row[x]; if(c !== '.') pxr(ctx, 4 + x*3, 4 + y*3, 3, 3, PAL[c]); } });
+}
+let packRAF = 0;
+function openPack(){
+  const cur = player.chapter >= 0 ? player.chapter : (player.chapter === -2 ? nCh - 1 : 0);
+  $('packOv').innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="packTitle"><header style="background:#C8553D;color:#F4EBDD"><div><span class="k" style="color:#F4EBDD">'+PACK_NAMES[player.level - 1]+'・走到哪一章，背包裡就多一樣</span><h2 id="packTitle">背包・一路陪著我的興趣</h2></div><button type="button" class="btn sm" data-act="close">關閉</button></header>'+
+    '<div class="pack-grid">'+DATA.interests.map((it,i) => {
+      const ci = chIdx(it.chapterId), c = CHS[ci] || {};
+      const later = ci > cur;
+      return '<article class="pk'+(later?' later':'')+'"><canvas width="'+(PG*PS)+'" height="'+(PG*PS)+'" data-anim="'+esc(it.icon)+'" aria-label="'+esc(it.label)+'的像素動畫" role="img"></canvas><div class="pk-text"><span class="k">'+(ci >= 0 ? '第'+(ci+1)+'章・'+esc(c.title||'')+' 開始背著' : '')+(later?'（你還沒走到）':'')+'</span><h3>'+esc(it.label||'未命名的興趣')+(it.icon === hero.key ? '<small class="you">你選的角色</small>' : '')+'</h3><p>'+todo(it.story,'這個興趣怎麼陪著我')+'</p></div></article>';
+    }).join('')+'</div></div>';
+  showOv('packOv');
+  const cvs = [...$('packOv').querySelectorAll('canvas')];
+  const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const t0 = performance.now();
+  cancelAnimationFrame(packRAF);
+  const frame = now => {
+    if($('packOv').hidden) return;
+    const t = (now - t0) / 1000;
+    cvs.forEach(cv => { const ctx = cv.getContext('2d'); const f = ANIM[cv.dataset.anim]; if(f) f(ctx, still ? 0.6 : t); else drawStatic(ctx, cv.dataset.anim); });
+    if(!still) packRAF = requestAnimationFrame(frame);
+  };
+  packRAF = requestAnimationFrame(frame);
+}
+
+/* ================= playable demo + explainer: grey-box autotune on a thrust-vectoring craft =================
+   Plant (same structure the real tool identifies):  omega_dot = K * u_act,  u_act' = (u - u_act)/tau_m
+   Controller (PX4 layout): attitude P -> rate setpoint -> rate PID (D on measured angular acceleration). */
+const HV_PLANT = {K:1, tau:0.08};
+const HV_START = {ka:5, p:0.8, i:0, d:0};
+const HV = {on:false, raf:0, th:0, w:0, ua:0, acc:0, integ:0, sp:0, off:0, ka:5, p:0.8, i:0, d:0, gust:0, gustDir:1, hist:[], t:0, last:0, peak:0, gustAt:null, result:'', tune:null, crashed:0, model:null, mult:3, log:[]};
+function hvDesign(K, tau, lam){ // the repo's pole placement: three closed-loop poles at s = -1/lambda
+  let P, I, D = (3 * tau / lam - 1) / K;
+  if(D < 0){ D = 0; P = (2*lam - 3*tau) / (K * lam*lam); I = (lam - 2*tau) / (K * lam*lam*lam); }
+  else { P = 3 * tau / (K * lam*lam); I = tau / (K * lam*lam*lam); }
+  return {p:P, i:I, d:D, ka:1 / (4 * 0.8 * 0.8 * lam)}; // attitude P for damping ratio 0.8
+}
+function hvIdentify(log){ // fit  d(omega) = K * integral(lag-filtered u) + bias * t  over a grid of tau (least squares)
+  let best = null; const t0 = log[0].t, w0 = log[0].w;
+  for(let tau = 0.02; tau <= 0.2001; tau += 0.005){
+    let uf = log[0].u, X = 0, sxx = 0, sxt = 0, stt = 0, sxy = 0, sty = 0; const xs = [], ts = [], ys = [];
+    for(let n = 1; n < log.length; n++){
+      const dt = log[n].t - log[n-1].t; uf += (log[n-1].u - uf) / tau * dt; X += uf * dt;
+      const tt = log[n].t - t0, y = log[n].w - w0; xs.push(X); ts.push(tt); ys.push(y);
+      sxx += X*X; sxt += X*tt; stt += tt*tt; sxy += X*y; sty += tt*y;
+    }
+    const det = sxx*stt - sxt*sxt || 1, K = (sxy*stt - sty*sxt) / det, bias = (sty*sxx - sxy*sxt) / det;
+    let res = 0; for(let n = 0; n < xs.length; n++){ const e = ys[n] - K*xs[n] - bias*ts[n]; res += e*e; }
+    if(!best || res < best.res) best = {K, tau, res};
+  }
+  return best;
+}
+function hoverHTML(explain){
+  const steps = [
+    ['懸停校準','先穩穩懸停幾秒，記下這台機身、這顆電池懸停時的馬達輸出，當作推力的基準點。'],
+    ['輕推機身','每個軸快速左右各推一下（±4° 的 doublet）。幅度很小，但足夠看出機身怎麼反應。'],
+    ['辨識模型','把「控制器出了多少力」和「機身轉得多快」對起來，回歸出兩個數：受控體增益 K 和馬達反應時間 τm。模型是 G(s) = K ∕ ( s·(τm·s + 1) )。'],
+    ['直接算出 PID','不試誤。指定閉迴路要多快（λ），把三個極點都放在 −1∕λ，增益直接有解：P = 3τm∕(Kλ²)、I = τm∕(Kλ³)、D = (3τm∕λ − 1)∕K，外圈姿態 P = 1∕(4ζ²λ)。'],
+    ['驗證，不對就退','寫入後再推一次，量實際的反應時間，和設計值比。偏慢就加、振盪就減；變差就自動回滾到上一組參數。']
+  ];
+  return '<div class="hv"><div class="hv-head"><b>試試看：讓它在陣風裡穩住</b><span>簡化的 2D 示範・單軸</span></div>'+
+    '<canvas id="hvCv" width="640" height="250" role="img" aria-label="推力向量飛行器懸停模擬，右側是姿態誤差曲線"></canvas>'+
+    '<div class="hv-row"><label for="hvKa">姿態 P<output id="hvKaO"></output></label><input id="hvKa" type="range" min="0" max="12" step="0.1" data-gain="ka"></div>'+
+    '<div class="hv-row"><label for="hvP">角速率 P<output id="hvPO"></output></label><input id="hvP" type="range" min="0" max="15" step="0.1" data-gain="p"></div>'+
+    '<div class="hv-row"><label for="hvI">角速率 I<output id="hvIO"></output></label><input id="hvI" type="range" min="0" max="30" step="0.1" data-gain="i"></div>'+
+    '<div class="hv-row"><label for="hvD">角速率 D<output id="hvDO"></output></label><input id="hvD" type="range" min="0" max="1.5" step="0.01" data-gain="d"></div>'+
+    '<div class="hv-row" id="hvLamRow" hidden><label for="hvLam" style="color:#22504A">反應速度 λ<output id="hvLamO"></output></label><input id="hvLam" type="range" min="1.9" max="5" step="0.1" data-lam="1"></div>'+
+    '<div class="hv-acts"><button type="button" class="btn sm" data-act="hv-gust">吹一陣風</button><button type="button" class="btn sm" data-act="hv-sp" id="hvSp">目標姿態：0°</button><button type="button" class="btn sm primary" data-act="hv-tune">讓我的 Autotune 來</button></div>'+
+    '<p class="hv-msg" id="hvMsg" role="status">這是飛控裡真正要調的四個數字。現在的參數會晃，拉拉看，或按「吹一陣風」。目標是讓誤差留在綠色的 ±1° 內。</p>'+
+    '<ol class="hv-steps" id="hvSteps">'+steps.map((s,i) => '<li data-step="'+(i+1)+'"><b>'+s[0]+'</b>'+(explain?'<span>'+s[1]+'</span>':'')+'<em id="hvS'+(i+1)+'"></em></li>').join('')+'</ol>'+
+    (explain ? '<div class="hv-why"><b>我的做法和一般自動調參不一樣的地方</b><ul>'+
+      '<li><b>灰箱，不是黑箱。</b>機身的物理結構用剛體力學先寫好，只從飛行資料辨識不知道的參數，所以完整流程只要大約 2 分鐘的飛行。</li>'+
+      '<li><b>K 是量出來的。</b>新版 PX4 不再送出率環的輸出，我用控制分配器的模型，從馬達訊號把它反推回來，直接回歸出控制器真正面對的增益。</li>'+
+      '<li><b>只剩一個旋鈕。</b>手調要調四個互相影響的數字；辨識完之後，只要決定「要多快」（λ），其他都由模型算出來。上面跑完 Autotune 後可以自己拉 λ 試試。</li>'+
+      '<li><b>順便得到數位分身。</b>量到 K 之後可以換回機身的慣量，留下一個之後能重複使用的機身模型。</li>'+
+      '<li><b>安全有三層。</b>寫入前先限幅和限制變化率；飛行中以 100 Hz 監控傾斜、角速率和圍欄；一旦變差，分三級回滾。</li></ul></div>' : '')+'</div>';
+}
+const HV_SL = [['Ka','ka',1],['P','p',2],['I','i',2],['D','d',2]];
+function hvSync(){
+  HV_SL.forEach(([n,k,dp]) => { const el = $('hv'+n); if(el){ el.value = HV[k]; $('hv'+n+'O').textContent = (+HV[k]).toFixed(dp); } });
+  const b = $('hvSp'); if(b) b.textContent = '目標姿態：' + HV.sp + '°';
+  const l = $('hvLam'); if(l && HV.model){ $('hvLamRow').hidden = false; l.value = HV.mult; $('hvLamO').textContent = HV.mult.toFixed(1) + ' × τm = ' + Math.round(HV.mult * HV.model.tau * 1000) + ' ms'; }
+}
+function hvStepUI(n, txt, state){ const li = $('hvSteps') && $('hvSteps').querySelector('[data-step="'+n+'"]'); if(!li) return; if(state) li.className = state; if(txt != null) $('hvS'+n).textContent = txt; }
+function hvReset(keepGains){
+  HV.th = HV.sp + 6; HV.w = 0; HV.ua = 0; HV.acc = 0; HV.integ = 0; HV.off = 0; HV.gust = 0; HV.hist = []; HV.t = 0; HV.peak = 0; HV.gustAt = null; HV.tune = null;
+  if(!keepGains) Object.assign(HV, HV_START);
+}
+function hvStart(){
+  if(!$('hvCv')) { HV.on = false; return; }
+  hvReset(false); HV.sp = 0; HV.result = ''; HV.model = null; HV.mult = 3; hvSync();
+  HV.on = true; HV.last = performance.now(); cancelAnimationFrame(HV.raf); HV.raf = requestAnimationFrame(hvFrame);
+}
+function hvGust(){ if(HV.tune) return; HV.gust = 0.22; HV.gustDir = Math.random() < 0.5 ? -1 : 1; HV.gustAt = HV.t; HV.peak = 0; HV.result = ''; }
+function hvTuneStart(){
+  if(HV.tune) return;
+  Object.assign(HV, HV_START); HV.th = HV.sp; HV.w = 0; HV.ua = 0; HV.acc = 0; HV.integ = 0; HV.gustAt = null; HV.log = []; hvSync();
+  HV.tune = {t:0, phase:'hover', from:null, to:null, rise:null};
+  for(let n = 1; n <= 5; n++) hvStepUI(n, '', 'idle');
+  hvStepUI(1, '懸停中…', 'on'); HV.result = 'Autotune 啟動：先回到保守的起始參數，穩穩懸停。';
+}
+function hvTuneTick(dt){
+  const T = HV.tune; T.t += dt; const t = T.t;
+  if(T.phase === 'hover' && t > 0.9){ T.phase = 'excite'; hvStepUI(1, '基準點已記錄', 'done'); hvStepUI(2, '打 doublet：±4°', 'on'); HV.result = '輕推機身兩次，記錄它的反應。'; }
+  if(T.phase === 'excite'){
+    const u = (t - 0.9) % 1.2; HV.off = u < 0.25 ? 4 : (u < 0.5 ? -4 : 0);
+    if(t > 3.3){
+      T.phase = 'fit'; HV.off = 0; const m = hvIdentify(HV.log); HV.model = {K:m.K, tau:m.tau};
+      hvStepUI(2, '兩組 doublet，共 ' + HV.log.length + ' 筆資料', 'done');
+      hvStepUI(3, '這台：K = ' + m.K.toFixed(2) + '、τm = ' + Math.round(m.tau * 1000) + ' ms', 'on'); HV.result = '從資料回歸出機身的模型。';
+    }
+  }
+  if(T.phase === 'fit' && t > 4.3){
+    T.phase = 'design'; HV.mult = 3; const lam = HV.mult * HV.model.tau; T.to = hvDesign(HV.model.K, HV.model.tau, lam); T.from = {ka:HV.ka, p:HV.p, i:HV.i, d:HV.d};
+    hvStepUI(3, null, 'done'); hvStepUI(4, 'λ = 3 × τm = ' + Math.round(lam*1000) + ' ms → 姿態 P ' + T.to.ka.toFixed(2) + '、角速率 P ' + T.to.p.toFixed(2) + '・I ' + T.to.i.toFixed(2) + '・D ' + T.to.d.toFixed(2), 'on');
+    HV.result = '用模型直接算出四個增益，先取保守的 λ = 3 × τm。';
+  }
+  if(T.phase === 'design' && t > 5.3){ T.phase = 'write'; hvStepUI(4, null, 'done'); hvStepUI(5, '寫入參數…', 'on'); }
+  if(T.phase === 'write'){
+    const k = Math.min(1, (t - 5.3) / 0.9); ['ka','p','i','d'].forEach(g => HV[g] = T.from[g] + (T.to[g] - T.from[g]) * k); hvSync();
+    if(k >= 1){ T.phase = 'verify'; T.v0 = HV.th; T.vt = t; HV.off = 4; hvStepUI(5, '再推一次，量實際反應…', 'on'); }
+  }
+  if(T.phase === 'verify'){
+    if(T.rise == null && (HV.th - T.v0) >= 0.632 * 4) T.rise = t - T.vt;
+    if(t - T.vt > 2.2){
+      HV.off = 0; const lam = HV.mult * HV.model.tau, exp = 2 * lam, ratio = T.rise != null ? T.rise / exp : 9;
+      const ok = ratio > 0.5 && ratio < 2;
+      hvStepUI(5, '實測 ' + (T.rise != null ? Math.round(T.rise*1000) + ' ms' : '太慢') + '，設計值 ' + Math.round(exp*1000) + ' ms，比值 ' + ratio.toFixed(2) + (ok ? ' → 符合設計' : ' → 偏離設計，回滾'), 'done');
+      HV.tune = null; HV.result = 'Autotune 完成。再吹一陣風看看；也可以拉「反應速度 λ」，一個旋鈕就換一整組參數。'; hvSync();
+    }
+  }
+}
+function hvStep(dt){
+  if(HV.tune) hvTuneTick(dt);
+  const rateSp = HV.ka * (HV.sp + HV.off - HV.th), er = rateSp - HV.w;
+  HV.integ = Math.max(-80, Math.min(80, HV.integ + er * dt));
+  const cmd = Math.max(-400, Math.min(400, HV.p * er + HV.i * HV.integ - HV.d * HV.acc));
+  if(HV.tune && (HV.tune.phase === 'excite' || (HV.tune.phase === 'hover' && HV.tune.t > 0.5))) HV.log.push({t:HV.t, u:cmd, w:HV.w}); // start logging while still in steady hover, so the filter state is known
+  HV.ua += (cmd - HV.ua) / HV_PLANT.tau * dt;
+  let d = (Math.sin(HV.t * 2.3) + Math.sin(HV.t * 5.1 + 1)) * 0.5;
+  if(HV.gust > 0){ d += HV.gustDir * 260; HV.gust -= dt; }
+  const wdot = HV_PLANT.K * HV.ua + d;
+  HV.acc += (wdot - HV.acc) / 0.02 * dt;
+  HV.w += wdot * dt; HV.th += HV.w * dt; HV.t += dt;
+  if(Math.abs(HV.th - HV.sp) > 75){ HV.crashed = 1.2; hvReset(true); HV.result = '翻過去了。增益之間互相影響：姿態 P 太大、角速率 P 太小時，修正會越修越過頭。'; }
+  if(HV.gustAt != null) HV.peak = Math.max(HV.peak, Math.abs(HV.th - HV.sp));
+}
+function hvObserve(){ // once per rendered frame (~60 Hz): 360 samples is about 6 s
+  HV.hist.push(HV.th - HV.sp); if(HV.hist.length > 360) HV.hist.shift();
+  if(HV.gustAt != null && !HV.tune){
+    const tail = HV.hist.slice(-45);
+    if(HV.t - HV.gustAt > 0.9 && tail.every(v => Math.abs(v) <= 1)){
+      HV.result = '這陣風最大吹偏 ' + HV.peak.toFixed(1) + '°，' + Math.max(0.1, HV.t - HV.gustAt - 0.75).toFixed(1) + ' 秒後回到 ±1° 內。' + (HV.peak < 12 ? '穩。' : (HV.model ? '這是保守的設定。把「反應速度 λ」往左拉，會更快回穩。' : '還可以更好。'));
+      HV.gustAt = null;
+    } else if(HV.t - HV.gustAt > 6){ HV.result = '6 秒了還沒回到 ±1° 內（最大偏了 ' + HV.peak.toFixed(1) + '°）。四個數字要一起配，或交給 Autotune。'; HV.gustAt = null; }
+  }
+}
+function hvDraw(){
+  const cv = $('hvCv'); if(!cv) return; const c = cv.getContext('2d'); const W = cv.width, H = cv.height, LW = 330;
+  c.fillStyle = '#F6D7B0'; c.fillRect(0,0,LW,H); c.fillStyle = '#EBB48C'; c.fillRect(0,0,LW,60);
+  c.fillStyle = '#BFD79A'; c.fillRect(0,H-34,LW,34); c.fillStyle = '#8E7A66'; c.fillRect(0,H-36,LW,3);
+  if(HV.gust > 0){ c.strokeStyle = '#FFFFFF'; c.lineWidth = 3; for(let i = 0; i < 5; i++){ const y = 40 + i * 34, x0 = HV.gustDir > 0 ? 10 + (HV.t*300 + i*40) % 120 : LW - 10 - (HV.t*300 + i*40) % 120; c.beginPath(); c.moveTo(x0, y); c.lineTo(x0 + HV.gustDir * 46, y); c.stroke(); } }
+  const cx = LW/2, cy = 118;
+  c.save(); c.translate(cx, cy); c.rotate((HV.sp + HV.off) * Math.PI/180); c.strokeStyle = 'rgba(43,29,46,.35)'; c.setLineDash([6,5]); c.lineWidth = 2; c.beginPath(); c.moveTo(-120,0); c.lineTo(120,0); c.stroke(); c.restore(); c.setLineDash([]);
+  c.save(); c.translate(cx, cy + Math.sin(HV.t*3)*2); c.rotate(HV.th * Math.PI/180);
+  const noz = Math.max(-0.5, Math.min(0.5, HV.ua / 300));
+  [-78, 78].forEach((x,i) => {
+    c.save(); c.translate(x, 6); c.rotate(noz);
+    const fl = 18 + Math.random()*10 + Math.min(20, Math.abs(HV.ua)/12 * (Math.sign(HV.ua) === (i ? -1 : 1) ? 1 : 0.3));
+    c.fillStyle = '#F2B33D'; c.fillRect(-8, 16, 16, fl); c.fillStyle = '#FFF1C4'; c.fillRect(-4, 16, 8, fl*0.6);
+    c.fillStyle = '#2B1D2E'; c.fillRect(-16,-12,32,28); c.fillStyle = '#5E6B7A'; c.fillRect(-12,-8,24,20);
+    c.restore();
+  });
+  c.fillStyle = '#2B1D2E'; c.fillRect(-70,-9,140,18); c.fillStyle = '#C8553D'; c.fillRect(-66,-5,132,10);
+  c.fillStyle = '#2B1D2E'; c.fillRect(-26,-24,52,22); c.fillStyle = '#7FBCD9'; c.fillRect(-20,-20,40,12);
+  c.restore();
+  c.fillStyle = '#2B1D2E'; c.font = '14px DotGothic16, "Noto Sans TC", sans-serif'; c.textAlign = 'left';
+  c.fillText('姿態 ' + HV.th.toFixed(1) + '°', 10, 22);
+  if(HV.tune){ c.fillStyle = '#22504A'; c.fillText('Autotune：' + ({hover:'懸停校準',excite:'輕推機身',fit:'辨識模型',design:'計算 PID',write:'寫入參數',verify:'驗證'})[HV.tune.phase], 10, H - 46); }
+  if(HV.crashed > 0){ c.fillStyle = 'rgba(200,85,61,.25)'; c.fillRect(0,0,LW,H); }
+  const X0 = LW, CW = W - LW; c.fillStyle = '#2B1D2E'; c.fillRect(X0,0,CW,H);
+  const mid = H/2, sc = 7;
+  c.fillStyle = 'rgba(126,194,154,.28)'; c.fillRect(X0, mid - sc, CW, sc*2);
+  c.strokeStyle = '#6B5560'; c.lineWidth = 1; [-10,10].forEach(v => { c.beginPath(); c.moveTo(X0, mid - v*sc); c.lineTo(W, mid - v*sc); c.stroke(); });
+  c.strokeStyle = '#C9B8A6'; c.setLineDash([4,4]); c.beginPath(); c.moveTo(X0, mid); c.lineTo(W, mid); c.stroke(); c.setLineDash([]);
+  c.strokeStyle = '#F2B33D'; c.lineWidth = 2; c.beginPath();
+  HV.hist.forEach((v,i) => { const x = X0 + 8 + i * (CW - 16) / 360, y = Math.max(6, Math.min(H-6, mid - v*sc)); i ? c.lineTo(x,y) : c.moveTo(x,y); }); c.stroke();
+  c.fillStyle = '#C9B8A6'; c.font = '12px DotGothic16, "Noto Sans TC", sans-serif';
+  c.fillText('姿態誤差（最近 6 秒）', X0 + 10, 18); c.fillText('+10°', X0 + 10, mid - 10*sc - 4); c.fillText('−10°', X0 + 10, mid + 10*sc + 14);
+  c.fillStyle = '#7EC29A'; c.fillText('±1°', W - 34, mid - sc - 4);
+}
+function hvFrame(now){
+  if(!HV.on || $('shopOv').hidden || !$('hvCv')){ HV.on = false; return; }
+  let dt = Math.min(0.05, (now - HV.last) / 1000); HV.last = now;
+  if(HV.crashed > 0) HV.crashed -= dt;
+  for(let i = 0; i < 4; i++) hvStep(dt / 4);
+  hvObserve(); hvDraw();
+  const m = $('hvMsg'); if(m && HV.result && m.textContent !== HV.result) m.textContent = HV.result;
+  HV.raf = requestAnimationFrame(hvFrame);
+}
+document.addEventListener('input', e => {
+  const ds = e.target.dataset || {};
+  if(ds.gain){ if(HV.tune) return hvSync(); HV[ds.gain] = +e.target.value; hvSync(); }
+  if(ds.lam && HV.model && !HV.tune){ HV.mult = +e.target.value; Object.assign(HV, hvDesign(HV.model.K, HV.model.tau, HV.mult * HV.model.tau)); HV.integ = 0; hvSync(); HV.result = 'λ = ' + HV.mult.toFixed(1) + ' × τm：' + (HV.mult < 2.6 ? '反應快，但留的餘裕比較少。' : HV.mult > 3.6 ? '比較保守，反應慢一點。' : '保守的起點。') + '四個增益都跟著重算了，吹一陣風看看。'; }
+});
+
+/* ================= tour & navigation ================= */
+function tourLen(){ return THEMES.length + 2; }
+function tourStop(i){
+  if(i < THEMES.length){ const shop = shops.find(s => s.id === THEMES[i].id); return {kind:'shop', shop, point:shop.approach}; }
+  if(i === THEMES.length) return {kind:'contact', point:kiosks.contact.approach};
+  return {kind:'edge', point:{x:pathX(FRONTIER + 4), z:-(FRONTIER + 4)}};
+}
+function startTour(){ closeOv(); ui.tour = true; ui.tourIdx = 0; teleport({x:pathX(2), z:-2}); navTo(tourStop(0).point); }
+function nextTour(){ if(ui.tourIdx + 1 >= tourLen()){ endTour(); return; } ui.tourIdx++; navTo(tourStop(ui.tourIdx).point); }
+function endTour(){ ui.tour = false; ui.tourIdx = -1; ui.lastPrompt = null; }
+function navTo(p, openId){ ui.target = {x:p.x, z:p.z}; ui.pendingOpen = openId || null; ui.lastPrompt = null; }
+function teleport(p){ player.x = p.x; player.z = p.z; player.vx = player.vz = player.ax = player.az = 0; ui.target = null; ensureChunks(sOf(p.z)); }
+
+/* ================= physics ================= */
+function collide(){
+  const pr = 0.75;
+  if(!(hero.key === 'dance' && hero.jump > 0.12 && hero.jump < 0.9)) for(const o of obstacles){ const dx = player.x - o.x, dz = player.z - o.z, d = Math.hypot(dx, dz), m = o.r + pr; if(d < m && d > 1e-4){ player.x = o.x + dx/d*m; player.z = o.z + dz/d*m; } }
+  for(const b of blockers){
+    const c = Math.cos(b.rot), s = Math.sin(b.rot);
+    const dx = player.x - b.x, dz = player.z - b.z;
+    const lx = dx * c - dz * s, lz = dx * s + dz * c;
+    const qx = Math.max(-b.hw, Math.min(b.hw, lx)), qz = Math.max(-b.hd, Math.min(b.hd, lz));
+    const ex = lx - qx, ez = lz - qz, d = Math.hypot(ex, ez);
+    if(d < pr){
+      let fx, fz;
+      if(d > 1e-4){ fx = qx + ex/d*pr; fz = qz + ez/d*pr; }
+      else { const ox = b.hw - Math.abs(lx), oz = b.hd - Math.abs(lz); if(ox < oz){ fx = (Math.sign(lx) || 1) * (b.hw + pr); fz = lz; } else { fx = lx; fz = (Math.sign(lz) || 1) * (b.hd + pr); } }
+      player.x = b.x + fx * c + fz * s; player.z = b.z - fx * s + fz * c;
+    }
+  }
+  if(player.z > 7) player.z = 7;
+  const px = pathX(sOf(player.z)); if(player.x > px + SIDE_LIMIT) player.x = px + SIDE_LIMIT; if(player.x < px - SIDE_LIMIT) player.x = px - SIDE_LIMIT;
+}
+function avoid(dirx, dirz){
+  let ax = 0, az = 0;
+  for(const o of obstacles){ const dx = player.x - o.x, dz = player.z - o.z, d = Math.hypot(dx, dz); const R = o.r + 2.2; if(d < R && d > 1e-3){ const w = (R - d) / R; ax += dx/d * w; az += dz/d * w; } }
+  for(const b of blockers){ const dx = player.x - b.x, dz = player.z - b.z, d = Math.hypot(dx, dz); const R = Math.max(b.hw, b.hd) + 2; if(d < R && d > 1e-3){ const w = (R - d) / R * 0.8; ax += dx/d * w; az += dz/d * w; } }
+  const x = dirx + ax * 1.4, z = dirz + az * 1.4, l = Math.hypot(x, z) || 1; return [x/l, z/l];
+}
+
+const cam = {yaw:0.35, pitch:0.78, dist:17};
+const SPEED = 6.4;
+let last = performance.now();
+const tmpV = new THREE.Vector3();
+function step(now){
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; player.t += dt;
+  let ix = 0, iz = 0;
+  if(!anyOv()){
+    if(keys.KeyW || keys.ArrowUp) iz -= 1; if(keys.KeyS || keys.ArrowDown) iz += 1;
+    if(keys.KeyA || keys.ArrowLeft) ix -= 1; if(keys.KeyD || keys.ArrowRight) ix += 1;
+  }
+  let dx = 0, dz = 0;
+  if(ix || iz){
+    ui.target = null; if(ui.tour) endTour();
+    const sy = Math.sin(cam.yaw), cy = Math.cos(cam.yaw);
+    dx = ix * cy + iz * sy; dz = -ix * sy + iz * cy; const l = Math.hypot(dx, dz); dx /= l; dz /= l;
+  } else if(ui.target){
+    const tx = ui.target.x - player.x, tz = ui.target.z - player.z, d = Math.hypot(tx, tz);
+    if(d < 0.5){ ui.target = null; if(ui.pendingOpen){ const id = ui.pendingOpen; ui.pendingOpen = null; if(id === 'contact') openContact(); else if(id === 'catalog') openCatalog(); else openShop(id); } ui.lastPrompt = null; }
+    else { dx = tx / d; dz = tz / d; const slow = Math.min(1, d / 1.6); dx *= slow; dz *= slow; }
+  }
+  if((dx || dz) && (player.mode >= 2 || ui.target)){ const m = Math.hypot(dx, dz); const [ax, az] = avoid(dx/m, dz/m); dx = ax * m; dz = az * m; }
+  const spd = SPEED * (player.t < hero.boostUntil ? 1.75 : 1);
+  const tvx = dx * spd, tvz = dz * spd;
+  const zeta = player.mode === 0 ? 0.22 : 1.0, wn = player.mode === 0 ? 7 : 9;
+  player.ax += (wn*wn*(tvx - player.vx) - 2*zeta*wn*player.ax) * dt;
+  player.az += (wn*wn*(tvz - player.vz) - 2*zeta*wn*player.az) * dt;
+  player.vx += player.ax * dt; player.vz += player.az * dt;
+  player.x += player.vx * dt; player.z += player.vz * dt;
+  collide();
+  const s = sOf(player.z); player.maxS = Math.max(player.maxS, s);
+  ensureChunks(s); markExplored();
+  const sp = Math.hypot(player.vx, player.vz);
+  if(sp > 0.3){ const h = Math.atan2(player.vx, player.vz); const dh = ((h - player.heading + Math.PI*3) % (Math.PI*2)) - Math.PI; player.heading += dh * Math.min(1, dt * 10); }
+  let wob = 0; if(player.mode === 0) wob = Math.sin(player.t * 11) * 0.22 * Math.min(1, sp / SPEED) + Math.sin(player.t * 3.1) * 0.05;
+  const hx = tickHero(dt, sp);
+  const onStage = !$('introOv').hidden; ped.visible = onStage; ped.position.set(player.x, 0, player.z);
+  player.group.position.set(player.x, hx.jumpY + (onStage ? 0.22 : 0), player.z);
+  if(sp > 3 && hx.jumpY < 0.05 && Math.random() < 0.18) spawn('#D8C3A0', player.x - player.vx * 0.06, 0.12, player.z - player.vz * 0.06, (Math.random()-0.5), 0.5, (Math.random()-0.5), 0.45, 0.13);
+  if(!ui.hintGone && player.maxS > 30){ ui.hintGone = true; const hEl = document.querySelector('.hint'); if(hEl) hEl.hidden = true; }
+  player.group.rotation.y = player.heading + wob + hx.spin;
+  if(KM.ready) poseProps();
+  if(player.body){ player.body.position.y = sp > 0.5 && !KM.ready ? Math.abs(Math.sin(player.t * 12)) * 0.08 : 0; player.body.rotation.z = player.mode === 0 ? wob * 0.4 : 0; }
+  setChapter(chapterAtS(s));
+  // fog: thickens as the known map runs out
+  const f = Math.max(0, Math.min(1, (s - KNOWN_END + 4) / 26));
+  scene.fog.near = 55 - 50 * f; scene.fog.far = 120 - 92 * f;
+  scene.fog.color.copy(SKY_KNOWN).lerp(SKY_FOG, f); scene.background.copy(scene.fog.color);
+  hemi.intensity = 0.52 - 0.12 * f; sun.intensity = 0.5 - 0.3 * f;
+  lantern.intensity = 1.6 * f; lantern.position.set(player.x + Math.sin(player.heading) * 1.4, 2.4, player.z + Math.cos(player.heading) * 1.4);
+  if(player.lamp) player.lamp.material = mat(f > 0.2 ? '#FFF2C4' : '#FFE7A8');
+  sun.position.set(player.x - 18, 30, player.z + 12); sun.target.position.set(player.x, 0, player.z);
+  // nearest interactable
+  let best = null, bd = 3.2;
+  shops.forEach(sh => { const d = Math.hypot(player.x - sh.approach.x, player.z - sh.approach.z); if(d < bd){ bd = d; best = {kind:'shop', shop:sh}; } });
+  [['catalog','catalog'],['contact','contact']].forEach(([k, act]) => { const kk = kiosks[k]; const d = Math.hypot(player.x - kk.approach.x, player.z - kk.approach.z); if(d < bd){ bd = d; best = {kind:act, label:kk.label}; } });
+  const key = n => n ? (n.shop ? n.shop.id : n.kind) : '';
+  if(key(best) !== key(ui.near)) ui.lastPrompt = null;
+  ui.near = best;
+  updatePrompt();
+  // camera
+  tmpV.set(player.x + Math.sin(cam.yaw) * Math.cos(cam.pitch) * cam.dist, Math.sin(cam.pitch) * cam.dist, player.z + Math.cos(cam.yaw) * Math.cos(cam.pitch) * cam.dist);
+  if(!$('introOv').hidden){ // class-select close-up: camera in front of the character, slowly swaying
+    const a = player.heading + Math.sin(player.t * 0.35) * 0.3 + 0.25;
+    const tall = camera.aspect < 1, cd = tall ? 11.5 : 6.2; // on a phone the panel covers the lower half, so pull back and aim low to lift the character
+    tmpV.set(player.x + Math.sin(a) * cd, tall ? 3.6 : 3.0, player.z + Math.cos(a) * cd);
+    camera.position.lerp(tmpV, Math.min(1, dt * 5)); camera.lookAt(player.x, tall ? -0.7 : 0.85, player.z);
+    fill.position.copy(camera.position); fill.target.position.set(player.x, 1, player.z); fill.intensity = 0.6;
+  } else {
+    fill.position.copy(camera.position); fill.target.position.set(player.x, 1, player.z); fill.intensity = 0.2;
+    camera.position.lerp(tmpV, Math.min(1, dt * 6));
+    camera.lookAt(player.x, 1.2, player.z - 2);
+  }
+  gates.forEach(gt => {
+    const ax = player.x - camera.position.x, az = player.z - camera.position.z, L2 = ax*ax + az*az || 1;
+    const k = ((gt.x - camera.position.x) * ax + (gt.z - camera.position.z) * az) / L2;
+    const px = camera.position.x + ax * k - gt.x, pz = camera.position.z + az * k - gt.z;
+    const want = (k > -0.15 && k < 1.05 && Math.hypot(px, pz) < 6) ? 0.16 : 1;
+    if(Math.abs(want - gt.op) > 0.01){ gt.op += (want - gt.op) * Math.min(1, dt * 8); gt.g.traverse(o => { if(o.isMesh) o.material.opacity = gt.op; }); }
+  });
+  shops.forEach(sh => { if(sh.beacon.visible) sh.beacon.material.opacity = 0.25 + Math.sin(player.t * 3) * 0.1; });
+  renderer.render(scene, camera);
+  drawTags(); drawMini();
+  requestAnimationFrame(step);
+}
+
+/* ================= labels & minimap ================= */
+const tagEls = new Map();
+function drawTags(){
+  const w = window.innerWidth, h = window.innerHeight; const v = new THREE.Vector3();
+  const reveal = player.t < hero.revealUntil;
+  const items = shops.map(sh => ({id:sh.id, text:sh.th.title + (reveal && sh.th.summary ? '｜' + sh.th.summary : ''), top:sh.top, hi: ui.bm && sh.th.doms.includes(ui.bm), d: Math.hypot(player.x - sh.pos.x, player.z - sh.pos.z)}))
+    .concat(Object.entries(kiosks).map(([k, kk]) => ({id:'k-' + k, text:kk.label, top:kk.top, d:Math.hypot(player.x - kk.pos.x, player.z - kk.pos.z)})));
+  items.forEach(it => {
+    let el = tagEls.get(it.id);
+    if(!el){ el = document.createElement('div'); el.className = 'tag'; $('tags').appendChild(el); tagEls.set(it.id, el); }
+    const show = !anyOv() && (it.d < (reveal ? 75 : 14) || (it.hi && it.d < 70));
+    v.copy(it.top).project(camera);
+    if(!show || v.z > 1){ el.hidden = true; return; }
+    el.hidden = false; el.textContent = it.text; el.classList.toggle('hi', !!it.hi);
+    el.style.left = ((v.x + 1) / 2 * w) + 'px'; el.style.top = ((1 - v.y) / 2 * h) + 'px';
+  });
+}
+const mini = $('mini'), mctx = mini.getContext('2d');
+const MINI_SPAN = 110;
+function w2m(x, z){ const sc = mini.width / MINI_SPAN; return [mini.width/2 + (x - player.x) * sc, mini.height * 0.62 + (z - player.z) * sc]; }
+function m2w(px, py){ const sc = mini.width / MINI_SPAN; return {x: player.x + (px - mini.width/2) / sc, z: player.z + (py - mini.height * 0.62) / sc}; }
+function drawMini(){
+  const W = mini.width, H = mini.height, sc = W / MINI_SPAN;
+  mctx.fillStyle = '#5E6470'; mctx.fillRect(0,0,W,H);
+  const x0 = player.x - MINI_SPAN/2, z0 = player.z - MINI_SPAN * 0.62;
+  for(let gx = Math.floor(x0 / CELL); gx <= Math.ceil((x0 + MINI_SPAN) / CELL); gx++){
+    for(let gz = Math.floor(z0 / CELL); gz <= Math.ceil((z0 + MINI_SPAN) / CELL); gz++){
+      if(!explored.has(gx + ',' + gz)) continue;
+      const [mx, my] = w2m(gx * CELL, gz * CELL);
+      mctx.fillStyle = groundColorAt(-(gz + 0.5) * CELL); mctx.fillRect(Math.floor(mx), Math.floor(my), Math.ceil(CELL * sc) + 1, Math.ceil(CELL * sc) + 1);
+    }
+  }
+  mctx.strokeStyle = '#D8C3A0'; mctx.lineWidth = 3; mctx.beginPath();
+  let first = true;
+  for(let s = Math.max(-4, -player.z - MINI_SPAN); s < Math.min(-player.z + MINI_SPAN, KNOWN_END + 90); s += 2){
+    const gx = Math.floor(pathX(s) / CELL), gz = Math.floor(-s / CELL);
+    if(!explored.has(gx + ',' + gz)){ first = true; continue; }
+    const [mx, my] = w2m(pathX(s), -s); if(first){ mctx.moveTo(mx, my); first = false; } else mctx.lineTo(mx, my);
+  }
+  mctx.stroke();
+  shops.forEach(sh => {
+    const gx = Math.floor(sh.pos.x / CELL), gz = Math.floor(sh.pos.z / CELL); const hi = ui.bm && sh.th.doms.includes(ui.bm);
+    if(!explored.has(gx + ',' + gz) && !hi) return;
+    const [x,y] = w2m(sh.pos.x, sh.pos.z); mctx.fillStyle = hi ? domOf(ui.bm).color : '#2B1D2E'; mctx.fillRect(x-3.5, y-3.5, 7, 7);
+    if(sh.th.books.some(b => ui.visited.has(b.id))){ mctx.fillStyle = '#F2B33D'; mctx.fillRect(x-1.5, y-1.5, 3, 3); }
+  });
+  Object.entries(kiosks).forEach(([k, kk]) => { const [x,y] = w2m(kk.pos.x, kk.pos.z); mctx.fillStyle = k === 'catalog' ? '#F2B33D' : '#2F6E5E'; mctx.fillRect(x-4, y-3, 8, 6); });
+  if(ui.target){ const [x,y] = w2m(ui.target.x, ui.target.z); const [px,py] = w2m(player.x, player.z); mctx.strokeStyle = '#F4EBDD'; mctx.setLineDash([3,3]); mctx.lineWidth = 1.5; mctx.beginPath(); mctx.moveTo(px,py); mctx.lineTo(x,y); mctx.stroke(); mctx.setLineDash([]); }
+  const [px,py] = w2m(player.x, player.z);
+  hero.lanterns.forEach(l => { const [x,y] = w2m(l.x, l.z); mctx.fillStyle = '#FFE08A'; mctx.fillRect(x-2, y-2, 4, 4); });
+  mctx.save(); mctx.translate(px, py); mctx.rotate(-player.heading + Math.PI); mctx.fillStyle = '#C8553D'; mctx.strokeStyle = '#2B1D2E'; mctx.lineWidth = 1.5;
+  mctx.beginPath(); mctx.moveTo(0,-6); mctx.lineTo(4.5,5); mctx.lineTo(-4.5,5); mctx.closePath(); mctx.fill(); mctx.stroke(); mctx.restore();
+  mctx.fillStyle = '#F4EBDD'; mctx.font = '11px DotGothic16, "Noto Sans TC", sans-serif'; mctx.textAlign = 'center'; mctx.fillText('↑ 未知', W/2, 13);
+}
+
+/* ================= input ================= */
+window.addEventListener('keydown', e => {
+  if(!$('introOv').hidden && ['ArrowLeft','KeyA','ArrowRight','KeyD'].includes(e.code)){ e.preventDefault(); cycleHero(e.code === 'ArrowLeft' || e.code === 'KeyA' ? -1 : 1); return; }
+  if(e.code === 'Escape' && anyOv() && $('introOv').hidden){ closeOv(); return; }
+  if(anyOv()) return;
+  if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){ keys[e.code] = true; e.preventDefault(); }
+  if(e.code === 'Space'){ e.preventDefault(); heroMove(); }
+  if(e.code === 'KeyE' && ui.near){ if(ui.near.kind === 'shop') openShop(ui.near.shop.id); else if(ui.near.kind === 'catalog') openCatalog(); else openContact(); }
+});
+window.addEventListener('keyup', e => { keys[e.code] = false; });
+window.addEventListener('blur', () => { for(const k in keys) keys[k] = false; });
+const cv = renderer.domElement; cv.tabIndex = 0; cv.setAttribute('aria-label', '3D 小鎮，可用方向鍵移動');
+let drag = null;
+cv.addEventListener('pointerdown', e => { drag = {x:e.clientX, y:e.clientY, moved:false, yaw:cam.yaw, pitch:cam.pitch}; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  if(!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if(Math.hypot(dx, dy) > 6){ drag.moved = true; cv.classList.add('dragging'); }
+  if(drag.moved){ cam.yaw = drag.yaw - dx * 0.008; cam.pitch = Math.max(0.3, Math.min(1.35, drag.pitch + dy * 0.006)); }
+});
+cv.addEventListener('pointerup', e => {
+  cv.classList.remove('dragging');
+  if(drag && !drag.moved){
+    const r = cv.getBoundingClientRect(); const ndc = new THREE.Vector2(((e.clientX - r.left)/r.width)*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1);
+    const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(shops.map(sh => sh.group), true)[0];
+    if(hit){ const sh = shops.find(x => { let o = hit.object; while(o){ if(o === x.group) return true; o = o.parent; } return false; }); if(sh){ endTour(); navTo(sh.approach, sh.id); drag = null; return; } }
+    const pt = new THREE.Vector3(); if(ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0), 0), pt)){ endTour(); navTo({x:pt.x, z:pt.z}); }
+  }
+  drag = null;
+});
+cv.addEventListener('wheel', e => { cam.dist = Math.max(8, Math.min(36, cam.dist + e.deltaY * 0.02)); e.preventDefault(); }, {passive:false});
+mini.addEventListener('click', e => { const r = mini.getBoundingClientRect(); const p = m2w((e.clientX - r.left) * mini.width / r.width, (e.clientY - r.top) * mini.height / r.height); endTour(); navTo(p); });
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const act = b.dataset.act, id = b.dataset.id;
+  switch(act){
+    case 'hero-prev': cycleHero(-1); break;
+    case 'hero-next': cycleHero(1); break;
+    case 'ability': heroMove(); break;
+    case 'tour': startTour(); break;
+    case 'free': closeOv(); endTour(); break;
+    case 'catalog': openCatalog(); break;
+    case 'pack': openPack(); break;
+    case 'hv-gust': hvGust(); break;
+    case 'hv-sp': if(HV.tune) break; HV.sp = HV.sp ? 0 : 20; HV.integ = 0; HV.result = HV.sp ? '目標改成 20°：機身要斜著停住。這是我在真機上做到的姿態。' : '目標回到 0°。'; hvSync(); break;
+    case 'hv-tune': hvTuneStart(); break;
+    case 'intro': showOv('introOv'); renderHeroes(); break;
+    case 'close': closeOv(); break;
+    case 'open': openShop(id, +(b.dataset.i || 0)); break;
+    case 'book': openShop(id, +b.dataset.i); break;
+    case 'contact': openContact(); break;
+    case 'next': nextTour(); break;
+    case 'endtour': endTour(); break;
+    case 'goto': { const sh = shops.find(x => x.id === id); closeOv(); endTour(); teleport({x:pathX(sh.s + 4), z:-(sh.s + 4)}); navTo(sh.approach); break; }
+    case 'gonext': { const sh = shops.find(x => x.id === id); closeOv(); navTo(sh.approach, id); break; }
+    case 'gocontact': closeOv(); navTo(kiosks.contact.approach, 'contact'); break;
+    case 'backcontact': { const s = KNOWN_END - 2; teleport({x:pathX(s), z:-s}); navTo(kiosks.contact.approach, 'contact'); break; }
+    case 'goch': { const i = +b.dataset.i; endTour(); const s = SEG_START[i] + 1; teleport({x:pathX(s), z:-s}); break; }
+    case 'gofog': { closeOv(); endTour(); const s = Math.max(FRONTIER, player.maxS - 6); teleport({x:pathX(s), z:-s}); navTo({x:pathX(s + 30), z:-(s + 30)}); break; }
+    case 'bm': ui.bm = ui.bm === id ? null : id; renderBookmarks(); break;
+    case 'catf': ui.catDom = id || null; openCatalog(); break;
+  }
+});
+
+/* ================= boot ================= */
+async function boot(){
+  $('brandName').textContent = (P.name || '【你的名字】') + '的書店街';
+  $('brandRole').textContent = P.role || '';
+  $('introRole').textContent = P.role || '';
+  $('introTitle').textContent = (P.name || '【你的名字】') + '的書店街';
+  $('introTag').textContent = P.tagline || '';
+  $('introMe').textContent = P.intro || '';
+  try { await Promise.race([document.fonts.load('32px DotGothic16'), new Promise(r => setTimeout(r, 1500))]); } catch(e){}
+  CHS.forEach((c,i) => { const list = THEMES.filter(t => chIdx(t.chapterId) === i); list.forEach((th,k) => buildShop(th, k, list.length)); });
+  buildStart();
+  buildKiosk('catalog', '圖書目錄', '#F2B33D', 3, -1);
+  buildKiosk('contact', '聯絡站', '#7EC29A', KNOWN_END + 3, 1);
+  CHS.forEach((c,i) => gateAt(SEG_START[i], '第' + (i+1) + '章・' + (c.title || '') + (c.years ? '　' + c.years : ''), CH_COLORS[i % CH_COLORS.length], false));
+  gateAt(FRONTIER, '前方：尚未命名', '#C9CED6', true);
+  buildPlayer(1);
+  player.x = pathX(0); player.z = 2; player.heading = Math.PI;
+  ensureChunks(0); markExplored();
+  renderBookmarks(); renderChapters(); cartCount(); renderPack();
+  resize();
+  camera.position.set(player.x + Math.sin(cam.yaw)*cam.dist, 12, player.z + Math.cos(cam.yaw)*cam.dist);
+  requestAnimationFrame(step);
+  cyl(1.7, 1.9, 0.14, '#2B1D2E', 0, 0, 0, ped, 20); cyl(1.55, 1.55, 0.1, '#F4EBDD', 0, 0.13, 0, ped, 20); cyl(1.2, 1.2, 0.02, '#F2B33D', 0, 0.22, 0, ped, 20);
+  setHero(hero.key); syncSel(); loadKenney();
+  $('introOv').querySelector('.entry').focus();
+}
+if(window.THREE) boot(); else { document.body.insertAdjacentHTML('beforeend', '<div class="overlay"><div class="sheet intro"><h1>3D 引擎沒有載入</h1><p class="me">請重新整理頁面再試一次。</p></div></div>'); }
+})();
+</script>
+
+</body></html>
