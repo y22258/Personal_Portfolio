@@ -46,10 +46,13 @@ const ped = new THREE.Group()
 ped.visible = false
 scene.add(ped)
 
+/** Phones: cap the resolution a little lower — sharp enough on a small screen, much cheaper to draw. */
+const touchDevice = window.matchMedia('(pointer: coarse)').matches
+
 function resize() {
   const w = window.innerWidth
   const h = window.innerHeight
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1))
+  renderer.setPixelRatio(Math.min(touchDevice ? 1.5 : 2, window.devicePixelRatio || 1))
   renderer.setSize(w, h, false)
   camera.aspect = w / h
   camera.updateProjectionMatrix()
@@ -396,6 +399,12 @@ function step(now: number) {
     Math.sin(cam.pitch) * cam.dist,
     player.z + Math.cos(cam.yaw) * Math.cos(cam.pitch) * cam.dist,
   )
+  // A portrait phone at 45° sees only a sliver of the street; widen the view there (the select close-up keeps 45°).
+  const fov = !choosing && camera.aspect < 0.8 ? 60 : 45
+  if (camera.fov !== fov) {
+    camera.fov = fov
+    camera.updateProjectionMatrix()
+  }
   if (choosing) {
     // Select-screen close-up: in front of the character, slowly swaying.
     const a = player.heading + Math.sin(player.t * 0.35) * 0.3 + 0.25
@@ -403,7 +412,9 @@ function step(now: number) {
     const cd = tall ? 11.5 : 6.2 // on a phone the panel covers the lower half: pull back and aim low
     tmpV.set(player.x + Math.sin(a) * cd, tall ? 3.6 : 3.0, player.z + Math.cos(a) * cd)
     camera.position.lerp(tmpV, Math.min(1, dt * 5))
-    camera.lookAt(player.x, tall ? -0.7 : 0.85, player.z)
+    // Landscape phone: the class panel takes the right half, so aim to the right and the character sits on the left.
+    const side = !tall && window.innerHeight <= 500 ? 2.4 : 0
+    camera.lookAt(player.x + Math.cos(a) * side, tall ? -0.7 : 0.85, player.z - Math.sin(a) * side)
     fill.intensity = 0.6 * LEGACY_LIGHT
   } else {
     camera.position.lerp(tmpV, Math.min(1, dt * 6))
@@ -471,11 +482,38 @@ function bindCanvas(cv: HTMLCanvasElement) {
   cv.tabIndex = 0
   cv.setAttribute('aria-label', '3D 書店街，可用方向鍵移動')
   let drag: { x: number; y: number; moved: boolean; yaw: number; pitch: number } | null = null
+  // Two-finger pinch zooms; while two fingers are down there is no drag and no tap.
+  const touches = new Map<number, { x: number; y: number }>()
+  let pinch: { d0: number; dist0: number } | null = null
+  const spread = () => {
+    const [a, b] = [...touches.values()]
+    return Math.hypot(a.x - b.x, a.y - b.y) || 1
+  }
+  const lift = (e: PointerEvent) => {
+    touches.delete(e.pointerId)
+    if (touches.size < 2) pinch = null
+  }
   cv.addEventListener('pointerdown', (e) => {
+    touches.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (touches.size === 2) {
+      pinch = { d0: spread(), dist0: cam.dist }
+      drag = null
+      return
+    }
     drag = { x: e.clientX, y: e.clientY, moved: false, yaw: cam.yaw, pitch: cam.pitch }
     cv.setPointerCapture(e.pointerId)
   })
+  cv.addEventListener('pointercancel', (e) => {
+    lift(e)
+    drag = null
+    cv.classList.remove('dragging')
+  })
   cv.addEventListener('pointermove', (e) => {
+    if (touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (pinch && touches.size === 2) {
+      cam.dist = Math.max(8, Math.min(36, (pinch.dist0 * pinch.d0) / spread()))
+      return
+    }
     if (!drag) return
     const dx = e.clientX - drag.x
     const dy = e.clientY - drag.y
@@ -489,6 +527,7 @@ function bindCanvas(cv: HTMLCanvasElement) {
     }
   })
   cv.addEventListener('pointerup', (e) => {
+    lift(e)
     cv.classList.remove('dragging')
     if (drag && !drag.moved && !ui().overlay) {
       // A tap: walk to the shop that was tapped, or to the spot on the ground.
@@ -570,5 +609,5 @@ async function boot() {
     step(t)
   })
   // Dev-only handle for poking at the world from the console or test scripts.
-  if (import.meta.env.DEV) Object.assign(window, { __bookstreet: { player, nav, shops, kiosks, ui: useUI, walkTo } })
+  if (import.meta.env.DEV) Object.assign(window, { __bookstreet: { player, nav, cam, shops, kiosks, ui: useUI, walkTo } })
 }

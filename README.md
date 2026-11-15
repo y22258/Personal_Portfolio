@@ -58,12 +58,13 @@ Behaviour is a straight port; these are the deliberate technical changes:
 - **Frame-rate independent simulation.** Walking runs at a fixed 120 Hz and the autotune demo at 240 Hz, sampling its trace and identification log on simulation time, so it behaves the same on a 30 fps phone and a 144 Hz monitor.
 - **GLBs loaded as files** (no base64), skin UV fix baked in.
 - **Removed** the box-man fallback character and unused code (`KM.cup`).
+- **Phone layout.** On narrow or short screens the HUD collapses to brand + mini-map on top and the ability + a menu drawer at the bottom (`ui/Hud.tsx`). Two-finger pinch zooms, portrait widens the camera to 60°, a landscape phone shows the character beside the class panel, and the resolution is capped at 1.5× on touch devices.
 
 ## Open items
 
 From DESIGN.md §9.2 / §11, still to decide or build:
 
 - Copy marked `draft`, especially every 「換回的書」; empty interest stories; tagline still mentions a book cart; `contact.github`, `contact.closing`.
-- Phone layout pass (mini-map overlaps the backpack panel) and testing on real devices.
+- Testing on real phones: layouts were checked in headless Chrome at 390×844 and 844×390, but frame rate, touch feel and audio on actual devices are unverified.
 - Visible book-trading moment, leadership shown in the world, interests on the road, opening fly-over, collapsible HUD.
 - Pre-rendering `catalog.html` to static HTML for search engines (today it renders client-side).
