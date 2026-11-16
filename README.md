@@ -20,7 +20,13 @@ Two pages are built:
 
 ## Editing content
 
-All text lives in [`src/content/portfolio.json`](src/content/portfolio.json) (data model: DESIGN.md §9.1). Experiences marked `"draft": true` show a 「草稿」 badge, and empty fields show 【待補】, so unconfirmed copy never passes for final.
+All text lives in [`src/content/portfolio.json`](src/content/portfolio.json) (data model: DESIGN.md §9.1). Every visible string is a pair, `{ "zh": "…", "en": "…" }`; names, URLs and the email stay plain strings. Experiences marked `"draft": true` show a 「草稿」 / "Draft" badge, and an empty string in either language shows 【待補】 / [To do], so unconfirmed or untranslated copy never passes for final. In English copy, use straight quotes (`"`, `'`): curly ones fall back to full-width CJK glyphs.
+
+The open content questions are in [`docs/content-checklist.md`](docs/content-checklist.md).
+
+## Languages
+
+Chinese and English. The language is picked once per page load: `?lang=zh|en`, else the visitor's last choice (localStorage), else the browser language. The 中文 / EN button reloads in the other language and keeps an open shop open; links from the catalogue carry `lang`. Interface strings sit next to their use as `T('中文', 'English')` (`src/i18n.ts`); `portfolio.json` is resolved to one language when it loads, so the rest of the code reads plain strings.
 
 The phone number is intentionally blank: anything in this file ships in the public bundle.
 
@@ -64,7 +70,7 @@ Behaviour is a straight port; these are the deliberate technical changes:
 
 From DESIGN.md §9.2 / §11, still to decide or build:
 
-- Copy marked `draft`, especially every 「換回的書」; empty interest stories; tagline still mentions a book cart; `contact.github`, `contact.closing`.
+- Copy marked `draft` and the English translation, both waiting for review; empty interest stories, `contact.closing`, `contact.github`, and no media for any experience. See [`docs/content-checklist.md`](docs/content-checklist.md).
 - Testing on real phones: layouts were checked in headless Chrome at 390×844 and 844×390, but frame rate, touch feel and audio on actual devices are unverified.
 - Visible book-trading moment, leadership shown in the world, interests on the road, opening fly-over, collapsible HUD.
 - Pre-rendering `catalog.html` to static HTML for search engines (today it renders client-side).

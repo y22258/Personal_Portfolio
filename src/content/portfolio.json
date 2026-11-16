@@ -3,34 +3,46 @@
     {
       "id": "ch1",
       "mode": 0,
-      "summary": "臺大機械系。從機構和熱流開始，在自駕電動車專題第一次碰到控制和車上網路。",
-      "title": "濫觴",
-      "years": "2018-2022"
+      "summary": {
+        "zh": "臺大機械系。從機構和熱流開始，在自駕電動車專題第一次碰到控制和車上網路。",
+        "en": "Mechanical Engineering at National Taiwan University. I started with mechanisms and thermal-fluids, and first met control and in-vehicle networks on a self-driving EV project."
+      },
+      "title": { "zh": "濫觴", "en": "Origins" },
+      "years": { "zh": "2018 – 2022", "en": "2018 – 2022" }
     },
     {
       "id": "ch2",
       "mode": 1,
-      "summary": "進鴻華先進寫車用中介軟體，在功能安全的規範下做大型軟體。",
-      "title": "成長",
-      "years": "2022 – 2023"
+      "summary": {
+        "zh": "進鴻華先進寫車用中介軟體，在功能安全的規範下做大型軟體。",
+        "en": "At Foxtron I wrote automotive middleware: large-scale software built under functional-safety rules."
+      },
+      "title": { "zh": "成長", "en": "Growth" },
+      "years": { "zh": "2022 – 2023", "en": "2022 – 2023" }
     },
     {
       "id": "ch3",
       "mode": 2,
-      "summary": "到 Bellwether 做 eVTOL 飛行控制，後來帶飛控團隊，把控制、感測、軟體整合到一台會飛的機器上。",
-      "title": "整合",
-      "years": "2023 – 至今"
+      "summary": {
+        "zh": "到 Bellwether 做 eVTOL 飛行控制，後來帶飛控團隊，把控制、感測、軟體整合到一台會飛的機器上。",
+        "en": "eVTOL flight control at Bellwether, later leading the flight-control team, bringing control, sensing and software together on a machine that flies."
+      },
+      "title": { "zh": "整合", "en": "Integration" },
+      "years": { "zh": "2023 – 至今", "en": "2023 – present" }
     },
     {
       "id": "ch4",
       "mode": 3,
-      "summary": "下班後自己做的研發。把車用軟體架構的觀念搬到無人機上，從硬體、韌體做到地面站。",
-      "title": "現在",
-      "years": "2026 – 至今"
+      "summary": {
+        "zh": "下班後自己做的研發。把車用軟體架構的觀念搬到無人機上，從硬體、韌體做到地面站。",
+        "en": "R&D on my own time. Bringing automotive software-architecture ideas to drones, from hardware and firmware up to the ground station."
+      },
+      "title": { "zh": "現在", "en": "Now" },
+      "years": { "zh": "2026 – 至今", "en": "2026 – present" }
     }
   ],
   "contact": {
-    "closing": "",
+    "closing": { "zh": "", "en": "" },
     "email": "y22258@gmail.com",
     "github": "",
     "linkedin": "https://www.linkedin.com/in/po-yen-hung-2773b8251",
@@ -38,311 +50,417 @@
     "resume": "https://docs.google.com/document/d/1bPVDyV_TK9VAwR6BfLsW5Gtl1OuxquZiTBUMx6_QLD0/edit?usp=sharing"
   },
   "domains": [
-    {
-      "color": "#D94F3D",
-      "id": "ctrl",
-      "label": "控制"
-    },
-    {
-      "color": "#3E7CB1",
-      "id": "sys",
-      "label": "系統整合"
-    },
-    {
-      "color": "#9B6BB0",
-      "id": "sw",
-      "label": "軟體架構"
-    }
+    { "color": "#D94F3D", "id": "ctrl", "label": { "zh": "控制", "en": "Control" } },
+    { "color": "#3E7CB1", "id": "sys", "label": { "zh": "系統整合", "en": "System integration" } },
+    { "color": "#9B6BB0", "id": "sw", "label": { "zh": "軟體架構", "en": "Software architecture" } }
   ],
   "interests": [
     {
       "chapterId": "ch1",
       "icon": "book",
       "id": "in1",
-      "label": "閱讀",
-      "story": ""
+      "label": { "zh": "閱讀", "en": "Reading" },
+      "story": { "zh": "", "en": "" }
     },
     {
       "chapterId": "ch1",
       "icon": "coffee",
       "id": "in2",
-      "label": "咖啡",
-      "story": ""
+      "label": { "zh": "咖啡", "en": "Coffee" },
+      "story": { "zh": "", "en": "" }
     },
     {
       "chapterId": "ch1",
       "icon": "dance",
       "id": "in3",
-      "label": "跳舞",
-      "story": ""
+      "label": { "zh": "跳舞", "en": "Dance" },
+      "story": { "zh": "", "en": "" }
     },
     {
       "chapterId": "ch1",
       "draft": true,
       "icon": "gear",
       "id": "in4",
-      "label": "Maker",
-      "story": "下班後自己動手做：無人機平台、地面站、自動調參 Dongle，從電路板做到 App。"
+      "label": { "zh": "Maker", "en": "Maker" },
+      "story": {
+        "zh": "下班後自己動手做：無人機平台、地面站、自動調參 Dongle，從電路板做到 App。",
+        "en": "Building things after work: a drone platform, a ground station, an autotune dongle, from circuit boards to the app."
+      }
     }
   ],
   "profile": {
-    "intro": "希望成為能夠找出解法的人，而不是知道解法的人，才能在未知的世界中持續找到前進的方向。",
-    "name": "洪柏彥",
-    "role": "系統整合與控制系統開發工程師",
-    "tagline": "背著興趣，推著書車，在人生的路上不停的交換彼此的經驗。"
+    "intro": {
+      "zh": "希望成為能夠找出解法的人，而不是知道解法的人，才能在未知的世界中持續找到前進的方向。",
+      "en": "I want to be someone who can find the answer, not just someone who knows it. That is how I keep finding a way forward in the unknown."
+    },
+    "name": { "zh": "洪柏彥", "en": "Po-Yen Hung" },
+    "role": { "zh": "系統整合與控制系統開發工程師", "en": "System Integration & Control Systems Engineer" },
+    "tagline": {
+      "zh": "背著興趣，在人生的路上不停的交換彼此的經驗。",
+      "en": "Carrying my interests on my back, trading experiences with everyone I meet along the road."
+    }
   },
   "stations": [
     {
       "chapterId": "ch1",
-      "domains": [
-        "ctrl",
-        "sys"
-      ],
+      "domains": ["ctrl", "sys"],
       "draft": true,
-      "gave": "《機構與馬達》",
-      "gaveDetail": "光達的安裝機構、CAN bus 架構，以及給 AI 導航用的馬達控制。",
-      "got": "《車子是一個系統》",
-      "gotDetail": "感測、通訊、控制要一起設計，車子才動得起來。",
+      "gave": { "zh": "《機構與馬達》", "en": "\"Mechanisms & Motors\"" },
+      "gaveDetail": {
+        "zh": "光達的安裝機構、CAN bus 架構，以及給 AI 導航用的馬達控制。",
+        "en": "LiDAR mounting, the CAN bus architecture, and motor control for AI navigation."
+      },
+      "got": { "zh": "《車子是一個系統》", "en": "\"A Car Is a System\"" },
+      "gotDetail": {
+        "zh": "感測、通訊、控制要一起設計，車子才動得起來。",
+        "en": "Sensing, communication and control have to be designed together, or the car won't move."
+      },
       "id": "st1",
-      "media": "",
-      "oneLiner": "幫一台自駕電動車裝上光達、規劃 CAN bus、做馬達控制。",
-      "org": "國立臺灣大學 機械工程學系",
-      "quote": "",
-      "role": "專題成員",
-      "story": "大學的專題。這是我第一次把機構、通訊和控制放在同一台車上。",
+      "media": { "zh": "", "en": "" },
+      "oneLiner": {
+        "zh": "幫一台自駕電動車裝上光達、規劃 CAN bus、做馬達控制。",
+        "en": "Fitted a self-driving EV with LiDAR, laid out its CAN bus and built its motor control."
+      },
+      "org": { "zh": "國立臺灣大學 機械工程學系", "en": "Dept. of Mechanical Engineering, National Taiwan University" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "專題成員", "en": "Project member" },
+      "story": {
+        "zh": "大學的專題。這是我第一次把機構、通訊和控制放在同一台車上。",
+        "en": "A university project: the first time I put mechanics, communication and control on the same vehicle."
+      },
       "themeId": "th1",
-      "title": "XV 自駕電動車",
-      "when": "2018 – 2022"
+      "title": { "zh": "XV 自駕電動車", "en": "XV Self-Driving EV" },
+      "when": { "zh": "2018 – 2022", "en": "2018 – 2022" }
     },
     {
       "chapterId": "ch1",
-      "domains": [
-        "sys"
-      ],
+      "domains": ["sys"],
       "draft": true,
-      "gave": "《散熱與防護結構》",
-      "gaveDetail": "動力系統的熱管理設計與防護結構；用 AutoCAD、Inventor 出 CAD 與製造圖，支援底盤整合。",
-      "got": "《圖要能被做出來》",
-      "gotDetail": "設計要考慮製造和組裝，不是畫得出來就好。",
+      "gave": { "zh": "《散熱與防護結構》", "en": "\"Cooling & Protective Structures\"" },
+      "gaveDetail": {
+        "zh": "動力系統的熱管理設計與防護結構；用 AutoCAD、Inventor 出 CAD 與製造圖，支援底盤整合。",
+        "en": "Thermal design and protective structures for the powertrain; CAD and manufacturing drawings in AutoCAD and Inventor to support chassis integration."
+      },
+      "got": { "zh": "《圖要能被做出來》", "en": "\"Drawings Must Be Buildable\"" },
+      "gotDetail": {
+        "zh": "設計要考慮製造和組裝，不是畫得出來就好。",
+        "en": "A design has to account for manufacturing and assembly. Being drawable isn't enough."
+      },
       "id": "st7",
-      "media": "",
-      "oneLiner": "設計電動車動力系統的散熱和防護結構。",
-      "org": "捷能動力 ZEPT（實習）",
-      "quote": "",
-      "role": "機構實習生",
-      "story": "第一次進業界。畫的圖真的會被拿去做出來。",
+      "media": { "zh": "", "en": "" },
+      "oneLiner": {
+        "zh": "設計電動車動力系統的散熱和防護結構。",
+        "en": "Designed the cooling and protective structures of an EV powertrain."
+      },
+      "org": { "zh": "捷能動力 ZEPT（實習）", "en": "ZEPT (internship)" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "機構實習生", "en": "Mechanical engineering intern" },
+      "story": {
+        "zh": "第一次進業界。畫的圖真的會被拿去做出來。",
+        "en": "My first time in industry. The drawings I made actually got built."
+      },
       "themeId": "th1",
-      "title": "電動車動力系統熱管理",
-      "when": "2022.02 – 2022.06"
+      "title": { "zh": "電動車動力系統熱管理", "en": "EV Powertrain Thermal Management" },
+      "when": { "zh": "2022.02 – 2022.06", "en": "Feb 2022 – Jun 2022" }
     },
     {
       "chapterId": "ch2",
-      "domains": [
-        "sw",
-        "sys"
-      ],
+      "domains": ["sw", "sys"],
       "draft": true,
-      "gave": "《執行管理與通訊管理》",
-      "gaveDetail": "設計 Execution Management 模組與 Communication Management 層（SOME/IP、DDS），在 ISO 26262 下開發。",
-      "got": "《安全是流程》",
-      "gotDetail": "在功能安全的要求下寫軟體：每個設計決定都要能追溯、能驗證。",
+      "gave": { "zh": "《執行管理與通訊管理》", "en": "\"Execution & Communication Management\"" },
+      "gaveDetail": {
+        "zh": "設計 Execution Management 模組與 Communication Management 層（SOME/IP、DDS），在 ISO 26262 下開發。",
+        "en": "Designed the Execution Management module and the Communication Management layer (SOME/IP, DDS), developed under ISO 26262."
+      },
+      "got": { "zh": "《安全是流程》", "en": "\"Safety Is a Process\"" },
+      "gotDetail": {
+        "zh": "在功能安全的要求下寫軟體：每個設計決定都要能追溯、能驗證。",
+        "en": "Writing software under functional safety: every design decision has to be traceable and verifiable."
+      },
       "id": "st2",
-      "media": "",
-      "oneLiner": "下一代電動車 AUTOSAR Adaptive 中介軟體的核心開發者。",
-      "org": "鴻華先進 Foxtron",
-      "quote": "",
-      "role": "核心開發者",
-      "story": "從機械轉到軟體的第一站，一開始就是車用等級的中介軟體。",
+      "media": { "zh": "", "en": "" },
+      "oneLiner": {
+        "zh": "下一代電動車 AUTOSAR Adaptive 中介軟體的核心開發者。",
+        "en": "Core developer of the AUTOSAR Adaptive middleware for next-generation EVs."
+      },
+      "org": { "zh": "鴻華先進 Foxtron", "en": "Foxtron" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "核心開發者", "en": "Core developer" },
+      "story": {
+        "zh": "從機械轉到軟體的第一站，一開始就是車用等級的中介軟體。",
+        "en": "My first stop after moving from mechanical engineering to software, and it started with automotive-grade middleware."
+      },
       "themeId": "th2",
-      "title": "AUTOSAR Adaptive 中介軟體",
-      "when": "2022.05 – 2023.02"
+      "title": { "zh": "AUTOSAR Adaptive 中介軟體", "en": "AUTOSAR Adaptive Middleware" },
+      "when": { "zh": "2022.05 – 2023.02", "en": "May 2022 – Feb 2023" }
     },
     {
       "chapterId": "ch2",
-      "domains": [
-        "ctrl",
-        "sys"
-      ],
+      "domains": ["ctrl", "sys"],
       "draft": true,
-      "gave": "《充電握手與動力控制》",
-      "gaveDetail": "實作 GB/T、IEC 62196 充電握手與 VCU 動力控制邏輯；帶工程實習生，並建立一項產學合作。",
-      "got": "《把事情教會別人》",
-      "gotDetail": "講得清楚，比自己做得快更難。",
+      "gave": { "zh": "《充電握手與動力控制》", "en": "\"Charging Handshake & Powertrain Control\"" },
+      "gaveDetail": {
+        "zh": "實作 GB/T、IEC 62196 充電握手與 VCU 動力控制邏輯；帶工程實習生，並建立一項產學合作。",
+        "en": "Implemented the GB/T and IEC 62196 charging handshakes and the VCU powertrain control logic; mentored engineering interns and set up an industry–academia collaboration."
+      },
+      "got": { "zh": "《把事情教會別人》", "en": "\"Teaching Others\"" },
+      "gotDetail": {
+        "zh": "講得清楚，比自己做得快更難。",
+        "en": "Explaining something clearly is harder than doing it fast yourself."
+      },
       "id": "st3",
-      "media": "",
-      "oneLiner": "實作充電握手流程和整車控制器的動力邏輯，也開始帶實習生。",
-      "org": "鴻華先進 Foxtron",
-      "quote": "",
-      "role": "開發者・實習生導師",
-      "story": "這一站除了寫程式，我第一次帶人。",
+      "media": { "zh": "", "en": "" },
+      "oneLiner": {
+        "zh": "實作充電握手流程和整車控制器的動力邏輯，也開始帶實習生。",
+        "en": "Implemented the charging handshake and the vehicle control unit's powertrain logic, and started mentoring interns."
+      },
+      "org": { "zh": "鴻華先進 Foxtron", "en": "Foxtron" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "開發者・實習生導師", "en": "Developer · intern mentor" },
+      "story": {
+        "zh": "這一站除了寫程式，我第一次帶人。",
+        "en": "Besides writing code, this is where I led people for the first time."
+      },
       "themeId": "th2",
-      "title": "電動車充電握手與 VCU 控制",
-      "when": "2022.05 – 2023.02"
+      "title": { "zh": "電動車充電握手與 VCU 控制", "en": "EV Charging Handshake & VCU Control" },
+      "when": { "zh": "2022.05 – 2023.02", "en": "May 2022 – Feb 2023" }
     },
     {
       "chapterId": "ch3",
       "demo": "hover",
-      "domains": [
-        "ctrl"
-      ],
+      "domains": ["ctrl"],
       "draft": true,
-      "gave": "《推力向量控制》",
-      "gaveDetail": "帶領飛控團隊並擔任計畫主持人；完成推力向量控制，以及結合被動升力的穩定巡航；從機身到飛控，設計並製作多旋翼與 VTOL。",
-      "got": "《帶一個團隊飛起來》",
-      "gotDetail": "從自己解問題，變成讓整個團隊能解問題。",
+      "gave": { "zh": "《推力向量控制》", "en": "\"Thrust-Vector Control\"" },
+      "gaveDetail": {
+        "zh": "帶領飛控團隊並擔任計畫主持人；完成推力向量控制，以及結合被動升力的穩定巡航；從機身到飛控，設計並製作多旋翼與 VTOL。",
+        "en": "Led the flight-control team as principal investigator; delivered thrust-vector control and stable cruise with passive lift; designed and built multirotors and VTOLs from airframe to flight controller."
+      },
+      "got": { "zh": "《帶一個團隊飛起來》", "en": "\"Getting a Team Off the Ground\"" },
+      "gotDetail": {
+        "zh": "從自己解問題，變成讓整個團隊能解問題。",
+        "en": "From solving problems myself to making a whole team able to solve them."
+      },
       "id": "st4",
-      "media": "",
-      "oneLiner": "新構型 eVTOL：在 20° 俯仰／滾轉下穩定懸停，垂直飛行姿態精度 ±1°。",
-      "org": "Bellwether Advanced Mobility Solutions（BAMS）",
-      "quote": "",
-      "role": "飛控團隊負責人",
-      "story": "我在這裡從寫控制器的人，變成帶飛控團隊的人。上面的模擬可以自己試試看：飛控裡要調的就是這四個數字，讓一台推力向量飛行器在風裡穩住有多難。",
+      "media": { "zh": "", "en": "" },
+      "oneLiner": {
+        "zh": "新構型 eVTOL：在 20° 俯仰／滾轉下穩定懸停，垂直飛行姿態精度 ±1°。",
+        "en": "A new eVTOL configuration: stable hover at 20° pitch/roll, with ±1° attitude accuracy in vertical flight."
+      },
+      "org": { "zh": "Bellwether Advanced Mobility Solutions（BAMS）", "en": "Bellwether Advanced Mobility Solutions (BAMS)" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "飛控團隊負責人", "en": "Flight-control team lead" },
+      "story": {
+        "zh": "我在這裡從寫控制器的人，變成帶飛控團隊的人。上面的模擬可以自己試試看：飛控裡要調的就是這四個數字，讓一台推力向量飛行器在風裡穩住有多難。",
+        "en": "Here I went from writing controllers to leading the flight-control team. Try the simulation above: these four numbers are what you tune in a flight controller. See how hard it is to hold a thrust-vectoring aircraft steady in the wind."
+      },
       "themeId": "th3",
-      "title": "推力向量 eVTOL 飛行控制",
-      "when": "2023.02 – 至今"
+      "title": { "zh": "推力向量 eVTOL 飛行控制", "en": "Thrust-Vectoring eVTOL Flight Control" },
+      "when": { "zh": "2023.02 – 至今", "en": "Feb 2023 – present" }
     },
     {
       "chapterId": "ch3",
-      "domains": [
-        "ctrl",
-        "sys"
-      ],
+      "domains": ["ctrl", "sys"],
       "draft": true,
-      "gave": "《容錯感測融合》",
-      "gaveDetail": "具備備援安全架構的容錯感測融合；用 AI 視覺自主偵測障礙物並即時避障。",
-      "got": "《先想它會怎麼壞》",
-      "gotDetail": "關鍵任務系統的設計，要從失效開始想。",
+      "gave": { "zh": "《容錯感測融合》", "en": "\"Fault-Tolerant Sensor Fusion\"" },
+      "gaveDetail": {
+        "zh": "具備備援安全架構的容錯感測融合；用 AI 視覺自主偵測障礙物並即時避障。",
+        "en": "Fault-tolerant sensor fusion with a redundant safety architecture; AI vision that detects obstacles on its own and avoids them in real time."
+      },
+      "got": { "zh": "《先想它會怎麼壞》", "en": "\"Start with How It Fails\"" },
+      "gotDetail": {
+        "zh": "關鍵任務系統的設計，要從失效開始想。",
+        "en": "Designing a mission-critical system starts from how it fails."
+      },
       "id": "st5",
-      "media": "",
-      "oneLiner": "感測器壞掉也要飛得穩，看到障礙物要自己閃。",
-      "org": "Bellwether Advanced Mobility Solutions（BAMS）",
-      "quote": "",
-      "role": "飛控團隊負責人",
-      "story": "飛行器不能假設每個零件都正常。",
+      "media": { "zh": "", "en": "" },
+      "oneLiner": {
+        "zh": "感測器壞掉也要飛得穩，看到障礙物要自己閃。",
+        "en": "It has to fly steady when a sensor fails, and dodge obstacles on its own."
+      },
+      "org": { "zh": "Bellwether Advanced Mobility Solutions（BAMS）", "en": "Bellwether Advanced Mobility Solutions (BAMS)" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "飛控團隊負責人", "en": "Flight-control team lead" },
+      "story": {
+        "zh": "飛行器不能假設每個零件都正常。",
+        "en": "An aircraft can't assume every part is working."
+      },
       "themeId": "th3",
-      "title": "容錯感測融合與 AI 避障",
-      "when": "2023.02 – 至今"
+      "title": { "zh": "容錯感測融合與 AI 避障", "en": "Fault-Tolerant Sensor Fusion & AI Obstacle Avoidance" },
+      "when": { "zh": "2023.02 – 至今", "en": "Feb 2023 – present" }
     },
     {
       "chapterId": "ch4",
-      "domains": [
-        "sw",
-        "sys"
-      ],
+      "domains": ["sw", "sys"],
       "draft": true,
-      "gave": "《AUTOSAR 觀念的無人機平台》",
-      "gaveDetail": "研讀 AUTOSAR R25-11 規格後獨立設計：任務電腦上的中介軟體 AAM，加上即時飛控層 ACM（PX4 上的 AUTOSAR Classic 觀念），兩者以認證協定連接。已在 Raspberry Pi 5＋Pixhawk 實機驗證。",
-      "got": "《從規格書蓋出一個平台》",
-      "gotDetail": "沒有現成的程式可以看，只能從規格讀懂每個設計的理由。",
+      "gave": { "zh": "《AUTOSAR 觀念的無人機平台》", "en": "\"A Drone Platform Built on AUTOSAR Ideas\"" },
+      "gaveDetail": {
+        "zh": "研讀 AUTOSAR R25-11 規格後獨立設計：任務電腦上的中介軟體 AAM，加上即時飛控層 ACM（PX4 上的 AUTOSAR Classic 觀念），兩者以認證協定連接。已在 Raspberry Pi 5＋Pixhawk 實機驗證。",
+        "en": "Designed on my own from the AUTOSAR R25-11 specification: AAM, middleware on the mission computer, plus ACM, a real-time flight-control layer (AUTOSAR Classic ideas on PX4), linked by an authenticated protocol. Verified on hardware with a Raspberry Pi 5 and a Pixhawk."
+      },
+      "got": { "zh": "《從規格書蓋出一個平台》", "en": "\"Building a Platform from the Spec\"" },
+      "gotDetail": {
+        "zh": "沒有現成的程式可以看，只能從規格讀懂每個設計的理由。",
+        "en": "With no existing code to look at, I had to understand the reason behind every design from the spec itself."
+      },
       "id": "st6",
-      "media": "",
-      "oneLiner": "把手機的模式搬到無人機：App 商店、簽章 OTA、智慧鑰匙。590 個自動測試。",
-      "org": "個人研發",
-      "quote": "",
-      "role": "唯一的架構師與開發者",
-      "story": "AUTOSAR 的平台軟體沒有公開，所以我從規格書自己讀、自己設計。",
+      "media": { "zh": "", "en": "" },
+      "oneLiner": {
+        "zh": "把手機的模式搬到無人機：App 商店、簽章 OTA、智慧鑰匙。590 個自動測試。",
+        "en": "Smartphone patterns on a drone: an app store, signed OTA updates, a smart key. 590 automated tests."
+      },
+      "org": { "zh": "個人研發", "en": "Independent R&D" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "唯一的架構師與開發者", "en": "Sole architect and developer" },
+      "story": {
+        "zh": "AUTOSAR 的平台軟體沒有公開，所以我從規格書自己讀、自己設計。",
+        "en": "AUTOSAR platform software isn't public, so I read the specification and designed it myself."
+      },
       "themeId": "th4",
-      "title": "軟體定義無人機平台（AAM / ACM）",
-      "when": "2026 – 至今"
+      "title": { "zh": "軟體定義無人機平台（AAM / ACM）", "en": "Software-Defined Drone Platform (AAM / ACM)" },
+      "when": { "zh": "2026 – 至今", "en": "2026 – present" }
     },
     {
       "chapterId": "ch4",
-      "domains": [
-        "sw",
-        "sys"
-      ],
+      "domains": ["sw", "sys"],
       "draft": true,
-      "gave": "《地面站與數據鏈》",
-      "gaveDetail": "機上視覺（標記、物件、裂縫偵測）、離線語音指令、跟隨模式；遙測與影像都在實際的無線電鏈路上驗證過。",
-      "got": "《外場不會照計畫走》",
-      "gotDetail": "實際飛過，才知道哪些功能真的用得到。",
+      "gave": { "zh": "《地面站與數據鏈》", "en": "\"Ground Station & Data Link\"" },
+      "gaveDetail": {
+        "zh": "機上視覺（標記、物件、裂縫偵測）、離線語音指令、跟隨模式；遙測與影像都在實際的無線電鏈路上驗證過。",
+        "en": "Onboard vision (marker, object and crack detection), offline voice commands and a follow mode; telemetry and video verified over a real radio link."
+      },
+      "got": { "zh": "《外場不會照計畫走》", "en": "\"The Field Doesn't Follow the Plan\"" },
+      "gotDetail": {
+        "zh": "實際飛過，才知道哪些功能真的用得到。",
+        "en": "Only after flying it do you know which features actually matter."
+      },
       "id": "st8",
-      "media": "",
-      "oneLiner": "一條遠距無線電，同時傳遙測和兩路影像的自製地面站。",
-      "org": "個人研發",
-      "quote": "",
-      "role": "唯一的設計與開發者",
-      "story": "為推力向量飛行器做的地面站，已經在外場試飛用過。",
+      "media": { "zh": "", "en": "" },
+      "oneLiner": {
+        "zh": "一條遠距無線電，同時傳遙測和兩路影像的自製地面站。",
+        "en": "A home-built ground station carrying telemetry and two video streams over one long-range radio link."
+      },
+      "org": { "zh": "個人研發", "en": "Independent R&D" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "唯一的設計與開發者", "en": "Sole designer and developer" },
+      "story": {
+        "zh": "為推力向量飛行器做的地面站，已經在外場試飛用過。",
+        "en": "A ground station built for the thrust-vectoring aircraft, already used in field flight tests."
+      },
       "themeId": "th4",
-      "title": "地面站與整合數據鏈",
-      "when": "2026 – 至今"
+      "title": { "zh": "地面站與整合數據鏈", "en": "Ground Station & Integrated Data Link" },
+      "when": { "zh": "2026 – 至今", "en": "2026 – present" }
     },
     {
       "chapterId": "ch4",
       "demo": "hover",
-      "domains": [
-        "ctrl"
-      ],
+      "domains": ["ctrl"],
       "draft": true,
       "explain": true,
-      "gave": "《自動調參》",
-      "gaveDetail": "調參的同時建立機身的數位分身；同一個核心支援 PX4 與 ArduPilot。演算法已用實際飛行資料驗證，硬體原型製作中。",
-      "got": "《把經驗做成工具》",
-      "gotDetail": "把自己調參的經驗，變成別人也能用的東西。",
+      "gave": { "zh": "《自動調參》", "en": "\"Autotune\"" },
+      "gaveDetail": {
+        "zh": "調參的同時建立機身的數位分身；同一個核心支援 PX4 與 ArduPilot。演算法已用實際飛行資料驗證，硬體原型製作中。",
+        "en": "Builds a digital twin of the airframe while it tunes; one core supports both PX4 and ArduPilot. The algorithm has been validated on real flight data; the hardware prototype is being built."
+      },
+      "got": { "zh": "《把經驗做成工具》", "en": "\"Turning Experience into a Tool\"" },
+      "gotDetail": {
+        "zh": "把自己調參的經驗，變成別人也能用的東西。",
+        "en": "Turning my own tuning experience into something other people can use."
+      },
       "id": "st9",
-      "media": "",
-      "oneLiner": "插上去，就能在飛行中自動調好控制增益，用手機 App 設定。",
-      "org": "個人研發",
-      "quote": "",
-      "role": "硬體、韌體、演算法都自己做",
-      "story": "調 PID 很花時間，所以我把它做成一個插上去就會自己調的裝置。上面的模擬照我實際的流程跑一遍：按「讓我的 Autotune 來」，五個步驟會一步一步亮起來。",
+      "media": { "zh": "", "en": "" },
+      "oneLiner": {
+        "zh": "插上去，就能在飛行中自動調好控制增益，用手機 App 設定。",
+        "en": "Plug it in and it tunes the control gains in flight, set up from a phone app."
+      },
+      "org": { "zh": "個人研發", "en": "Independent R&D" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "硬體、韌體、演算法都自己做", "en": "Hardware, firmware and algorithms, all my own" },
+      "story": {
+        "zh": "調 PID 很花時間，所以我把它做成一個插上去就會自己調的裝置。上面的模擬照我實際的流程跑一遍：按「讓我的 Autotune 來」，五個步驟會一步一步亮起來。",
+        "en": "Tuning PID takes a long time, so I made a device that does it once you plug it in. The simulation above runs my actual process: press \"Let my Autotune do it\" and the five steps light up one by one."
+      },
       "themeId": "th4",
-      "title": "PID 自動調參 Dongle",
-      "when": "2026 – 至今"
+      "title": { "zh": "PID 自動調參 Dongle", "en": "PID Autotune Dongle" },
+      "when": { "zh": "2026 – 至今", "en": "2026 – present" }
     },
     {
       "chapterId": "ch4",
-      "domains": [
-        "sw"
-      ],
+      "domains": ["sw"],
       "draft": true,
-      "gave": "《公司資料留在公司裡》",
-      "gaveDetail": "桌面與 Android；後端自己架設、自己維運。工程知識庫有固定模板與定期複審；每份下載的文件都有追蹤碼與浮水印；還有一個在公司資料上運作的 AI 助理。",
-      "got": "《做給同事用》",
-      "gotDetail": "使用者就坐在旁邊，回饋最直接。",
+      "gave": { "zh": "《公司資料留在公司裡》", "en": "\"Company Data Stays in the Company\"" },
+      "gaveDetail": {
+        "zh": "桌面與 Android；後端自己架設、自己維運。工程知識庫有固定模板與定期複審；每份下載的文件都有追蹤碼與浮水印；還有一個在公司資料上運作的 AI 助理。",
+        "en": "Desktop and Android, with a backend I host and run myself. An engineering knowledge base with fixed templates and scheduled reviews; a tracking code and watermark on every downloaded document; and an AI assistant that works on the company's own data."
+      },
+      "got": { "zh": "《做給同事用》", "en": "\"Built for My Colleagues\"" },
+      "gotDetail": {
+        "zh": "使用者就坐在旁邊，回饋最直接。",
+        "en": "The users sit right next to me. Feedback doesn't get more direct."
+      },
       "id": "st10",
-      "media": "",
-      "oneLiner": "把聊天、通話、出勤、薪資、報帳、任務和研發追蹤放進一套自架系統，已被公司採用。",
-      "org": "個人研發",
-      "quote": "",
-      "role": "自行發起・唯一的開發者",
-      "story": "公司需要一套資料留在自己手上的協作工具，我就自己寫了。",
+      "media": { "zh": "", "en": "" },
+      "oneLiner": {
+        "zh": "把聊天、通話、出勤、薪資、報帳、任務和研發追蹤放進一套自架系統，已被公司採用。",
+        "en": "Chat, calls, attendance, payroll, expenses, tasks and R&D tracking in one self-hosted system, now adopted by the company."
+      },
+      "org": { "zh": "個人研發", "en": "Independent R&D" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "自行發起・唯一的開發者", "en": "Self-initiated · sole developer" },
+      "story": {
+        "zh": "公司需要一套資料留在自己手上的協作工具，我就自己寫了。",
+        "en": "The company needed a collaboration tool that kept its data in its own hands, so I wrote one."
+      },
       "themeId": "th5",
-      "title": "企業溝通與研發協作平台",
-      "when": "2026 – 至今"
+      "title": { "zh": "企業溝通與研發協作平台", "en": "Company Communication & R&D Collaboration Platform" },
+      "when": { "zh": "2026 – 至今", "en": "2026 – present" }
     }
   ],
   "themes": [
     {
       "chapterId": "ch1",
       "id": "th1",
-      "summary": "機械系出身，從車子的結構、散熱，一路碰到感測與控制。",
-      "title": "電動車與自駕"
+      "summary": {
+        "zh": "機械系出身，從車子的結構、散熱，一路碰到感測與控制。",
+        "en": "A mechanical engineer by training, working from vehicle structure and cooling toward sensing and control."
+      },
+      "title": { "zh": "電動車與自駕", "en": "EVs & Autonomy" }
     },
     {
       "chapterId": "ch2",
       "id": "th2",
-      "summary": "在 ISO 26262 下開發下一代電動車的 AUTOSAR Adaptive 中介軟體。",
-      "title": "車用軟體架構"
+      "summary": {
+        "zh": "在 ISO 26262 下開發下一代電動車的 AUTOSAR Adaptive 中介軟體。",
+        "en": "AUTOSAR Adaptive middleware for next-generation EVs, developed under ISO 26262."
+      },
+      "title": { "zh": "車用軟體架構", "en": "Automotive Software" }
     },
     {
       "chapterId": "ch3",
       "id": "th3",
-      "summary": "帶飛控團隊，讓新構型的 eVTOL 穩定懸停、巡航。",
-      "title": "飛行控制"
+      "summary": {
+        "zh": "帶飛控團隊，讓新構型的 eVTOL 穩定懸停、巡航。",
+        "en": "Leading the flight-control team to make a new eVTOL configuration hover and cruise steadily."
+      },
+      "title": { "zh": "飛行控制", "en": "Flight Control" }
     },
     {
       "chapterId": "ch4",
       "id": "th4",
-      "summary": "一個人做的軟體定義無人機：機上平台、地面站、自動調參。",
-      "title": "無人機平台"
+      "summary": {
+        "zh": "一個人做的軟體定義無人機：機上平台、地面站、自動調參。",
+        "en": "A software-defined drone built by one person: onboard platform, ground station, autotune."
+      },
+      "title": { "zh": "無人機平台", "en": "Drone Platform" }
     },
     {
       "chapterId": "ch4",
       "id": "th5",
-      "summary": "自己發起、自己寫，後來被公司採用的內部協作平台。",
-      "title": "團隊協作工具"
+      "summary": {
+        "zh": "自己發起、自己寫，後來被公司採用的內部協作平台。",
+        "en": "An internal collaboration platform I started and wrote myself, later adopted by the company."
+      },
+      "title": { "zh": "團隊協作工具", "en": "Team Tools" }
     }
   ],
-  "updatedAt": "2026-11-15T07:50:00.000Z"
+  "updatedAt": "2026-11-16T00:00:00.000Z"
 }

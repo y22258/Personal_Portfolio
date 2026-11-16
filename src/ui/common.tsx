@@ -1,10 +1,18 @@
-/** Small shared pieces: placeholder text for unfinished content, contact rows. */
+/** Small shared pieces: placeholder text for unfinished content, contact rows, recurring labels. */
 import type { ReactNode } from 'react'
-import { CONTACT, has } from '../content'
+import { CONTACT, PROFILE, has } from '../content'
+import { T } from '../i18n'
+
+export const siteName = () => T(PROFILE.name + '的書店街', PROFILE.name + "'s Bookstreet")
+
+export const playlistLabel = (label: string, spotify = true) =>
+  T('♪ ' + label + '歌單' + (spotify ? '（Spotify）' : ''), '♪ ' + label + ' playlist' + (spotify ? ' (Spotify)' : ''))
+
+export const untitled = () => T('未命名的經歷', 'Untitled experience')
 
 /** Show the value, or a visible 【待補】 marker so drafts never pass for final copy. */
 export function Todo({ v, label }: { v: string | undefined; label: string }) {
-  return has(v) ? <>{v}</> : <span className="todo">【待補：{label}】</span>
+  return has(v) ? <>{v}</> : <span className="todo">{T('【待補：' + label + '】', '[To do: ' + label + ']')}</span>
 }
 
 function LinkOr({ v, label, text }: { v: string; label: string; text?: string }) {
@@ -28,9 +36,9 @@ export function ContactRows() {
   return (
     <div className="contact-list">
       {row('Email', has(c.email) ? <a href={'mailto:' + c.email}>{c.email}</a> : <Todo v="" label="Email" />)}
-      {has(c.phone) && row('電話', c.phone)}
+      {has(c.phone) && row(T('電話', 'Phone'), c.phone)}
       {row('LinkedIn', <LinkOr v={c.linkedin} label="LinkedIn" text="linkedin.com/in/po-yen-hung" />)}
-      {row('履歷', <LinkOr v={c.resume} label="履歷連結" text="打開履歷（Google 文件）" />)}
+      {row(T('履歷', 'Résumé'), <LinkOr v={c.resume} label={T('履歷連結', 'résumé link')} text={T('打開履歷（Google 文件）', 'Open my résumé (Google Docs)')} />)}
       {has(c.github) && row('GitHub', <LinkOr v={c.github} label="GitHub" />)}
     </div>
   )

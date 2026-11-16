@@ -1,14 +1,17 @@
 /** Full-screen panels: a shop's shelf, the contact kiosk, the catalogue and the backpack. */
 import { useEffect, useRef, type ReactNode } from 'react'
-import { CHAPTERS, CONTACT, INTERESTS, PROFILE, THEMES, chIdx, domOf, has, spineColor, themeById } from '../content'
+import { CHAPTERS, CONTACT, INTERESTS, PROFILE, THEMES, chIdx, chapterName, domOf, has, spineColor, themeById } from '../content'
 import { PACK_NAMES } from '../content/constants'
 import { closeOverlay, goContact, goFog, goNextShop, gotoShop, openCatalog, openShop } from '../engine/actions'
 import { shops } from '../engine/world'
+import { T } from '../i18n'
 import { useUI } from '../store'
 import { CatalogBody } from './Catalog'
-import { ContactRows, Todo } from './common'
+import { ContactRows, Todo, untitled } from './common'
 import { HoverDemo } from './HoverDemo'
 import { ANIM, PG, PS, PixelIcon } from './pixel'
+
+export const packTitle = () => T('背包・一路陪著我的興趣', 'Backpack · the interests I carry')
 
 function Sheet({ labelledBy, header, headerStyle, children, foot, wide }: {
   labelledBy: string
@@ -28,7 +31,7 @@ function Sheet({ labelledBy, header, headerStyle, children, foot, wide }: {
         <header style={headerStyle}>
           <div>{header}</div>
           <button type="button" className="btn sm" onClick={closeOverlay}>
-            關閉
+            {T('關閉', 'Close')}
           </button>
         </header>
         {children}
@@ -68,7 +71,7 @@ function ShopSheet() {
       header={
         <>
           <span className="k">
-            第{ci + 1}章・{c.title}
+            {chapterName(ci)}
             {c.years && '　' + c.years}
           </span>
           <h2 id="shopTitle">{th.title}</h2>
@@ -78,22 +81,24 @@ function ShopSheet() {
       foot={
         <>
           <button type="button" className="btn sm" onClick={closeOverlay}>
-            ← 回到路上
+            {T('← 回到路上', '← Back to the road')}
           </button>
           <button type="button" className="btn sm" onClick={openCatalog}>
-            打開圖書目錄
+            {T('打開圖書目錄', 'Open the catalogue')}
           </button>
           {bi + 1 < th.books.length ? (
             <button type="button" className="btn sm primary" onClick={() => openShop(th.id, bi + 1)}>
-              下一本：{th.books[bi + 1].title} →
+              {T('下一本：', 'Next book: ')}
+              {th.books[bi + 1].title} →
             </button>
           ) : nextTh ? (
             <button type="button" className="btn sm primary" onClick={() => goNextShop(nextTh.id)}>
-              前往下一間店：{nextTh.title} →
+              {T('前往下一間店：', 'Next shop: ')}
+              {nextTh.title} →
             </button>
           ) : (
             <button type="button" className="btn sm primary" onClick={goContact}>
-              前往聯絡站 →
+              {T('前往聯絡站 →', 'To the contact post →')}
             </button>
           )}
         </>
@@ -101,18 +106,18 @@ function ShopSheet() {
     >
       <div className="body shop-body">
         <div className="shelf">
-          <span className="shelf-k">書架・{th.books.length} 本</span>
+          <span className="shelf-k">{T('書架・' + th.books.length + ' 本', 'Shelf · ' + th.books.length + (th.books.length === 1 ? ' book' : ' books'))}</span>
           {th.books.map((b, j) => (
             <button key={b.id} type="button" className="shelf-book" aria-pressed={j === bi} onClick={() => openShop(th.id, j)}>
               <span className="spn" style={{ background: spineColor(b) }} />
               <span>
-                <b>{b.title || '未命名的經歷'}</b>
+                <b>{b.title || untitled()}</b>
                 <small>
                   {b.org}
-                  {b.when && '・' + b.when}
+                  {b.when && T('・', ' · ') + b.when}
                 </small>
               </span>
-              {visited.includes(b.id) && <i>已交換</i>}
+              {visited.includes(b.id) && <i>{T('已交換', 'Traded')}</i>}
             </button>
           ))}
         </div>
@@ -121,28 +126,29 @@ function ShopSheet() {
             <div>
               <span className="k">
                 {st.org}
-                {st.when && '・' + st.when}
+                {st.when && T('・', ' · ') + st.when}
               </span>
-              <h3>{st.title || '未命名的經歷'}</h3>
+              <h3>{st.title || untitled()}</h3>
             </div>
-            {st.draft && <div className="draft">草稿：這段文字還沒經過本人確認</div>}
+            {st.draft && <div className="draft">{T('草稿：這段文字還沒經過本人確認', 'Draft: this text has not been confirmed by me yet')}</div>}
             {has(st.role) && (
               <div className="role">
-                我的角色：<b>{st.role}</b>
+                {T('我的角色：', 'My role: ')}
+                <b>{st.role}</b>
               </div>
             )}
             {st.demo === 'hover' ? (
               <HoverDemo key={st.id} explain={!!st.explain} />
             ) : (
               <div className="media" style={{ minHeight: 150 }}>
-                {has(st.media) ? st.media : '【作品內容】截圖／系統架構圖／影片'}
+                {has(st.media) ? st.media : T('【作品內容】截圖／系統架構圖／影片', '[Work] screenshots / system diagram / video')}
               </div>
             )}
             <p className="one">
-              <Todo v={st.oneLiner} label="一句話" />
+              <Todo v={st.oneLiner} label={T('一句話', 'one-liner')} />
             </p>
             <p className="story">
-              <Todo v={st.story} label="導覽旁白" />
+              <Todo v={st.story} label={T('導覽旁白', 'narration')} />
             </p>
             <div className="tags-row">
               {st.domains.map((d) => (
@@ -152,38 +158,38 @@ function ShopSheet() {
                 </span>
               ))}
             </div>
-            <span className="swap-h">交換</span>
+            <span className="swap-h">{T('交換', 'The trade')}</span>
             <div className="side">
               <div className="cov" style={{ background: '#2F6E5E' }} />
               <div>
-                <div className="t">我借出的書</div>
+                <div className="t">{T('我借出的書', 'The book I lent')}</div>
                 <div className="n">
-                  <Todo v={st.gave} label="書名" />
+                  <Todo v={st.gave} label={T('書名', 'book title')} />
                 </div>
                 <p>
-                  <Todo v={st.gaveDetail} label="我帶進這裡的能力" />
+                  <Todo v={st.gaveDetail} label={T('我帶進這裡的能力', 'what I brought here')} />
                 </p>
-                <div className="badge">✓ 複本仍在我的書架上：知識不會因為借出而變少</div>
+                <div className="badge">{T('✓ 複本仍在我的書架上：知識不會因為借出而變少', '✓ A copy stays on my shelf: knowledge doesn\'t shrink when you lend it')}</div>
               </div>
             </div>
             <div className="swap-arrow">⇅</div>
             <div className="side">
               <div className="cov" style={{ background: spineColor(st, '#F2B33D') }} />
               <div>
-                <div className="t">我換回的書</div>
+                <div className="t">{T('我換回的書', 'The book I got back')}</div>
                 <div className="n">
-                  <Todo v={st.got} label="書名" />
+                  <Todo v={st.got} label={T('書名', 'book title')} />
                 </div>
                 <p>
-                  <Todo v={st.gotDetail} label="我從這裡學到的" />
+                  <Todo v={st.gotDetail} label={T('我從這裡學到的', 'what I learned here')} />
                 </p>
-                <div className="badge gold">已收進背包</div>
+                <div className="badge gold">{T('已收進背包', 'In my backpack now')}</div>
               </div>
             </div>
             {has(st.quote) && <div className="quote">{st.quote}</div>}
           </div>
         ) : (
-          <div className="media">這個主題還沒有經歷。</div>
+          <div className="media">{T('這個主題還沒有經歷。', 'No experiences under this theme yet.')}</div>
         )}
       </div>
     </Sheet>
@@ -201,28 +207,30 @@ function ContactSheet() {
       headerStyle={{ background: '#F2B33D' }}
       header={
         <>
-          <span className="k">已知的路的盡頭</span>
-          <h2 id="ctTitle">聯絡站</h2>
+          <span className="k">{T('已知的路的盡頭', 'Where the known road ends')}</span>
+          <h2 id="ctTitle">{T('聯絡站', 'Contact post')}</h2>
         </>
       }
       foot={
         <>
           <button type="button" className="btn sm" onClick={closeOverlay}>
-            ← 回到路上
+            {T('← 回到路上', '← Back to the road')}
           </button>
           <button type="button" className="btn sm primary" onClick={goFog}>
-            往未知走 →
+            {T('往未知走 →', 'Into the unknown →')}
           </button>
         </>
       }
     >
       <div className="cat">
-        <p className="big">這一路，你陪我換到了 {visited.length} 本書</p>
+        <p className="big">
+          {T('這一路，你陪我換到了 ' + visited.length + ' 本書', 'Along the way you helped me trade ' + visited.length + (visited.length === 1 ? ' book' : ' books'))}
+        </p>
         <p>
-          <Todo v={CONTACT.closing} label="結尾的話" />
+          <Todo v={CONTACT.closing} label={T('結尾的話', 'closing words')} />
         </p>
         <ContactRows />
-        <p className="muted">聯絡站後面，路還在繼續，只是還沒有名字。</p>
+        <p className="muted">{T('聯絡站後面，路還在繼續，只是還沒有名字。', 'Past the contact post the road goes on. It just has no name yet.')}</p>
       </div>
     </Sheet>
   )
@@ -239,7 +247,7 @@ function CatalogSheet() {
           <span className="k">
             {PROFILE.name}・{PROFILE.role}
           </span>
-          <h2 id="catTitle">圖書目錄</h2>
+          <h2 id="catTitle">{T('圖書目錄', 'Catalogue')}</h2>
           <p className="sub intro">{PROFILE.intro}</p>
         </>
       }
@@ -263,9 +271,10 @@ function PackSheet() {
       header={
         <>
           <span className="k" style={{ color: '#F4EBDD' }}>
-            {PACK_NAMES[level - 1]}・走到哪一章，背包裡就多一樣
+            {PACK_NAMES[level - 1]}
+            {T('・走到哪一章，背包裡就多一樣', ' · every chapter adds something to the pack')}
           </span>
-          <h2 id="packTitle">背包・一路陪著我的興趣</h2>
+          <h2 id="packTitle">{packTitle()}</h2>
         </>
       }
     >
@@ -278,15 +287,15 @@ function PackSheet() {
               <PixelCanvas anim={it.icon} label={it.label} />
               <div className="pk-text">
                 <span className="k">
-                  {ci >= 0 ? '第' + (ci + 1) + '章・' + CHAPTERS[ci].title + ' 開始背著' : ''}
-                  {later && '（你還沒走到）'}
+                  {ci >= 0 ? T(chapterName(ci) + ' 開始背著', 'Carried since ' + chapterName(ci)) : ''}
+                  {later && T('（你還沒走到）', ' (you haven\'t got there yet)')}
                 </span>
                 <h3>
-                  {it.label || '未命名的興趣'}
-                  {it.icon === heroKey && <small className="you">你選的角色</small>}
+                  {it.label || T('未命名的興趣', 'Untitled interest')}
+                  {it.icon === heroKey && <small className="you">{T('你選的角色', 'Your character')}</small>}
                 </h3>
                 <p>
-                  <Todo v={it.story} label="這個興趣怎麼陪著我" />
+                  <Todo v={it.story} label={T('這個興趣怎麼陪著我', 'how this interest has stayed with me')} />
                 </p>
               </div>
             </article>
@@ -314,7 +323,7 @@ function PixelCanvas({ anim, label }: { anim: string; label: string }) {
     return () => cancelAnimationFrame(raf)
   }, [anim])
   return ANIM[anim] ? (
-    <canvas ref={ref} width={PG * PS} height={PG * PS} role="img" aria-label={label + '的像素動畫'} />
+    <canvas ref={ref} width={PG * PS} height={PG * PS} role="img" aria-label={T(label + '的像素動畫', 'Pixel animation: ' + label)} />
   ) : (
     <PixelIcon name={anim} size={128} />
   )

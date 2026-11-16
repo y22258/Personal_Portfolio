@@ -326,3 +326,14 @@ body.page{overflow:auto;background:var(--sky);color:var(--ink)}
   .dlg .k{display:none}
   .dlg .acts{grid-column:2;grid-row:1 / span 3;align-self:center;flex-direction:column;flex-wrap:nowrap}
 }
+
+/* Language switch */
+.lang-btn{min-width:52px;font-family:var(--f-display)}
+/* Inside the title box, with matching padding on both sides so the title stays centred. */
+.sel-top{box-sizing:border-box;padding-left:66px;padding-right:66px}
+.sel-lang.btn{position:absolute;top:8px;right:8px;width:50px;min-width:0;padding:0;justify-content:center;border-color:var(--ink);box-shadow:none}
+@media (max-height:500px){.sel-top{padding-left:12px;padding-right:62px}.sel-lang{top:6px;right:6px}}
+.cp-head{position:relative}
+.cp-lang{position:absolute;top:16px;right:16px}
+/* Portrait phones: left-align the title box so the name fits on one line beside the button. */
+@media (max-width:760px) and (min-height:501px){.sel-top{align-items:flex-start;text-align:left;padding:8px 70px 8px 14px}.sel-top h1{font-size:min(20px,5.4vw)}}

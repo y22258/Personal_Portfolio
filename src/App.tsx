@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { mountEngine } from './engine'
 import { gotoShop, openShop } from './engine/actions'
+import { LANG, T } from './i18n'
+import { siteName } from './ui/common'
 import { Hud } from './ui/Hud'
 import { Prompt } from './ui/Prompt'
 import { SelectScreen } from './ui/SelectScreen'
@@ -13,11 +15,20 @@ function handleDeepLink() {
   const goto = q.get('goto')
   if (shop) openShop(shop, +(q.get('i') ?? 0))
   else if (goto) gotoShop(goto)
-  if (shop || goto) history.replaceState(null, '', location.pathname)
+  // Keep ?lang so a copied link opens in the same language.
+  if (shop || goto) history.replaceState(null, '', location.pathname + '?lang=' + LANG)
 }
 
 export default function App() {
   const stage = useRef<HTMLDivElement>(null)
+  document.title = siteName()
+  document.querySelector('meta[name=description]')?.setAttribute(
+    'content',
+    T(
+      '洪柏彥，系統整合與控制系統開發工程師。走一條書店街，看我一路交換過的經驗。',
+      'Po-Yen Hung, system integration and control systems engineer. Walk a street of bookshops and see the experiences I have traded along the way.',
+    ),
+  )
   useEffect(() => {
     if (stage.current) mountEngine(stage.current).then(handleDeepLink)
   }, [])

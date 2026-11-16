@@ -1,6 +1,7 @@
 /** The road, its chapters' gates, the shops, the two kiosks and the procedurally generated scenery. */
 import * as THREE from 'three'
-import { CHAPTERS, THEMES, chIdx, spineColor, type Theme } from '../content'
+import { CHAPTERS, THEMES, chIdx, chapterName, spineColor, type Theme } from '../content'
+import { T } from '../i18n'
 import { chColor } from '../content/constants'
 import { blob, box, cone, cyl, geo, hipRoof, mat, mix, shade, signPlane } from './gfx'
 import { FRONTIER, KNOWN_END, SEG, SEG_START, SIDE_LIMIT, chapterAtS, pathSlope, pathX } from './trail'
@@ -242,7 +243,7 @@ function buildShop(th: Theme, k: number, nInCh: number) {
   const winW = W - 2.2
   box(winW, 1.1, 0.12, '#FFF1DE', -W / 2 + 0.4 + winW / 2, 0.85, D / 2 + 0.02, g)
   th.books.forEach((b, j) => box(0.26, 0.55 + (j % 2) * 0.12, 0.1, spineColor(b), -W / 2 + 0.65 + j * 0.36, 0.95, D / 2 + 0.1, g))
-  signPlane(th.title || '未命名的主題', '#2B1D2E', '#F4EBDD', W - 0.2, 0.7, g, 0, H - 0.35, D / 2 + 0.07, 0)
+  signPlane(th.title || T('未命名的主題', 'Untitled theme'), '#2B1D2E', '#F4EBDD', W - 0.2, 0.7, g, 0, H - 0.35, D / 2 + 0.07, 0)
   const beacon = new THREE.Mesh(
     new THREE.CylinderGeometry(0.5, 0.5, 14, 8, 1, true),
     new THREE.MeshBasicMaterial({ color: '#F2B33D', transparent: true, opacity: 0.35, depthWrite: false }),
@@ -294,7 +295,7 @@ function buildStart() {
   post.position.set(x0 + 3.2, 0, 2.5)
   scene.add(post)
   box(0.35, 2.6, 0.35, '#6E4426', 0, 0, 0, post)
-  signPlane('出發點', '#F4EBDD', '#2B1D2E', 2.2, 0.6, post, 0, 2.3, 0.2, 0)
+  signPlane(T('出發點', 'Start'), '#F4EBDD', '#2B1D2E', 2.2, 0.6, post, 0, 2.3, 0.2, 0)
   obstacles.push({ x: x0 + 3.2, z: 2.5, r: 0.4 })
   // Behind the start there is nothing: a low hedge closes it off.
   for (let x = -SIDE_LIMIT; x <= SIDE_LIMIT; x += 1.6) box(1.6, 0.9, 0.9, '#6FA35A', x0 + x, 0, 8, scene)
@@ -306,8 +307,8 @@ export function buildWorld() {
     list.forEach((th, k) => buildShop(th, k, list.length))
   })
   buildStart()
-  buildKiosk('catalog', '圖書目錄', '#F2B33D', 3, -1)
-  buildKiosk('contact', '聯絡站', '#7EC29A', KNOWN_END + 3, 1)
-  CHAPTERS.forEach((c, i) => gateAt(SEG_START[i], '第' + (i + 1) + '章・' + (c.title || '') + (c.years ? '　' + c.years : ''), chColor(i), false))
-  gateAt(FRONTIER, '前方：尚未命名', '#C9CED6', true)
+  buildKiosk('catalog', T('圖書目錄', 'Catalogue'), '#F2B33D', 3, -1)
+  buildKiosk('contact', T('聯絡站', 'Contact post'), '#7EC29A', KNOWN_END + 3, 1)
+  CHAPTERS.forEach((c, i) => gateAt(SEG_START[i], chapterName(i) + (c.years ? '　' + c.years : ''), chColor(i), false))
+  gateAt(FRONTIER, T('前方：尚未命名', 'Ahead: not yet named'), '#C9CED6', true)
 }

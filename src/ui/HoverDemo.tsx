@@ -1,20 +1,89 @@
 /** UI for the autotune demo: craft + error trace on a canvas, four gain sliders, the five autotune steps. */
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { HIST_LEN, HoverSim, PHASE_LABEL, type Gains } from '../demo/hoverSim'
+import { T } from '../i18n'
 
 const STEPS: [string, string][] = [
-  ['懸停校準', '先穩穩懸停幾秒，記下這台機身、這顆電池懸停時的馬達輸出，當作推力的基準點。'],
-  ['輕推機身', '每個軸快速左右各推一下（±4° 的 doublet）。幅度很小，但足夠看出機身怎麼反應。'],
-  ['辨識模型', '把「控制器出了多少力」和「機身轉得多快」對起來，回歸出兩個數：受控體增益 K 和馬達反應時間 τm。模型是 G(s) = K ∕ ( s·(τm·s + 1) )。'],
-  ['直接算出 PID', '不試誤。指定閉迴路要多快（λ），把三個極點都放在 −1∕λ，增益直接有解：P = 3τm∕(Kλ²)、I = τm∕(Kλ³)、D = (3τm∕λ − 1)∕K，外圈姿態 P = 1∕(4ζ²λ)。'],
-  ['驗證，不對就退', '寫入後再推一次，量實際的反應時間，和設計值比。偏慢就加、振盪就減；變差就自動回滾到上一組參數。'],
+  [
+    T('懸停校準', 'Hover trim'),
+    T(
+      '先穩穩懸停幾秒，記下這台機身、這顆電池懸停時的馬達輸出，當作推力的基準點。',
+      'Hover steadily for a few seconds and record the motor output for this airframe and this battery: the thrust trim point.',
+    ),
+  ],
+  [
+    T('輕推機身', 'Nudge the airframe'),
+    T(
+      '每個軸快速左右各推一下（±4° 的 doublet）。幅度很小，但足夠看出機身怎麼反應。',
+      'A quick push each way on every axis (a ±4° doublet). Small, but enough to see how the airframe responds.',
+    ),
+  ],
+  [
+    T('辨識模型', 'Identify the model'),
+    T(
+      '把「控制器出了多少力」和「機身轉得多快」對起來，回歸出兩個數：受控體增益 K 和馬達反應時間 τm。模型是 G(s) = K ∕ ( s·(τm·s + 1) )。',
+      'Match "how hard the controller pushed" against "how fast the airframe turned" and fit two numbers: plant gain K and motor time constant τm. The model is G(s) = K ∕ ( s·(τm·s + 1) ).',
+    ),
+  ],
+  [
+    T('直接算出 PID', 'Compute the PID directly'),
+    T(
+      '不試誤。指定閉迴路要多快（λ），把三個極點都放在 −1∕λ，增益直接有解：P = 3τm∕(Kλ²)、I = τm∕(Kλ³)、D = (3τm∕λ − 1)∕K，外圈姿態 P = 1∕(4ζ²λ)。',
+      'No trial and error. Choose how fast the closed loop should be (λ), put all three poles at −1∕λ, and the gains follow directly: P = 3τm∕(Kλ²), I = τm∕(Kλ³), D = (3τm∕λ − 1)∕K, outer attitude P = 1∕(4ζ²λ).',
+    ),
+  ],
+  [
+    T('驗證，不對就退', 'Verify, roll back if wrong'),
+    T(
+      '寫入後再推一次，量實際的反應時間，和設計值比。偏慢就加、振盪就減；變差就自動回滾到上一組參數。',
+      'After writing, nudge once more, measure the real response time and compare it with the design. Too slow: raise. Oscillating: lower. Worse: roll back to the previous gains automatically.',
+    ),
+  ],
+]
+
+const WHY: [string, string][] = [
+  [
+    T('灰箱，不是黑箱。', 'Grey box, not black box. '),
+    T(
+      '機身的物理結構用剛體力學先寫好，只從飛行資料辨識不知道的參數，所以完整流程只要大約 2 分鐘的飛行。',
+      'The airframe physics is written down from rigid-body mechanics first, and only the unknown parameters are identified from flight data, so the whole process takes about 2 minutes of flying.',
+    ),
+  ],
+  [
+    T('K 是量出來的。', 'K is measured. '),
+    T(
+      '新版 PX4 不再送出率環的輸出，我用控制分配器的模型，從馬達訊號把它反推回來，直接回歸出控制器真正面對的增益。',
+      'Newer PX4 no longer publishes the rate-loop output, so I reconstruct it from the motor signals through a model of the control allocator, and fit the gain the controller actually sees.',
+    ),
+  ],
+  [
+    T('只剩一個旋鈕。', 'Down to one knob. '),
+    T(
+      '手調要調四個互相影響的數字；辨識完之後，只要決定「要多快」（λ），其他都由模型算出來。上面跑完 Autotune 後可以自己拉 λ 試試。',
+      'Tuning by hand means four interacting numbers. After identification you only decide "how fast" (λ) and the model works out the rest. Run Autotune above, then drag λ yourself.',
+    ),
+  ],
+  [
+    T('順便得到數位分身。', 'A digital twin for free. '),
+    T(
+      '量到 K 之後可以換回機身的慣量，留下一個之後能重複使用的機身模型。',
+      'Once K is measured it converts back to the airframe inertia, leaving a model of the airframe that can be reused later.',
+    ),
+  ],
+  [
+    T('安全有三層。', 'Three layers of safety. '),
+    T(
+      '寫入前先限幅和限制變化率；飛行中以 100 Hz 監控傾斜、角速率和圍欄；一旦變差，分三級回滾。',
+      'Gains are clamped and rate-limited before writing; tilt, angular rate and geofence are monitored at 100 Hz in flight; if things get worse, it rolls back in three stages.',
+    ),
+  ],
 ]
 
 const SLIDERS: { k: keyof Gains; label: string; max: number; step: number; dp: number }[] = [
-  { k: 'ka', label: '姿態 P', max: 12, step: 0.1, dp: 1 },
-  { k: 'p', label: '角速率 P', max: 15, step: 0.1, dp: 2 },
-  { k: 'i', label: '角速率 I', max: 30, step: 0.1, dp: 2 },
-  { k: 'd', label: '角速率 D', max: 1.5, step: 0.01, dp: 2 },
+  { k: 'ka', label: T('姿態 P', 'Attitude P'), max: 12, step: 0.1, dp: 1 },
+  { k: 'p', label: T('角速率 P', 'Rate P'), max: 15, step: 0.1, dp: 2 },
+  { k: 'i', label: T('角速率 I', 'Rate I'), max: 30, step: 0.1, dp: 2 },
+  { k: 'd', label: T('角速率 D', 'Rate D'), max: 1.5, step: 0.01, dp: 2 },
 ]
 
 export function HoverDemo({ explain }: { explain: boolean }) {
@@ -49,10 +118,16 @@ export function HoverDemo({ explain }: { explain: boolean }) {
   return (
     <div className="hv">
       <div className="hv-head">
-        <b>試試看：讓它在陣風裡穩住</b>
-        <span>簡化的 2D 示範・單軸</span>
+        <b>{T('試試看：讓它在陣風裡穩住', 'Try it: keep it steady in a gust')}</b>
+        <span>{T('簡化的 2D 示範・單軸', 'Simplified 2D demo · one axis')}</span>
       </div>
-      <canvas ref={cv} width={640} height={250} role="img" aria-label="推力向量飛行器懸停模擬，右側是姿態誤差曲線" />
+      <canvas
+        ref={cv}
+        width={640}
+        height={250}
+        role="img"
+        aria-label={T('推力向量飛行器懸停模擬，右側是姿態誤差曲線', 'Thrust-vectoring aircraft hover simulation; attitude error trace on the right')}
+      />
       {SLIDERS.map((s) => (
         <div key={s.k} className="hv-row">
           <label htmlFor={'hv-' + s.k}>
@@ -76,7 +151,7 @@ export function HoverDemo({ explain }: { explain: boolean }) {
       {sim.model && (
         <div className="hv-row lam">
           <label htmlFor="hv-lam">
-            反應速度 λ
+            {T('反應速度 λ', 'Response speed λ')}
             <output>
               {sim.mult.toFixed(1)} × τm = {Math.round(sim.mult * sim.model.tau * 1000)} ms
             </output>
@@ -97,21 +172,26 @@ export function HoverDemo({ explain }: { explain: boolean }) {
       )}
       <div className="hv-acts">
         <button type="button" className="btn sm" onClick={act(() => sim.blowGust())}>
-          吹一陣風
+          {T('吹一陣風', 'Blow a gust')}
         </button>
         <button type="button" className="btn sm" onClick={act(() => sim.toggleSetpoint())}>
-          目標姿態：{sim.sp}°
+          {T('目標姿態：', 'Target attitude: ')}
+          {sim.sp}°
         </button>
         <button type="button" className="btn sm primary" onClick={act(() => sim.startTune())}>
-          讓我的 Autotune 來
+          {T('讓我的 Autotune 來', 'Let my Autotune do it')}
         </button>
       </div>
       <p className="hv-msg" role="status">
-        {sim.result || '這是飛控裡真正要調的四個數字。現在的參數會晃，拉拉看，或按「吹一陣風」。目標是讓誤差留在綠色的 ±1° 內。'}
+        {sim.result ||
+          T(
+            '這是飛控裡真正要調的四個數字。現在的參數會晃，拉拉看，或按「吹一陣風」。目標是讓誤差留在綠色的 ±1° 內。',
+            'These are the four numbers you really tune in a flight controller. The current gains wobble: drag the sliders, or press "Blow a gust". The goal is to keep the error inside the green ±1° band.',
+          )}
       </p>
       <ol className="hv-steps">
         {STEPS.map(([title, why], i) => (
-          <li key={title} className={sim.steps[i].state === 'idle' ? '' : sim.steps[i].state}>
+          <li key={i} className={sim.steps[i].state === 'idle' ? '' : sim.steps[i].state}>
             <b>{title}</b>
             {explain && <span>{why}</span>}
             <em>{sim.steps[i].text}</em>
@@ -120,23 +200,14 @@ export function HoverDemo({ explain }: { explain: boolean }) {
       </ol>
       {explain && (
         <div className="hv-why">
-          <b>我的做法和一般自動調參不一樣的地方</b>
+          <b>{T('我的做法和一般自動調參不一樣的地方', 'How my approach differs from typical autotuners')}</b>
           <ul>
-            <li>
-              <b>灰箱，不是黑箱。</b>機身的物理結構用剛體力學先寫好，只從飛行資料辨識不知道的參數，所以完整流程只要大約 2 分鐘的飛行。
-            </li>
-            <li>
-              <b>K 是量出來的。</b>新版 PX4 不再送出率環的輸出，我用控制分配器的模型，從馬達訊號把它反推回來，直接回歸出控制器真正面對的增益。
-            </li>
-            <li>
-              <b>只剩一個旋鈕。</b>手調要調四個互相影響的數字；辨識完之後，只要決定「要多快」（λ），其他都由模型算出來。上面跑完 Autotune 後可以自己拉 λ 試試。
-            </li>
-            <li>
-              <b>順便得到數位分身。</b>量到 K 之後可以換回機身的慣量，留下一個之後能重複使用的機身模型。
-            </li>
-            <li>
-              <b>安全有三層。</b>寫入前先限幅和限制變化率；飛行中以 100 Hz 監控傾斜、角速率和圍欄；一旦變差，分三級回滾。
-            </li>
+            {WHY.map(([h, body]) => (
+              <li key={h}>
+                <b>{h}</b>
+                {body}
+              </li>
+            ))}
           </ul>
         </div>
       )}
@@ -216,10 +287,10 @@ function draw(cv: HTMLCanvasElement, s: HoverSim) {
   c.fillStyle = '#2B1D2E'
   c.font = '14px DotGothic16, "Noto Sans TC", sans-serif'
   c.textAlign = 'left'
-  c.fillText('姿態 ' + s.th.toFixed(1) + '°', 10, 22)
+  c.fillText(T('姿態 ', 'attitude ') + s.th.toFixed(1) + '°', 10, 22)
   if (s.tune) {
     c.fillStyle = '#22504A'
-    c.fillText('Autotune：' + PHASE_LABEL[s.tune.phase], 10, H - 46)
+    c.fillText('Autotune' + T('：', ': ') + PHASE_LABEL[s.tune.phase], 10, H - 46)
   }
   if (s.crashed > 0) {
     c.fillStyle = 'rgba(200,85,61,.25)'
@@ -261,7 +332,7 @@ function draw(cv: HTMLCanvasElement, s: HoverSim) {
   c.stroke()
   c.fillStyle = '#C9B8A6'
   c.font = '12px DotGothic16, "Noto Sans TC", sans-serif'
-  c.fillText('姿態誤差（最近 6 秒）', X0 + 10, 18)
+  c.fillText(T('姿態誤差（最近 6 秒）', 'attitude error (last 6 s)'), X0 + 10, 18)
   c.fillText('+10°', X0 + 10, mid - 10 * sc - 4)
   c.fillText('−10°', X0 + 10, mid + 10 * sc + 14)
   c.fillStyle = '#7EC29A'

@@ -5,23 +5,27 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PROFILE } from './content'
+import { LANG, T } from './i18n'
 import { CatalogBody } from './ui/Catalog'
+import { LangToggle } from './ui/LangToggle'
 import './styles.css'
 
 export function CatalogPage({ noWebGL = false }: { noWebGL?: boolean }) {
+  document.title = T('圖書目錄｜' + PROFILE.name, PROFILE.name + ' · Catalogue')
   return (
     <main className="catalog-page">
       <header className="sheet cp-head">
         <span className="k">{PROFILE.role}</span>
-        <h1>{PROFILE.name}・圖書目錄</h1>
+        <h1>{T(PROFILE.name + '・圖書目錄', PROFILE.name + ' · Catalogue')}</h1>
         <p>{PROFILE.intro}</p>
         {noWebGL ? (
-          <p className="todo">這個瀏覽器不支援 3D，所以先顯示圖書目錄。</p>
+          <p className="todo">{T('這個瀏覽器不支援 3D，所以先顯示圖書目錄。', 'This browser can\'t show 3D, so here is the catalogue instead.')}</p>
         ) : (
-          <a className="btn primary" href="./">
-            ▶ 走進書店街
+          <a className="btn primary" href={'./?lang=' + LANG}>
+            {T('▶ 走進書店街', '▶ Walk into the Bookstreet')}
           </a>
         )}
+        <LangToggle className="btn sm cp-lang" />
       </header>
       <div className="sheet">
         <CatalogBody />

@@ -3,6 +3,7 @@
  * this module only types it and derives the shapes the world and UI need.
  */
 import raw from './portfolio.json'
+import { T, localize } from '../i18n'
 
 export interface Chapter {
   id: string
@@ -83,7 +84,8 @@ export interface Theme {
   doms: string[]
 }
 
-const data = raw as unknown as {
+/** portfolio.json holds every visible string as { zh, en }; resolve them once for this page load. */
+const data = localize<{
   profile: Profile
   chapters: Chapter[]
   themes: ThemeRaw[]
@@ -91,7 +93,7 @@ const data = raw as unknown as {
   interests: Interest[]
   domains: Domain[]
   contact: Contact
-}
+}>(raw)
 
 export const PROFILE = data.profile
 export const CHAPTERS = data.chapters
@@ -100,6 +102,11 @@ export const INTERESTS = data.interests
 export const CONTACT = data.contact
 
 export const chIdx = (id: string) => CHAPTERS.findIndex((c) => c.id === id)
+
+/** 「第 2 章」 / "Ch. 2" */
+export const chapterNo = (i: number) => T('第' + (i + 1) + '章', 'Ch. ' + (i + 1))
+/** 「第 2 章・成長」 / "Ch. 2 · Growth" */
+export const chapterName = (i: number) => chapterNo(i) + T('・', ' · ') + (CHAPTERS[i]?.title ?? '')
 export const domOf = (id: string): Domain => DOMAINS.find((d) => d.id === id) ?? { id, label: id, color: '#999' }
 
 export const STATIONS = data.stations
@@ -113,7 +120,7 @@ for (const c of CHAPTERS) {
     THEMES.push({
       id: t.id,
       chapterId: c.id,
-      title: t.title || '未命名的主題',
+      title: t.title || T('未命名的主題', 'Untitled theme'),
       summary: t.summary || '',
       books: STATIONS.filter((s) => s.themeId === t.id),
       doms: [],
@@ -122,7 +129,7 @@ for (const c of CHAPTERS) {
   STATIONS.filter(
     (s) => s.chapterId === c.id && !data.themes.some((t) => t.id === s.themeId && t.chapterId === c.id),
   ).forEach((s) =>
-    THEMES.push({ id: 'solo-' + s.id, chapterId: c.id, title: s.title || '未命名', summary: '', books: [s], doms: [] }),
+    THEMES.push({ id: 'solo-' + s.id, chapterId: c.id, title: s.title || T('未命名', 'Untitled'), summary: '', books: [s], doms: [] }),
   )
 }
 for (const t of THEMES) t.doms = [...new Set(t.books.flatMap((b) => b.domains))]

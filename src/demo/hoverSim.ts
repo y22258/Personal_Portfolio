@@ -10,6 +10,8 @@
  * and identifies the same plant on a 30 fps phone and a 144 Hz monitor.
  */
 
+import { T as tr } from '../i18n'
+
 export const PLANT = { K: 1, tau: 0.08 }
 const START = { ka: 5, p: 0.8, i: 0, d: 0 }
 const SIM_HZ = 240
@@ -22,12 +24,12 @@ export type Phase = 'hover' | 'excite' | 'fit' | 'design' | 'write' | 'verify'
 export type StepState = 'idle' | 'on' | 'done'
 
 export const PHASE_LABEL: Record<Phase, string> = {
-  hover: '懸停校準',
-  excite: '輕推機身',
-  fit: '辨識模型',
-  design: '計算 PID',
-  write: '寫入參數',
-  verify: '驗證',
+  hover: tr('懸停校準', 'hover trim'),
+  excite: tr('輕推機身', 'nudging the airframe'),
+  fit: tr('辨識模型', 'identifying the model'),
+  design: tr('計算 PID', 'computing PID'),
+  write: tr('寫入參數', 'writing gains'),
+  verify: tr('驗證', 'verifying'),
 }
 
 /** Pole placement: three closed-loop poles at s = −1/λ (falls back to PI with a double pole when λ > 3τm). */
@@ -169,7 +171,15 @@ export class HoverSim {
     Object.assign(this, design(this.model.K, this.model.tau, mult * this.model.tau))
     this.integ = 0
     this.result =
-      'λ = ' + mult.toFixed(1) + ' × τm：' + (mult < 2.6 ? '反應快，但留的餘裕比較少。' : mult > 3.6 ? '比較保守，反應慢一點。' : '保守的起點。') + '四個增益都跟著重算了，吹一陣風看看。'
+      'λ = ' +
+      mult.toFixed(1) +
+      tr(' × τm：', ' × τm: ') +
+      (mult < 2.6
+        ? tr('反應快，但留的餘裕比較少。', 'fast, with less margin to spare. ')
+        : mult > 3.6
+          ? tr('比較保守，反應慢一點。', 'more conservative, a little slower. ')
+          : tr('保守的起點。', 'a conservative starting point. ')) +
+      tr('四個增益都跟著重算了，吹一陣風看看。', 'All four gains were recomputed. Try a gust.')
   }
 
   blowGust() {
@@ -185,7 +195,9 @@ export class HoverSim {
     if (this.tune) return
     this.sp = this.sp ? 0 : 20
     this.integ = 0
-    this.result = this.sp ? '目標改成 20°：機身要斜著停住。這是我在真機上做到的姿態。' : '目標回到 0°。'
+    this.result = this.sp
+      ? tr('目標改成 20°：機身要斜著停住。這是我在真機上做到的姿態。', 'Target is now 20°: the airframe has to hold still while tilted. This is the attitude I achieved on the real aircraft.')
+      : tr('目標回到 0°。', 'Target back to 0°.')
   }
 
   startTune() {
@@ -197,8 +209,8 @@ export class HoverSim {
     this.log = []
     this.tune = { t: 0, phase: 'hover', from: null, to: null, rise: null, v0: 0, vt: 0 }
     this.steps = Array.from({ length: 5 }, () => ({ state: 'idle' as StepState, text: '' }))
-    this.stepUI(1, '懸停中…', 'on')
-    this.result = 'Autotune 啟動：先回到保守的起始參數，穩穩懸停。'
+    this.stepUI(1, tr('懸停中…', 'hovering…'), 'on')
+    this.result = tr('Autotune 啟動：先回到保守的起始參數，穩穩懸停。', 'Autotune started: back to conservative starting gains, holding a steady hover.')
   }
 
   /** Advance by wall-clock dt (seconds); internally steps at a fixed rate. */
@@ -229,9 +241,9 @@ export class HoverSim {
     const t = T.t
     if (T.phase === 'hover' && t > 0.9) {
       T.phase = 'excite'
-      this.stepUI(1, '基準點已記錄', 'done')
-      this.stepUI(2, '打 doublet：±4°', 'on')
-      this.result = '輕推機身兩次，記錄它的反應。'
+      this.stepUI(1, tr('基準點已記錄', 'trim point recorded'), 'done')
+      this.stepUI(2, tr('打 doublet：±4°', 'doublet: ±4°'), 'on')
+      this.result = tr('輕推機身兩次，記錄它的反應。', 'Nudging the airframe twice and recording how it responds.')
     }
     if (T.phase === 'excite') {
       const u = (t - 0.9) % 1.2
@@ -241,9 +253,9 @@ export class HoverSim {
         this.off = 0
         const m = identify(this.log)
         this.model = { K: m.K, tau: m.tau }
-        this.stepUI(2, '兩組 doublet，共 ' + this.log.length + ' 筆資料', 'done')
-        this.stepUI(3, '這台：K = ' + m.K.toFixed(2) + '、τm = ' + Math.round(m.tau * 1000) + ' ms', 'on')
-        this.result = '從資料回歸出機身的模型。'
+        this.stepUI(2, tr('兩組 doublet，共 ' + this.log.length + ' 筆資料', 'two doublets, ' + this.log.length + ' samples'), 'done')
+        this.stepUI(3, tr('這台：', 'this one: ') + 'K = ' + m.K.toFixed(2) + tr('、', ', ') + 'τm = ' + Math.round(m.tau * 1000) + ' ms', 'on')
+        this.result = tr('從資料回歸出機身的模型。', 'Fitting a model of the airframe to the data.')
       }
     }
     if (T.phase === 'fit' && t > 4.3) {
@@ -255,15 +267,24 @@ export class HoverSim {
       this.stepUI(3, null, 'done')
       this.stepUI(
         4,
-        'λ = 3 × τm = ' + Math.round(lam * 1000) + ' ms → 姿態 P ' + T.to.ka.toFixed(2) + '、角速率 P ' + T.to.p.toFixed(2) + '・I ' + T.to.i.toFixed(2) + '・D ' + T.to.d.toFixed(2),
+        'λ = 3 × τm = ' +
+          Math.round(lam * 1000) +
+          tr(' ms → 姿態 P ', ' ms → attitude P ') +
+          T.to.ka.toFixed(2) +
+          tr('、角速率 P ', ', rate P ') +
+          T.to.p.toFixed(2) +
+          tr('・I ', ' · I ') +
+          T.to.i.toFixed(2) +
+          tr('・D ', ' · D ') +
+          T.to.d.toFixed(2),
         'on',
       )
-      this.result = '用模型直接算出四個增益，先取保守的 λ = 3 × τm。'
+      this.result = tr('用模型直接算出四個增益，先取保守的 λ = 3 × τm。', 'Computing all four gains straight from the model, starting with a conservative λ = 3 × τm.')
     }
     if (T.phase === 'design' && t > 5.3) {
       T.phase = 'write'
       this.stepUI(4, null, 'done')
-      this.stepUI(5, '寫入參數…', 'on')
+      this.stepUI(5, tr('寫入參數…', 'writing gains…'), 'on')
     }
     if (T.phase === 'write') {
       const k = Math.min(1, (t - 5.3) / 0.9)
@@ -273,7 +294,7 @@ export class HoverSim {
         T.v0 = this.th
         T.vt = t
         this.off = 4
-        this.stepUI(5, '再推一次，量實際反應…', 'on')
+        this.stepUI(5, tr('再推一次，量實際反應…', 'one more nudge to measure the real response…'), 'on')
       }
     }
     if (T.phase === 'verify') {
@@ -286,11 +307,17 @@ export class HoverSim {
         const ok = ratio > 0.5 && ratio < 2
         this.stepUI(
           5,
-          '實測 ' + (T.rise != null ? Math.round(T.rise * 1000) + ' ms' : '太慢') + '，設計值 ' + Math.round(exp * 1000) + ' ms，比值 ' + ratio.toFixed(2) + (ok ? ' → 符合設計' : ' → 偏離設計，回滾'),
+          tr('實測 ', 'measured ') +
+            (T.rise != null ? Math.round(T.rise * 1000) + ' ms' : tr('太慢', 'too slow')) +
+            tr('，設計值 ', ', designed ') +
+            Math.round(exp * 1000) +
+            tr(' ms，比值 ', ' ms, ratio ') +
+            ratio.toFixed(2) +
+            (ok ? tr(' → 符合設計', ' → matches the design') : tr(' → 偏離設計，回滾', ' → off design, rolling back')),
           'done',
         )
         this.tune = null
-        this.result = 'Autotune 完成。再吹一陣風看看；也可以拉「反應速度 λ」，一個旋鈕就換一整組參數。'
+        this.result = tr('Autotune 完成。再吹一陣風看看；也可以拉「反應速度 λ」，一個旋鈕就換一整組參數。', 'Autotune done. Try another gust, or drag "Response speed λ": one knob swaps in a whole set of gains.')
       }
     }
   }
@@ -317,7 +344,7 @@ export class HoverSim {
     if (Math.abs(this.th - this.sp) > 75) {
       this.crashed = 1.2
       this.reset(true)
-      this.result = '翻過去了。增益之間互相影響：姿態 P 太大、角速率 P 太小時，修正會越修越過頭。'
+      this.result = tr('翻過去了。增益之間互相影響：姿態 P 太大、角速率 P 太小時，修正會越修越過頭。', 'It flipped. The gains interact: with attitude P too high and rate P too low, each correction overshoots the last.')
     }
     if (this.gustAt != null) this.peak = Math.max(this.peak, Math.abs(this.th - this.sp))
   }
@@ -329,15 +356,22 @@ export class HoverSim {
       const tail = this.hist.slice(-45)
       if (this.t - this.gustAt > 0.9 && tail.every((v) => Math.abs(v) <= 1)) {
         this.result =
-          '這陣風最大吹偏 ' +
+          tr('這陣風最大吹偏 ', 'The gust pushed it ') +
           this.peak.toFixed(1) +
-          '°，' +
+          tr('°，', '° off; back within ±1° after ') +
           Math.max(0.1, this.t - this.gustAt - 0.75).toFixed(1) +
-          ' 秒後回到 ±1° 內。' +
-          (this.peak < 12 ? '穩。' : this.model ? '這是保守的設定。把「反應速度 λ」往左拉，會更快回穩。' : '還可以更好。')
+          tr(' 秒後回到 ±1° 內。', ' s. ') +
+          (this.peak < 12
+            ? tr('穩。', 'Steady.')
+            : this.model
+              ? tr('這是保守的設定。把「反應速度 λ」往左拉，會更快回穩。', 'This is the conservative setting. Drag "Response speed λ" left to settle faster.')
+              : tr('還可以更好。', 'It can do better.'))
         this.gustAt = null
       } else if (this.t - this.gustAt > 6) {
-        this.result = '6 秒了還沒回到 ±1° 內（最大偏了 ' + this.peak.toFixed(1) + '°）。四個數字要一起配，或交給 Autotune。'
+        this.result = tr(
+          '6 秒了還沒回到 ±1° 內（最大偏了 ' + this.peak.toFixed(1) + '°）。四個數字要一起配，或交給 Autotune。',
+          'Still not within ±1° after 6 s (peak ' + this.peak.toFixed(1) + '°). The four numbers have to work together, or let Autotune do it.',
+        )
         this.gustAt = null
       }
     }

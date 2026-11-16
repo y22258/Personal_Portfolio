@@ -4,15 +4,19 @@
  * mini-map on top, the ability and a menu button at the bottom, everything else in a drawer.
  */
 import { useEffect, useRef, useState } from 'react'
-import { CHAPTERS, DOMAINS, INTERESTS, PROFILE, STATIONS, chIdx } from '../content'
+import { CHAPTERS, DOMAINS, INTERESTS, PROFILE, STATIONS, chIdx, chapterName } from '../content'
 import { PACK_NAMES, chColor } from '../content/constants'
 import { getVolume, setVolume, toggleMute } from '../audio/music'
 import { freeRoam, goChapter, goFog, openCatalog, openPack, showIntro, startTour, toggleBookmark } from '../engine/actions'
 import { heroDef, heroLabel, heroMove } from '../engine/hero'
 import { attachMinimap, minimapClick, modeLabel } from '../engine'
 import { nCh } from '../engine/trail'
+import { EN, T } from '../i18n'
 import { useUI } from '../store'
+import { playlistLabel, siteName } from './common'
+import { LangToggle } from './LangToggle'
 import { PixelIcon } from './pixel'
+import { packTitle } from './Sheets'
 import { isTouch, useCompact } from './useCompact'
 
 export function Hud() {
@@ -29,10 +33,11 @@ function DesktopHud() {
     <>
       <div className="hud top">
         <div className="brand">
-          <b>{PROFILE.name}的書店街</b>
+          <b>{siteName()}</b>
           <span>{PROFILE.role}</span>
         </div>
         <EntryButtons />
+        <LangToggle />
       </div>
       <div className="hud row2">
         <Chapters />
@@ -58,13 +63,13 @@ function EntryButtons({ after }: { after?: () => void }) {
   return (
     <div className="bar">
       <button type="button" className="btn primary" onClick={then(startTour)}>
-        ▶ 完整旅程
+        {T('▶ 完整旅程', '▶ Full tour')}
       </button>
       <button type="button" className="btn" onClick={then(freeRoam)}>
-        ◆ 自由探索
+        {T('◆ 自由探索', '◆ Explore freely')}
       </button>
       <button type="button" className="btn gold" onClick={then(openCatalog)}>
-        ■ 圖書目錄
+        {T('■ 圖書目錄', '■ Catalogue')}
       </button>
     </div>
   )
@@ -74,7 +79,7 @@ function Chapters({ after }: { after?: () => void }) {
   const chapter = useUI((s) => s.chapter)
   return (
     <div className="group">
-      <span>章節</span>
+      <span>{T('章節', 'Chapters')}</span>
       {CHAPTERS.map((c, i) => (
         <button
           key={c.id}
@@ -100,7 +105,7 @@ function Chapters({ after }: { after?: () => void }) {
         }}
       >
         <i style={{ background: '#9AA3AE' }} />
-        未知
+        {T('未知', 'Unknown')}
       </button>
     </div>
   )
@@ -110,7 +115,7 @@ function Bookmarks({ after }: { after?: () => void }) {
   const bm = useUI((s) => s.bm)
   return (
     <div className="group">
-      <span>技能書籤</span>
+      <span>{T('技能書籤', 'Skill bookmarks')}</span>
       {DOMAINS.map((d) => (
         <button
           key={d.id}
@@ -132,12 +137,12 @@ function Bookmarks({ after }: { after?: () => void }) {
 
 function abilityText(cooldown: number, compact = false) {
   const move = heroDef().move
-  if (cooldown > 0) return `${move}（${cooldown} 秒）`
-  return compact ? move : `空白鍵｜${move}`
+  if (cooldown > 0) return T(`${move}（${cooldown} 秒）`, `${move} (${cooldown} s)`)
+  return compact ? move : T(`空白鍵｜${move}`, `Space | ${move}`)
 }
 
 const whereText = (chapter: number) =>
-  chapter >= 0 ? '第' + (chapter + 1) + '章・' + CHAPTERS[chapter].title : chapter === -2 ? '未知領域' : '出發點'
+  chapter >= 0 ? chapterName(chapter) : chapter === -2 ? T('未知領域', 'Unknown territory') : T('出發點', 'Start')
 
 function PackSlots() {
   const chapter = useUI((s) => s.chapter)
@@ -147,13 +152,19 @@ function PackSlots() {
       {INTERESTS.map((it) => {
         const at = chIdx(it.chapterId)
         return at <= ci ? (
-          <button key={it.id} type="button" className="slot" aria-label={'打開背包：' + it.label} onClick={openPack}>
+          <button key={it.id} type="button" className="slot" aria-label={T('打開背包：', 'Open the backpack: ') + it.label} onClick={openPack}>
             <PixelIcon name={it.icon} size={28} />
             <em>{it.label}</em>
           </button>
         ) : (
-          <button key={it.id} type="button" className="slot off" aria-label="打開背包：之後的章節才出現" onClick={openPack}>
-            <em>第{at + 1}章</em>
+          <button
+            key={it.id}
+            type="button"
+            className="slot off"
+            aria-label={T('打開背包：之後的章節才出現', 'Open the backpack: appears in a later chapter')}
+            onClick={openPack}
+          >
+            <em>{T('第' + (at + 1) + '章', 'Ch. ' + (at + 1))}</em>
           </button>
         )
       })}
@@ -166,10 +177,13 @@ function Status() {
   return (
     <>
       <div className="mode">
-        所在：<b>{whereText(chapter)}</b>　腳步：<b>{modeLabel(chapter, mode)}</b>
+        {T('所在：', 'Where: ')}
+        <b>{whereText(chapter)}</b>
+        {T('　腳步：', '　Gait: ')}
+        <b>{modeLabel(chapter, mode)}</b>
       </div>
       <div className="mode">
-        背包裡換回的書：
+        {T('背包裡換回的書：', 'Books traded into the pack: ')}
         <b>
           {visited.length} / {STATIONS.length}
         </b>
@@ -186,7 +200,7 @@ function PackCard() {
   return (
     <div className="card">
       <h3>
-        <span>背包・一路陪著我的興趣</span>
+        <span>{packTitle()}</span>
         <small>{PACK_NAMES[level - 1]}</small>
       </h3>
       <div className="row-btns">
@@ -194,17 +208,19 @@ function PackCard() {
           {abilityText(cooldown)}
         </button>
         <button type="button" className="btn sm" onClick={openPack}>
-          打開背包
+          {T('打開背包', 'Backpack')}
         </button>
         <button type="button" className="btn sm" onClick={showIntro}>
-          換角色
+          {T('換角色', 'Character')}
         </button>
         <a className="btn sm" href={def.playlist} target="_blank" rel="noopener">
-          ♪ {heroLabel(heroKey)}歌單（Spotify）
+          {playlistLabel(heroLabel(heroKey), !EN)}
         </a>
       </div>
       <div className="mode">
-        {heroLabel(heroKey)}：{def.desc}
+        {heroLabel(heroKey)}
+        {T('：', ': ')}
+        {def.desc}
       </div>
       <PackSlots />
       <Status />
@@ -215,7 +231,14 @@ function PackCard() {
 function Hint() {
   const gone = useUI((s) => s.hintGone)
   if (gone) return null
-  return <span className="hint">WASD／方向鍵移動・點地面或小地圖自動前往・拖曳旋轉視角・滾輪縮放・E 進店・空白鍵 特色動作・一直往前走就是未知</span>
+  return (
+    <span className="hint">
+      {T(
+        'WASD／方向鍵移動・點地面或小地圖自動前往・拖曳旋轉視角・滾輪縮放・E 進店・空白鍵 特色動作・一直往前走就是未知',
+        'WASD / arrow keys to walk · click the ground or mini-map to go there · drag to look around · scroll to zoom · E to enter · Space for your move · keep going forward into the unknown',
+      )}
+    </span>
+  )
 }
 
 function Minimap() {
@@ -230,7 +253,7 @@ function Minimap() {
       id="mini"
       width={180}
       height={180}
-      aria-label="小地圖，點擊可前往該位置"
+      aria-label={T('小地圖，點擊可前往該位置', 'Mini-map; click to go there')}
       onClick={(e) => minimapClick(e.clientX, e.clientY)}
     />
   )
@@ -240,7 +263,7 @@ function Volume() {
   const [v, setV] = useState(getVolume)
   return (
     <div className="vol">
-      <button type="button" aria-pressed={v.muted || v.vol === 0} aria-label="音樂開關" title="音樂開關" onClick={() => setV({ ...toggleMute() })}>
+      <button type="button" aria-pressed={v.muted || v.vol === 0} aria-label={T('音樂開關', 'Music on/off')} title={T('音樂開關', 'Music on/off')} onClick={() => setV({ ...toggleMute() })}>
         ♪
       </button>
       <input
@@ -248,7 +271,7 @@ function Volume() {
         min={0}
         max={100}
         value={Math.round(v.vol * 100)}
-        aria-label="音樂音量"
+        aria-label={T('音樂音量', 'Music volume')}
         onChange={(e) => {
           setVolume(+e.target.value / 100)
           setV({ ...getVolume() })
@@ -273,14 +296,18 @@ function CompactHud() {
     <>
       <div className="hud m-top">
         <div className="brand m-brand">
-          <b>{PROFILE.name}的書店街</b>
+          <b>{siteName()}</b>
           <span>{whereText(chapter)}</span>
         </div>
         <Minimap />
       </div>
       {!gone && (
         <div className="hud m-hint">
-          <span className="hint">{isTouch() ? '點地面就走過去・拖曳轉視角・兩指縮放・一直往前走就是未知' : '點地面或方向鍵移動・拖曳轉視角・E 進店・空白鍵 特色動作'}</span>
+          <span className="hint">
+            {isTouch()
+              ? T('點地面就走過去・拖曳轉視角・兩指縮放・一直往前走就是未知', 'Tap the ground to walk · drag to look · pinch to zoom · keep going forward into the unknown')
+              : T('點地面或方向鍵移動・拖曳轉視角・E 進店・空白鍵 特色動作', 'Click the ground or use the arrow keys · drag to look · E to enter · Space for your move')}
+          </span>
         </div>
       )}
       <div className="hud m-bottom">
@@ -289,7 +316,7 @@ function CompactHud() {
           {abilityText(cooldown, true)}
         </button>
         <button type="button" className="btn m-menu-btn" aria-haspopup="dialog" onClick={() => setMenu(true)}>
-          ☰ 選單
+          {T('☰ 選單', '☰ Menu')}
         </button>
       </div>
       {menu && <MenuSheet onClose={() => setMenu(false)} />}
@@ -320,15 +347,16 @@ function MenuSheet({ onClose }: { onClose: () => void }) {
             <span className="k">
               {PROFILE.name}・{PROFILE.role}
             </span>
-            <h2 id="menuTitle">選單</h2>
+            <h2 id="menuTitle">{T('選單', 'Menu')}</h2>
           </div>
+          <LangToggle />
           <button type="button" className="btn sm m-menu-close" onClick={onClose}>
-            關閉
+            {T('關閉', 'Close')}
           </button>
         </header>
         <div className="m-menu-body">
           <section>
-            <h3>前往</h3>
+            <h3>{T('前往', 'Go')}</h3>
             <EntryButtons after={onClose} />
           </section>
           <section>
@@ -339,27 +367,30 @@ function MenuSheet({ onClose }: { onClose: () => void }) {
           </section>
           <section>
             <h3>
-              背包・一路陪著我的興趣<small>{PACK_NAMES[level - 1]}</small>
+              {packTitle()}
+              <small>{PACK_NAMES[level - 1]}</small>
             </h3>
             <p className="m-hero">
-              {heroLabel(heroKey)}：{def.desc}
+              {heroLabel(heroKey)}
+              {T('：', ': ')}
+              {def.desc}
             </p>
             <PackSlots />
             <Status />
             <div className="row-btns">
               <button type="button" className="btn sm" onClick={then(openPack)}>
-                打開背包
+                {T('打開背包', 'Open backpack')}
               </button>
               <button type="button" className="btn sm" onClick={then(showIntro)}>
-                換角色
+                {T('換角色', 'Switch character')}
               </button>
               <a className="btn sm" href={def.playlist} target="_blank" rel="noopener">
-                ♪ {heroLabel(heroKey)}歌單
+                {playlistLabel(heroLabel(heroKey), false)}
               </a>
             </div>
           </section>
           <section>
-            <h3>音樂</h3>
+            <h3>{T('音樂', 'Music')}</h3>
             <Volume />
           </section>
         </div>

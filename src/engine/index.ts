@@ -5,6 +5,7 @@
 import * as THREE from 'three'
 import { CHAPTERS, domOf } from '../content'
 import { MODES } from '../content/constants'
+import { T } from '../i18n'
 import { useUI, type Prompt } from '../store'
 import { initMusic, setMusicStyle } from '../audio/music'
 import { closeOverlay, endTour, openKiosk, openShop, tourLen, tourStop, walkTo } from './actions'
@@ -73,7 +74,7 @@ function setChapter(ci: number) {
   else player.mode = CHAPTERS[0]?.mode ?? 0
   ui().set({ chapter: ci, level: player.level, mode: player.mode })
 }
-export const modeLabel = (ci: number, mode: number) => (ci === -2 ? '探索中（燈亮著）' : MODES[mode])
+export const modeLabel = (ci: number, mode: number) => (ci === -2 ? T('探索中（燈亮著）', 'exploring (lamp on)') : MODES[mode])
 
 /* ---------------- prompt (bottom-centre dialog) ---------------- */
 
@@ -271,7 +272,7 @@ function drawMini() {
   c.fillStyle = '#F4EBDD'
   c.font = '11px DotGothic16, "Noto Sans TC", sans-serif'
   c.textAlign = 'center'
-  c.fillText('↑ 未知', W / 2, 13)
+  c.fillText(T('↑ 未知', '↑ unknown'), W / 2, 13)
 }
 
 export function attachMinimap(el: HTMLCanvasElement | null) {
@@ -480,7 +481,7 @@ function onKeyDown(e: KeyboardEvent) {
 
 function bindCanvas(cv: HTMLCanvasElement) {
   cv.tabIndex = 0
-  cv.setAttribute('aria-label', '3D 書店街，可用方向鍵移動')
+  cv.setAttribute('aria-label', T('3D 書店街，可用方向鍵移動', '3D Bookstreet; use the arrow keys to walk'))
   let drag: { x: number; y: number; moved: boolean; yaw: number; pitch: number } | null = null
   // Two-finger pinch zooms; while two fingers are down there is no drag and no tap.
   const touches = new Map<number, { x: number; y: number }>()

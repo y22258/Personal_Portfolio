@@ -1,7 +1,8 @@
 /** Bottom-centre dialog: tour narration, "E to enter", and the fog lines. */
-import { CHAPTERS, CONTACT, chIdx, has, themeById } from '../content'
+import { CHAPTERS, CONTACT, chIdx, chapterNo, has, themeById } from '../content'
 import { FOG_LINES } from '../content/constants'
 import { backToContact, endTour, nextTour, openContact, openKiosk, openShop } from '../engine/actions'
+import { T } from '../i18n'
 import { useUI } from '../store'
 import { Todo } from './common'
 
@@ -12,6 +13,9 @@ export function Prompt() {
   return <div className="hud prompt">{body(p)}</div>
 }
 
+const onTheWay = () => T('前往中…', 'On the way…')
+const tourK = (idx: number, len: number) => T('完整旅程 ', 'Full tour ') + (idx + 1) + ' / ' + len
+
 function body(p: NonNullable<ReturnType<typeof useUI.getState>['prompt']>) {
   switch (p.kind) {
     case 'tour-shop': {
@@ -20,23 +24,26 @@ function body(p: NonNullable<ReturnType<typeof useUI.getState>['prompt']>) {
       return (
         <div className="dlg">
           <span className="k">
-            完整旅程 {p.idx + 1} / {p.len}・第{ci + 1}章 {CHAPTERS[ci].title}
+            {tourK(p.idx, p.len)}
+            {T('・', ' · ')}
+            {chapterNo(ci)} {CHAPTERS[ci].title}
           </span>
           <span className="h">
-            {th.title}・{th.books.length} 本
+            {th.title}
+            {T('・' + th.books.length + ' 本', ' · ' + th.books.length + (th.books.length === 1 ? ' book' : ' books'))}
           </span>
-          <p>{p.arrived ? <Todo v={th.summary} label="主題說明" /> : '前往中…'}</p>
+          <p>{p.arrived ? <Todo v={th.summary} label={T('主題說明', 'theme summary')} /> : onTheWay()}</p>
           <div className="acts">
             <button type="button" className="btn sm" onClick={endTour}>
-              結束旅程，自由探索
+              {T('結束旅程，自由探索', 'End tour, explore freely')}
             </button>
             {p.arrived && (
               <button type="button" className="btn sm" onClick={() => openShop(th.id)}>
-                進店看看
+                {T('進店看看', 'Step inside')}
               </button>
             )}
             <button type="button" className="btn sm primary" onClick={nextTour}>
-              下一站 →
+              {T('下一站 →', 'Next stop →')}
             </button>
           </div>
         </div>
@@ -45,22 +52,20 @@ function body(p: NonNullable<ReturnType<typeof useUI.getState>['prompt']>) {
     case 'tour-contact':
       return (
         <div className="dlg">
-          <span className="k">
-            完整旅程 {p.idx + 1} / {p.len}
-          </span>
-          <span className="h">聯絡站</span>
-          <p>{p.arrived ? (has(CONTACT.closing) ? CONTACT.closing : '已知的路走到這裡。') : '前往中…'}</p>
+          <span className="k">{tourK(p.idx, p.len)}</span>
+          <span className="h">{T('聯絡站', 'Contact post')}</span>
+          <p>{p.arrived ? (has(CONTACT.closing) ? CONTACT.closing : T('已知的路走到這裡。', 'This is where the known road ends.')) : onTheWay()}</p>
           <div className="acts">
             <button type="button" className="btn sm" onClick={endTour}>
-              結束旅程
+              {T('結束旅程', 'End tour')}
             </button>
             {p.arrived && (
               <button type="button" className="btn sm" onClick={openContact}>
-                看聯絡方式
+                {T('看聯絡方式', 'Contact details')}
               </button>
             )}
             <button type="button" className="btn sm primary" onClick={nextTour}>
-              繼續往前 →
+              {T('繼續往前 →', 'Keep going →')}
             </button>
           </div>
         </div>
@@ -68,28 +73,37 @@ function body(p: NonNullable<ReturnType<typeof useUI.getState>['prompt']>) {
     case 'tour-edge':
       return (
         <div className="dlg">
-          <span className="k">完整旅程・最後一站</span>
-          <span className="h">已知的盡頭</span>
-          <p>{p.arrived ? '旅程在這裡結束，但路沒有。前面是還不知道的事，想走就繼續往霧裡走。' : '前往中…'}</p>
+          <span className="k">{T('完整旅程・最後一站', 'Full tour · last stop')}</span>
+          <span className="h">{T('已知的盡頭', 'The edge of the known')}</span>
+          <p>
+            {p.arrived
+              ? T(
+                  '旅程在這裡結束，但路沒有。前面是還不知道的事，想走就繼續往霧裡走。',
+                  "The tour ends here, but the road doesn't. Ahead is what nobody knows yet. Walk on into the fog if you like.",
+                )
+              : onTheWay()}
+          </p>
           <div className="acts">
             <button type="button" className="btn sm primary" onClick={endTour}>
-              自己往前走
+              {T('自己往前走', 'Walk on alone')}
             </button>
           </div>
         </div>
       )
     case 'near-shop': {
       const th = themeById(p.themeId)!
+      const n = th.books.length
       return (
         <div className="dlg">
           <span className="k">
-            第{chIdx(th.chapterId) + 1}章・{th.books.length} 段經歷
+            {chapterNo(chIdx(th.chapterId))}
+            {T('・' + n + ' 段經歷', ' · ' + n + (n === 1 ? ' experience' : ' experiences'))}
           </span>
           <span className="h">{th.title}</span>
-          <p>{has(th.summary) ? th.summary : th.books.map((b) => b.title).join('、')}</p>
+          <p>{has(th.summary) ? th.summary : th.books.map((b) => b.title).join(T('、', ', '))}</p>
           <div className="acts">
             <button type="button" className="btn sm primary" onClick={() => openShop(th.id)}>
-              E　進店翻閱
+              {T('E　進店翻閱', 'E　Browse the shop')}
             </button>
           </div>
         </div>
@@ -101,7 +115,7 @@ function body(p: NonNullable<ReturnType<typeof useUI.getState>['prompt']>) {
           <span className="h">{p.label}</span>
           <div className="acts">
             <button type="button" className="btn sm primary" onClick={() => openKiosk(p.key)}>
-              E　打開
+              {T('E　打開', 'E　Open')}
             </button>
           </div>
         </div>
@@ -112,13 +126,16 @@ function body(p: NonNullable<ReturnType<typeof useUI.getState>['prompt']>) {
       return (
         <div className="dlg fog">
           <span className="k">
-            未知領域・已走 {p.walked} m・最遠 {p.farthest} m
+            {T(
+              '未知領域・已走 ' + p.walked + ' m・最遠 ' + p.farthest + ' m',
+              'Unknown territory · walked ' + p.walked + ' m · farthest ' + p.farthest + ' m',
+            )}
           </span>
           <p>{line}</p>
           {p.walked >= 220 && (
             <div className="acts">
               <button type="button" className="btn sm primary" onClick={backToContact}>
-                回聯絡站
+                {T('回聯絡站', 'Back to the contact post')}
               </button>
             </div>
           )}

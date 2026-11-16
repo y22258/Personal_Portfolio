@@ -4,10 +4,11 @@
  * catalog.html page (actions become links into the world).
  */
 import { useState } from 'react'
-import { CHAPTERS, DOMAINS, THEMES, chIdx, spineColor } from '../content'
+import { CHAPTERS, DOMAINS, THEMES, chIdx, chapterName, spineColor } from '../content'
 import { chColor } from '../content/constants'
+import { LANG, T } from '../i18n'
 import { useUI } from '../store'
-import { ContactRows } from './common'
+import { ContactRows, untitled } from './common'
 
 interface Props {
   /** In-world: open a shop panel. Omit on the standalone page. */
@@ -16,7 +17,7 @@ interface Props {
   onGoto?: (themeId: string) => void
 }
 
-const worldLink = (q: string) => './?' + q
+const worldLink = (q: string) => './?' + q + '&lang=' + LANG
 
 export function CatalogBody({ onOpen, onGoto }: Props) {
   const inWorld = !!onOpen
@@ -29,9 +30,9 @@ export function CatalogBody({ onOpen, onGoto }: Props) {
   return (
     <div className="cat">
       <div className="cat-filter">
-        <span>領域</span>
+        <span>{T('領域', 'Field')}</span>
         <button type="button" className="chip" aria-pressed={!f} onClick={() => setF(null)}>
-          全部
+          {T('全部', 'All')}
         </button>
         {DOMAINS.map((d) => (
           <button key={d.id} type="button" className="chip" aria-pressed={f === d.id} onClick={() => setF(d.id)}>
@@ -47,7 +48,7 @@ export function CatalogBody({ onOpen, onGoto }: Props) {
           <section key={c.id} className="cat-ch">
             <h3>
               <i style={{ background: chColor(i) }} />
-              第{i + 1}章・{c.title}
+              {chapterName(i)}
               {c.years && <small>　{c.years}</small>}
             </h3>
             {!inWorld && <p className="cat-sum">{c.summary}</p>}
@@ -65,15 +66,17 @@ export function CatalogBody({ onOpen, onGoto }: Props) {
                             {inWorld ? (
                               <button type="button" onClick={() => onOpen!(t.id, j)}>
                                 <span className="dot" style={{ background: spineColor(b) }} />
-                                {b.title || '未命名的經歷'}
+                                {b.title || untitled()}
                               </button>
                             ) : (
                               <a href={worldLink(`shop=${t.id}&i=${j}`)}>
                                 <span className="dot" style={{ background: spineColor(b) }} />
                                 <span>
-                                  {b.title || '未命名的經歷'}
+                                  {b.title || untitled()}
                                   <small>
-                                    {b.org}・{b.when}
+                                    {b.org}
+                                    {T('・', ' · ')}
+                                    {b.when}
                                   </small>
                                   <em>{b.oneLiner}</em>
                                 </span>
@@ -88,16 +91,16 @@ export function CatalogBody({ onOpen, onGoto }: Props) {
                     {inWorld ? (
                       <>
                         <button type="button" onClick={() => onGoto!(t.id)}>
-                          帶我去這間店
+                          {T('帶我去這間店', 'Take me there')}
                         </button>
                         <button type="button" onClick={() => onOpen!(t.id, 0)}>
-                          進店翻閱
+                          {T('進店翻閱', 'Browse the shop')}
                         </button>
                       </>
                     ) : (
                       <>
-                        <a href={worldLink('goto=' + t.id)}>帶我去這間店</a>
-                        <a href={worldLink('shop=' + t.id)}>進店翻閱</a>
+                        <a href={worldLink('goto=' + t.id)}>{T('帶我去這間店', 'Take me there')}</a>
+                        <a href={worldLink('shop=' + t.id)}>{T('進店翻閱', 'Browse the shop')}</a>
                       </>
                     )}
                   </div>
