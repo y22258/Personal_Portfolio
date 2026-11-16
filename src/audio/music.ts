@@ -1,10 +1,28 @@
 /**
- * Background music: four small synthesized loops, one per character. No audio files.
- * A 16-step sequencer schedules notes a little ahead on the Web Audio clock (the standard
- * look-ahead pattern), so timing stays tight even if the page stutters. The style follows the
- * current character. Browsers only allow sound after a click or key press, so it starts then.
+ * Background music, one track per character, following the current character.
+ * A recorded track at src/content/music/<book|coffee|dance|gear>.<mp3|m4a|ogg|opus|webm|wav> is used
+ * when present (looped, cross-faded on character change); otherwise that character falls back to
+ * a small synthesized loop. The synth uses a 16-step sequencer that schedules notes a little ahead
+ * on the Web Audio clock (the standard look-ahead pattern), so timing stays tight even if the page
+ * stutters. Browsers only allow sound after a click or key press, so it starts then.
  */
 import type { HeroKey } from '../content/constants'
+import { pick, type Loc } from '../i18n'
+
+/** Optional per-track info in src/content/music/music.json, keyed by character. */
+interface TrackMeta {
+  title?: Loc | string
+  credit?: string
+  /** Tempo of the recording, so the dancer can lock on its beat. */
+  bpm?: number
+  /** Seconds before the first beat. */
+  offset?: number
+}
+
+const FILES = import.meta.glob<string>('../content/music/*.{mp3,m4a,ogg,opus,webm,wav}', { eager: true, query: '?url', import: 'default' })
+const META = (Object.values(
+  import.meta.glob<Partial<Record<HeroKey, TrackMeta>>>('../content/music/music.json', { eager: true, import: 'default' }),
+)[0] ?? {}) as Partial<Record<HeroKey, TrackMeta>>
 
 interface Style {
   bpm: number
@@ -24,6 +42,19 @@ const MUS: Record<HeroKey, Style> = {
 }
 
 const VOL_KEY = 'bookstreet-vol'
+
+/** Recorded track URL per character, from the files present at build time. */
+const TRACKS: Partial<Record<HeroKey, string>> = {}
+for (const [path, url] of Object.entries(FILES)) {
+  const name = path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))
+  if (name in MUS && !TRACKS[name as HeroKey]) TRACKS[name as HeroKey] = url
+}
+
+interface Player {
+  el: HTMLAudioElement
+  gain: GainNode
+}
+const PLAYERS = new Map<HeroKey, Player>()
 
 const MU = {
   ctx: null as AudioContext | null,
@@ -146,6 +177,44 @@ function playStep(key: HeroKey, n: number, t: number, sd: number) {
   }
 }
 
+/** The recorded track's player for a character, created on first use. */
+function player(key: HeroKey): Player | null {
+  const c = MU.ctx
+  const url = TRACKS[key]
+  if (!c || !url || !MU.out) return null
+  let p = PLAYERS.get(key)
+  if (!p) {
+    const el = new Audio(url)
+    el.loop = true
+    el.preload = 'auto'
+    const gain = c.createGain()
+    gain.gain.value = 0
+    c.createMediaElementSource(el).connect(gain)
+    gain.connect(MU.out)
+    p = { el, gain }
+    PLAYERS.set(key, p)
+  }
+  return p
+}
+
+/** Fade the current character's track in and every other track out (and pause it once silent). */
+function syncTracks() {
+  const c = MU.ctx
+  if (!MU.on || !c) return
+  const live = document.hidden ? null : MU.current
+  for (const [key, p] of PLAYERS) {
+    if (key === live) continue
+    p.gain.gain.setTargetAtTime(0, c.currentTime, 0.15)
+    window.setTimeout(() => {
+      if (key !== (document.hidden ? null : MU.current)) p.el.pause()
+    }, 800)
+  }
+  const p = live ? player(live) : null
+  if (!p) return
+  p.gain.gain.setTargetAtTime(0.8, c.currentTime, 0.2)
+  if (p.el.paused) p.el.play().catch(() => {})
+}
+
 function tick() {
   const c = MU.ctx
   if (!MU.on || !c) return
@@ -156,6 +225,7 @@ function tick() {
     MU.next = c.currentTime + 0.12
     MU.t0 = MU.next
   }
+  if (TRACKS[key]) return // a recorded track is playing instead of the synth
   const S = MUS[key]
   const sd = 60 / S.bpm / 4
   while (MU.next < c.currentTime + 0.25) {
@@ -195,6 +265,7 @@ export function startMusic() {
     apply()
     MU.timer = window.setInterval(tick, 60)
     tick()
+    syncTracks()
   } catch {
     MU.on = false
   }
@@ -202,6 +273,14 @@ export function startMusic() {
 
 export function setMusicStyle(key: HeroKey) {
   MU.current = key
+  syncTracks()
+}
+
+/** Title and credit of the recorded track for a character, if music.json describes one. */
+export function trackInfo(key: HeroKey): { title: string; credit: string } | null {
+  const m = META[key]
+  if (!TRACKS[key] || !m || (!m.title && !m.credit)) return null
+  return { title: pick(m.title), credit: m.credit ?? '' }
 }
 
 export function getVolume() {
@@ -227,6 +306,13 @@ export function toggleMute() {
 export function musicBeatTime(style: HeroKey): number | null {
   const c = MU.ctx
   if (!MU.on || !c || c.state !== 'running' || MU.style !== style) return null
+  if (TRACKS[style]) {
+    // Recorded track: scale its clock so one beat lines up with the dancer's 120 bpm lock.
+    const p = PLAYERS.get(style)
+    const bpm = META[style]?.bpm
+    if (!p || p.el.paused || !bpm) return null
+    return Math.max(0, p.el.currentTime - (META[style]?.offset ?? 0)) * (bpm / 120)
+  }
   return Math.max(0, c.currentTime - MU.t0)
 }
 
@@ -243,5 +329,7 @@ export function initMusic() {
   for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, startMusic, { passive: true })
   document.addEventListener('visibilitychange', () => {
     if (MU.ctx) void (document.hidden ? MU.ctx.suspend() : MU.ctx.resume())
+    syncTracks()
   })
+  if (import.meta.env.DEV) Object.assign(window, { __music: { MU, PLAYERS, TRACKS } })
 }

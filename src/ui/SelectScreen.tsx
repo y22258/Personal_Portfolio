@@ -5,7 +5,7 @@ import { freeRoam, openCatalog, startTour } from '../engine/actions'
 import { HEROES, cycleHero, heroLabel } from '../engine/hero'
 import { T } from '../i18n'
 import { useUI } from '../store'
-import { playlistLabel, siteName } from './common'
+import { NowPlaying, siteName } from './common'
 import { LangToggle } from './LangToggle'
 
 export function SelectScreen() {
@@ -56,11 +56,7 @@ export function SelectScreen() {
             </b>
             <span>{h.desc}</span>
           </p>
-          <p style={{ margin: '8px 0 0' }}>
-            <a className="btn sm" href={h.playlist} target="_blank" rel="noopener">
-              {playlistLabel(heroLabel(h.key))}
-            </a>
-          </p>
+          <NowPlaying hero={h.key} />
           <p className="sel-note">
             {T('四個角色，是我的四個興趣。用 ◀ ▶ 或鍵盤左右鍵切換。', 'The four characters are my four interests. Switch with ◀ ▶ or the left/right keys.')}
           </p>

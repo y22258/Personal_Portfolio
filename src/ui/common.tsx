@@ -1,12 +1,24 @@
 /** Small shared pieces: placeholder text for unfinished content, contact rows, recurring labels. */
 import type { ReactNode } from 'react'
 import { CONTACT, PROFILE, has } from '../content'
+import { trackInfo } from '../audio/music'
+import type { HeroKey } from '../content/constants'
 import { T } from '../i18n'
 
 export const siteName = () => T(PROFILE.name + '的書店街', PROFILE.name + "'s Bookstreet")
 
-export const playlistLabel = (label: string, spotify = true) =>
-  T('♪ ' + label + '歌單' + (spotify ? '（Spotify）' : ''), '♪ ' + label + ' playlist' + (spotify ? ' (Spotify)' : ''))
+/** "♪ title · credit" for the character's recorded track, or nothing when it has none. */
+export function NowPlaying({ hero }: { hero: HeroKey }) {
+  const info = trackInfo(hero)
+  if (!info) return null
+  return (
+    <p className="now-playing">
+      ♪ {info.title}
+      {info.title && info.credit ? ' · ' : ''}
+      {info.credit}
+    </p>
+  )
+}
 
 export const untitled = () => T('未命名的經歷', 'Untitled experience')
 

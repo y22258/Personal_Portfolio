@@ -24,6 +24,22 @@ All text lives in [`src/content/portfolio.json`](src/content/portfolio.json) (da
 
 The open content questions are in [`docs/content-checklist.md`](docs/content-checklist.md).
 
+## Background music
+
+Each character has its own background track, which loops and cross-fades when the visitor switches character. Put the files in `src/content/music/`, named after the character: `book`, `coffee`, `dance` or `gear` (for example `dance.mp3`). Supported formats are mp3, m4a, ogg, opus, webm and wav. A character without a file keeps its synthesized loop.
+
+- Use only music you have the right to publish (your own, or royalty-free with a licence that allows it). Tracks from Spotify playlists cannot be used.
+- Keep each file under about 5 MB: 128–192 kbps mp3 or m4a, ideally 1–3 minutes that loop cleanly.
+- Optional `src/content/music/music.json` (UTF-8) shows a title and credit under the character and lets the dancer lock on the beat:
+
+```json
+{
+  "dance": { "title": { "zh": "曲名", "en": "Title" }, "credit": "Artist (CC BY 4.0)", "bpm": 112, "offset": 0.05 }
+}
+```
+
+`bpm` is the track's tempo and `offset` the seconds before the first beat; both are only used by the dance character.
+
 Diagrams and photos for each experience go in `src/content/media/<stationId>/` (a `media.json` plus the files) and appear in that shop's work area automatically; click to view full screen. The format, style and safety rules are in [`docs/media-spec.md`](docs/media-spec.md), with a sample in [`docs/media-example/`](docs/media-example/).
 
 ## Languages
@@ -46,7 +62,7 @@ src/
     nav.ts         click-to-go: grid A* + string pulling + waypoint tracking
     actions.ts     what the UI can ask for: open panels, travel, guided tour
   demo/hoverSim.ts autotune demo simulation (pure, fixed 240 Hz)
-  audio/music.ts   synthesized background loops (Web Audio)
+  audio/music.ts   background music: recorded tracks from src/content/music/, synthesized loops as fallback
   ui/            React panels: HUD, select screen, prompts, shop/catalogue/contact/backpack
   store.ts       UI state shared by engine and React (zustand)
 public/models/   the four characters (Kenney Mini Characters, CC0), skin colour already unified

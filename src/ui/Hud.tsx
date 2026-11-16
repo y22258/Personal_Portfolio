@@ -11,9 +11,9 @@ import { freeRoam, goChapter, goFog, openCatalog, openPack, showIntro, startTour
 import { heroDef, heroLabel, heroMove } from '../engine/hero'
 import { attachMinimap, minimapClick, modeLabel } from '../engine'
 import { nCh } from '../engine/trail'
-import { EN, T } from '../i18n'
+import { T } from '../i18n'
 import { useUI } from '../store'
-import { playlistLabel, siteName } from './common'
+import { NowPlaying, siteName } from './common'
 import { LangToggle } from './LangToggle'
 import { PixelIcon } from './pixel'
 import { packTitle } from './Sheets'
@@ -213,9 +213,6 @@ function PackCard() {
         <button type="button" className="btn sm" onClick={showIntro}>
           {T('換角色', 'Character')}
         </button>
-        <a className="btn sm" href={def.playlist} target="_blank" rel="noopener">
-          {playlistLabel(heroLabel(heroKey), !EN)}
-        </a>
       </div>
       <div className="mode">
         {heroLabel(heroKey)}
@@ -384,13 +381,11 @@ function MenuSheet({ onClose }: { onClose: () => void }) {
               <button type="button" className="btn sm" onClick={then(showIntro)}>
                 {T('換角色', 'Switch character')}
               </button>
-              <a className="btn sm" href={def.playlist} target="_blank" rel="noopener">
-                {playlistLabel(heroLabel(heroKey), false)}
-              </a>
             </div>
           </section>
           <section>
             <h3>{T('音樂', 'Music')}</h3>
+            <NowPlaying hero={heroKey} />
             <Volume />
           </section>
         </div>

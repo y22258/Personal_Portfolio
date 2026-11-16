@@ -366,3 +366,4 @@ body.page{overflow:auto;background:var(--sky);color:var(--ink)}
   .sel-arrow.l{left:max(calc(50% - 330px),428px)}
   .sel-arrow.r{right:max(calc(50% - 330px),448px)}
 }
+.now-playing{margin:6px 0 0!important;font-size:12px!important;line-height:1.5;color:#5A4250!important}

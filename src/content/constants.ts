@@ -23,7 +23,6 @@ export interface HeroDef {
   cd: number
   desc: string
   doing: string
-  playlist: string
 }
 
 export const HERO_DEF: Record<HeroKey, Omit<HeroDef, 'key'>> = {
@@ -33,7 +32,6 @@ export const HERO_DEF: Record<HeroKey, Omit<HeroDef, 'key'>> = {
     cd: 8,
     desc: T('翻開書，遠處每間店在講什麼都看得到。', 'Open the book and see what every shop down the road is about.'),
     doing: T('書攤開拿在手上，邊走邊讀，讀完一頁翻一頁。', 'Book open in hand, reading as I walk, turning a page at a time.'),
-    playlist: 'https://open.spotify.com/playlist/37i9dQZF1DX5qwHeIGQ14o',
   },
   coffee: {
     shirt: '#7A4A2A',
@@ -41,7 +39,6 @@ export const HERO_DEF: Record<HeroKey, Omit<HeroDef, 'key'>> = {
     cd: 8,
     desc: T('手沖一杯喝下去，衝刺幾秒。', 'Pour over a cup, drink it, sprint for a few seconds.'),
     doing: T('卡其色圍裙，細嘴壺不離手，走到哪沖到哪。', 'Khaki apron, gooseneck kettle always in hand, brewing wherever I go.'),
-    playlist: 'https://open.spotify.com/playlist/37i9dQZF1DWTr1aQUUVrXx',
   },
   dance: {
     shirt: '#9B6BB0',
@@ -49,7 +46,6 @@ export const HERO_DEF: Record<HeroKey, Omit<HeroDef, 'key'>> = {
     cd: 1.6,
     desc: T('跳起來越過路上的障礙，落地鎖住，附近的店會跟著亮。', 'Jump over whatever is in the way and lock on landing; nearby shops light up with you.'),
     doing: T('跳 Locking：轉手、鎖住、指出去，每一拍都停得乾淨。', 'Locking: twirl, lock, point, every beat stopped clean.'),
-    playlist: 'https://open.spotify.com/playlist/1PJafYDr8PayrvF38Na8Hn',
   },
   gear: {
     shirt: '#D9822B',
@@ -57,7 +53,6 @@ export const HERO_DEF: Record<HeroKey, Omit<HeroDef, 'key'>> = {
     cd: 1.5,
     desc: T('在腳邊做一盞燈留下來。走進迷霧時，可以一路留下路標。', 'Build a lamp and leave it at your feet. In the fog, leave a trail of markers.'),
     doing: T('一手麵包板、一手烙鐵，板子上插滿線，身邊跟著自己做的小無人機。', 'Breadboard in one hand, soldering iron in the other, a home-built drone tagging along.'),
-    playlist: 'https://open.spotify.com/playlist/67rpmdQUzd7YjPH6zQXb2z',
   },
 }
 
