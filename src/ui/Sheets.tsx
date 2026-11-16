@@ -9,6 +9,7 @@ import { useUI } from '../store'
 import { CatalogBody } from './Catalog'
 import { ContactRows, Todo, untitled } from './common'
 import { HoverDemo } from './HoverDemo'
+import { MediaView } from './MediaView'
 import { ANIM, PG, PS, PixelIcon } from './pixel'
 
 export const packTitle = () => T('背包・一路陪著我的興趣', 'Backpack · the interests I carry')
@@ -117,7 +118,7 @@ function ShopSheet() {
                   {b.when && T('・', ' · ') + b.when}
                 </small>
               </span>
-              {visited.includes(b.id) && <i>{T('已交換', 'Traded')}</i>}
+              {visited.includes(b.id) && <i>{T('已看過', 'Read')}</i>}
             </button>
           ))}
         </div>
@@ -137,13 +138,8 @@ function ShopSheet() {
                 <b>{st.role}</b>
               </div>
             )}
-            {st.demo === 'hover' ? (
-              <HoverDemo key={st.id} explain={!!st.explain} />
-            ) : (
-              <div className="media" style={{ minHeight: 150 }}>
-                {has(st.media) ? st.media : T('【作品內容】截圖／系統架構圖／影片', '[Work] screenshots / system diagram / video')}
-              </div>
-            )}
+            {st.demo === 'hover' && <HoverDemo key={st.id} explain={!!st.explain} />}
+            <MediaView stationId={st.id} optional={st.demo === 'hover'} />
             <p className="one">
               <Todo v={st.oneLiner} label={T('一句話', 'one-liner')} />
             </p>
@@ -158,32 +154,28 @@ function ShopSheet() {
                 </span>
               ))}
             </div>
-            <span className="swap-h">{T('交換', 'The trade')}</span>
             <div className="side">
-              <div className="cov" style={{ background: '#2F6E5E' }} />
+              <div className="cov" style={{ background: spineColor(st, '#2F6E5E') }} />
               <div>
-                <div className="t">{T('我借出的書', 'The book I lent')}</div>
+                <div className="t">{T('我做了什麼', 'What I did')}</div>
                 <div className="n">
-                  <Todo v={st.gave} label={T('書名', 'book title')} />
+                  <Todo v={st.did} label={T('重點', 'headline')} />
                 </div>
                 <p>
-                  <Todo v={st.gaveDetail} label={T('我帶進這裡的能力', 'what I brought here')} />
+                  <Todo v={st.didDetail} label={T('我做了什麼', 'what I did')} />
                 </p>
-                <div className="badge">{T('✓ 複本仍在我的書架上：知識不會因為借出而變少', '✓ A copy stays on my shelf: knowledge doesn\'t shrink when you lend it')}</div>
               </div>
             </div>
-            <div className="swap-arrow">⇅</div>
             <div className="side">
-              <div className="cov" style={{ background: spineColor(st, '#F2B33D') }} />
+              <div className="cov" style={{ background: '#F2B33D' }} />
               <div>
-                <div className="t">{T('我換回的書', 'The book I got back')}</div>
+                <div className="t">{T('我學到什麼', 'What I learned')}</div>
                 <div className="n">
-                  <Todo v={st.got} label={T('書名', 'book title')} />
+                  <Todo v={st.learned} label={T('重點', 'headline')} />
                 </div>
                 <p>
-                  <Todo v={st.gotDetail} label={T('我從這裡學到的', 'what I learned here')} />
+                  <Todo v={st.learnedDetail} label={T('我學到什麼', 'what I learned')} />
                 </p>
-                <div className="badge gold">{T('已收進背包', 'In my backpack now')}</div>
               </div>
             </div>
             {has(st.quote) && <div className="quote">{st.quote}</div>}
@@ -224,7 +216,7 @@ function ContactSheet() {
     >
       <div className="cat">
         <p className="big">
-          {T('這一路，你陪我換到了 ' + visited.length + ' 本書', 'Along the way you helped me trade ' + visited.length + (visited.length === 1 ? ' book' : ' books'))}
+          {T('這一路，你看了 ' + visited.length + ' 段經歷', 'Along the way you read ' + visited.length + (visited.length === 1 ? ' experience' : ' experiences'))}
         </p>
         <p>
           <Todo v={CONTACT.closing} label={T('結尾的話', 'closing words')} />

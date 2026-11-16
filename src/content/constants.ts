@@ -84,5 +84,5 @@ export const FOG_LINES: [number, string][] = [
   [0, T('地圖到這裡就沒有了。再往前，是還沒有人寫下來的地方。', 'The map ends here. Beyond it is a place no one has written down yet.')],
   [40, T('路越來越淡。接下來的方向，要邊走邊找。', 'The road is fading. From here, you find the way as you walk.')],
   [110, T('還在往前走。這就是我想做的事：在不知道答案的地方，找出解法。', 'Still going. This is what I want to do: find a solution where no one knows the answer.')],
-  [220, T('你已經走得很遠了。要不要回聯絡站，跟我交換下一本書？', "You've come a long way. Head back to the contact post and trade the next book with me?")],
+  [220, T('你已經走得很遠了。要不要回聯絡站聊聊？', "You've come a long way. Head back to the contact post and let's talk?")],
 ]

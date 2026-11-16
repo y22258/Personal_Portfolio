@@ -1,6 +1,6 @@
 # 洪柏彥的書店街
 
-An interactive self-introduction: a bookshop clerk with a backpack walks a road that is my career, trading books at every stop. Design handoff and the approved prototype are in [`reference/bookstreet-handoff/`](reference/bookstreet-handoff/DESIGN.md).
+An interactive self-introduction: a bookshop clerk with a backpack walks a road that is my career. Each theme is a shop, and each experience is a book on its shelf, telling what I did there and what I learned. Design handoff and the approved prototype are in [`reference/bookstreet-handoff/`](reference/bookstreet-handoff/DESIGN.md).
 
 ## Run
 
@@ -23,6 +23,8 @@ Two pages are built:
 All text lives in [`src/content/portfolio.json`](src/content/portfolio.json) (data model: DESIGN.md §9.1). Every visible string is a pair, `{ "zh": "…", "en": "…" }`; names, URLs and the email stay plain strings. Experiences marked `"draft": true` show a 「草稿」 / "Draft" badge, and an empty string in either language shows 【待補】 / [To do], so unconfirmed or untranslated copy never passes for final. In English copy, use straight quotes (`"`, `'`): curly ones fall back to full-width CJK glyphs.
 
 The open content questions are in [`docs/content-checklist.md`](docs/content-checklist.md).
+
+Diagrams and photos for each experience go in `src/content/media/<stationId>/` (a `media.json` plus the files) and appear in that shop's work area automatically; click to view full screen. The format, style and safety rules are in [`docs/media-spec.md`](docs/media-spec.md), with a sample in [`docs/media-example/`](docs/media-example/).
 
 ## Languages
 
@@ -70,7 +72,7 @@ Behaviour is a straight port; these are the deliberate technical changes:
 
 From DESIGN.md §9.2 / §11, still to decide or build:
 
-- Copy marked `draft` and the English translation, both waiting for review; empty interest stories, `contact.closing`, `contact.github`, and no media for any experience. See [`docs/content-checklist.md`](docs/content-checklist.md).
+- Copy marked `draft` and the English translation, both waiting for review; empty interest stories, `contact.closing`, `contact.github`, and no media for any experience yet (see `docs/media-spec.md`). See [`docs/content-checklist.md`](docs/content-checklist.md).
 - Testing on real phones: layouts were checked in headless Chrome at 390×844 and 844×390, but frame rate, touch feel and audio on actual devices are unverified.
 - Visible book-trading moment, leadership shown in the world, interests on the road, opening fly-over, collapsible HUD.
 - Pre-rendering `catalog.html` to static HTML for search engines (today it renders client-side).

@@ -5,75 +5,75 @@ import { T } from '../i18n'
 
 const STEPS: [string, string][] = [
   [
-    T('懸停校準', 'Hover trim'),
+    T('懸停推力偵測', 'Hover-thrust detection'),
     T(
-      '先穩穩懸停幾秒，記下這台機身、這顆電池懸停時的馬達輸出，當作推力的基準點。',
+      '穩定懸停數秒，記錄目前機身與電池在懸停時的馬達輸出，作為推力基準點。',
       'Hover steadily for a few seconds and record the motor output for this airframe and this battery: the thrust trim point.',
     ),
   ],
   [
-    T('輕推機身', 'Nudge the airframe'),
+    T('激勵與響應監控', 'Excitation & response monitoring'),
     T(
-      '每個軸快速左右各推一下（±4° 的 doublet）。幅度很小，但足夠看出機身怎麼反應。',
-      'A quick push each way on every axis (a ±4° doublet). Small, but enough to see how the airframe responds.',
+      '對每個軸施加 ±4° 的 doublet 激勵，同時監控機身響應。激勵幅度小，但足以觀察動態特性。',
+      'Apply a ±4° doublet on each axis while monitoring the response. The excitation is small but enough to reveal the dynamics.',
     ),
   ],
   [
-    T('辨識模型', 'Identify the model'),
+    T('系統辨識與建模', 'System identification & modeling'),
     T(
-      '把「控制器出了多少力」和「機身轉得多快」對起來，回歸出兩個數：受控體增益 K 和馬達反應時間 τm。模型是 G(s) = K ∕ ( s·(τm·s + 1) )。',
-      'Match "how hard the controller pushed" against "how fast the airframe turned" and fit two numbers: plant gain K and motor time constant τm. The model is G(s) = K ∕ ( s·(τm·s + 1) ).',
+      '以控制器輸出與機身角速率進行回歸，辨識受控體增益 K 與馬達時間常數 τm。模型為 G(s) = K ∕ ( s·(τm·s + 1) )。',
+      'Regress the airframe rate against the controller output to identify the plant gain K and the motor time constant τm. The model is G(s) = K ∕ ( s·(τm·s + 1) ).',
     ),
   ],
   [
-    T('直接算出 PID', 'Compute the PID directly'),
+    T('極點配置', 'Pole placement'),
     T(
-      '不試誤。指定閉迴路要多快（λ），把三個極點都放在 −1∕λ，增益直接有解：P = 3τm∕(Kλ²)、I = τm∕(Kλ³)、D = (3τm∕λ − 1)∕K，外圈姿態 P = 1∕(4ζ²λ)。',
-      'No trial and error. Choose how fast the closed loop should be (λ), put all three poles at −1∕λ, and the gains follow directly: P = 3τm∕(Kλ²), I = τm∕(Kλ³), D = (3τm∕λ − 1)∕K, outer attitude P = 1∕(4ζ²λ).',
+      '不需試誤。指定閉迴路速度 λ，將三個極點配置在 −1∕λ，即可直接求得增益：P = 3τm∕(Kλ²)、I = τm∕(Kλ³)、D = (3τm∕λ − 1)∕K，外圈姿態 P = 1∕(4ζ²λ)。',
+      'No trial and error. Choose the closed-loop speed λ, place all three poles at −1∕λ, and the gains follow directly: P = 3τm∕(Kλ²), I = τm∕(Kλ³), D = (3τm∕λ − 1)∕K, outer attitude P = 1∕(4ζ²λ).',
     ),
   ],
   [
-    T('驗證，不對就退', 'Verify, roll back if wrong'),
+    T('動態調參與驗證', 'In-flight tuning & verification'),
     T(
-      '寫入後再推一次，量實際的反應時間，和設計值比。偏慢就加、振盪就減；變差就自動回滾到上一組參數。',
-      'After writing, nudge once more, measure the real response time and compare it with the design. Too slow: raise. Oscillating: lower. Worse: roll back to the previous gains automatically.',
+      '寫入參數後再次激勵，量測實際響應時間並與設計值比較：響應偏慢則提高增益，出現振盪則降低；表現變差時自動回滾至上一組參數。',
+      'After writing the gains, excite the airframe again and compare the measured response time with the design: raise the gains if it is slow, lower them if it oscillates, and roll back to the previous set automatically if performance degrades.',
     ),
   ],
 ]
 
 const WHY: [string, string][] = [
   [
-    T('灰箱，不是黑箱。', 'Grey box, not black box. '),
+    T('灰箱建模：', 'Grey-box modeling: '),
     T(
-      '機身的物理結構用剛體力學先寫好，只從飛行資料辨識不知道的參數，所以完整流程只要大約 2 分鐘的飛行。',
+      '以剛體力學建立機身的物理結構，只從飛行資料辨識未知參數，完整流程約需 2 分鐘的飛行。',
       'The airframe physics is written down from rigid-body mechanics first, and only the unknown parameters are identified from flight data, so the whole process takes about 2 minutes of flying.',
     ),
   ],
   [
-    T('K 是量出來的。', 'K is measured. '),
+    T('實測反推 K：', 'Measured K: '),
     T(
-      '新版 PX4 不再送出率環的輸出，我用控制分配器的模型，從馬達訊號把它反推回來，直接回歸出控制器真正面對的增益。',
+      '新版 PX4 不再發布角速率環的輸出，因此以控制分配器模型從馬達訊號反推，回歸出控制器實際面對的增益。',
       'Newer PX4 no longer publishes the rate-loop output, so I reconstruct it from the motor signals through a model of the control allocator, and fit the gain the controller actually sees.',
     ),
   ],
   [
-    T('只剩一個旋鈕。', 'Down to one knob. '),
+    T('單一參數調整：', 'A single tuning knob: '),
     T(
-      '手調要調四個互相影響的數字；辨識完之後，只要決定「要多快」（λ），其他都由模型算出來。上面跑完 Autotune 後可以自己拉 λ 試試。',
-      'Tuning by hand means four interacting numbers. After identification you only decide "how fast" (λ) and the model works out the rest. Run Autotune above, then drag λ yourself.',
+      '手動調參需同時調整四個互相影響的參數；完成辨識後只需指定閉迴路速度 λ，其餘由模型計算。執行 Autotune 後，可自行調整 λ 觀察差異。',
+      'Tuning by hand means four interacting parameters. After identification you only set the closed-loop speed λ and the model computes the rest. Run Autotune above, then adjust λ to see the difference.',
     ),
   ],
   [
-    T('順便得到數位分身。', 'A digital twin for free. '),
+    T('數位分身：', 'Digital twin: '),
     T(
-      '量到 K 之後可以換回機身的慣量，留下一個之後能重複使用的機身模型。',
-      'Once K is measured it converts back to the airframe inertia, leaving a model of the airframe that can be reused later.',
+      '依辨識結果與使用者設定的機體重量、軸距，推算 Jxx、Jyy、Jzz 轉動慣量，產出可重複使用的機身模型。',
+      'From the identified model and the weight and wheelbase the user enters, it derives the Jxx, Jyy and Jzz moments of inertia, leaving a reusable model of the airframe.',
     ),
   ],
   [
-    T('安全有三層。', 'Three layers of safety. '),
+    T('三層安全機制：', 'Three layers of safety: '),
     T(
-      '寫入前先限幅和限制變化率；飛行中以 100 Hz 監控傾斜、角速率和圍欄；一旦變差，分三級回滾。',
+      '寫入前限制增益幅度與變化率；飛行中以 100 Hz 監控傾角、角速率與地理圍欄；表現變差時分三級回滾。',
       'Gains are clamped and rate-limited before writing; tilt, angular rate and geofence are monitored at 100 Hz in flight; if things get worse, it rolls back in three stages.',
     ),
   ],
@@ -200,7 +200,7 @@ export function HoverDemo({ explain }: { explain: boolean }) {
       </ol>
       {explain && (
         <div className="hv-why">
-          <b>{T('我的做法和一般自動調參不一樣的地方', 'How my approach differs from typical autotuners')}</b>
+          <b>{T('與一般自動調參的差異', 'How this differs from typical autotuners')}</b>
           <ul>
             {WHY.map(([h, body]) => (
               <li key={h}>

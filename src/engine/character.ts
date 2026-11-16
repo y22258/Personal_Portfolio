@@ -229,7 +229,7 @@ export function buildPlayer(level: number): boolean {
   const H = rig.head.size
   const k = hero.key
 
-  // Backpack on the torso; grows with the chapter and shows the traded books.
+  // Backpack on the torso; grows with the chapter, one more book on top per chapter.
   const pk = [
     [0.5, 0.4, 0.28],
     [0.7, 0.6, 0.36],

@@ -25,8 +25,8 @@ export default function App() {
   document.querySelector('meta[name=description]')?.setAttribute(
     'content',
     T(
-      '洪柏彥，系統整合與控制系統開發工程師。走一條書店街，看我一路交換過的經驗。',
-      'Po-Yen Hung, system integration and control systems engineer. Walk a street of bookshops and see the experiences I have traded along the way.',
+      '洪柏彥，系統整合與控制系統開發工程師。走一條書店街，看我一路走過的經歷。',
+      'Po-Yen Hung, system integration and control systems engineer. Walk a street of bookshops and browse the experiences along my way.',
     ),
   )
   useEffect(() => {

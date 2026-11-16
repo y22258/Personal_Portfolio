@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <marker id="example-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#2B1D2E"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#FFF8EC"/>
+
+  <!-- Layer label column -->
+  <g font-size="22" fill="#5A4250">
+    <text x="60" y="140">Application</text>
+    <text x="60" y="320">Middleware</text>
+    <text x="60" y="500">Hardware</text>
+  </g>
+
+  <!-- Box: hard offset shadow, then the box, then a domain-colour header strip -->
+  <g>
+    <rect x="288" y="78" width="360" height="120" fill="#2B1D2E"/>
+    <rect x="280" y="70" width="360" height="120" fill="#F4EBDD" stroke="#2B1D2E" stroke-width="4"/>
+    <rect x="280" y="70" width="360" height="14" fill="#9B6BB0"/>
+    <text x="460" y="138" font-size="30" font-weight="700" fill="#2B1D2E" text-anchor="middle">App A</text>
+    <text x="460" y="172" font-size="22" fill="#5A4250" text-anchor="middle">sample label</text>
+  </g>
+  <g>
+    <rect x="728" y="78" width="360" height="120" fill="#2B1D2E"/>
+    <rect x="720" y="70" width="360" height="120" fill="#F4EBDD" stroke="#2B1D2E" stroke-width="4"/>
+    <rect x="720" y="70" width="360" height="14" fill="#9B6BB0"/>
+    <text x="900" y="138" font-size="30" font-weight="700" fill="#2B1D2E" text-anchor="middle">App B</text>
+    <text x="900" y="172" font-size="22" fill="#5A4250" text-anchor="middle">sample label</text>
+  </g>
+  <g>
+    <rect x="288" y="258" width="800" height="120" fill="#2B1D2E"/>
+    <rect x="280" y="250" width="800" height="120" fill="#F4EBDD" stroke="#2B1D2E" stroke-width="4"/>
+    <rect x="280" y="250" width="800" height="14" fill="#3E7CB1"/>
+    <text x="680" y="318" font-size="30" font-weight="700" fill="#2B1D2E" text-anchor="middle">Middleware</text>
+    <text x="680" y="352" font-size="22" fill="#5A4250" text-anchor="middle">a highlighted part uses the gold fill</text>
+  </g>
+  <g>
+    <rect x="288" y="438" width="800" height="120" fill="#2B1D2E"/>
+    <rect x="280" y="430" width="800" height="120" fill="#F2B33D" stroke="#2B1D2E" stroke-width="4"/>
+    <rect x="280" y="430" width="800" height="14" fill="#D94F3D"/>
+    <text x="680" y="498" font-size="30" font-weight="700" fill="#2B1D2E" text-anchor="middle">Firmware</text>
+    <text x="680" y="532" font-size="22" fill="#2B1D2E" text-anchor="middle">highlight = the part I built</text>
+  </g>
+
+  <!-- Arrows -->
+  <g stroke="#2B1D2E" stroke-width="4" fill="none" marker-end="url(#example-arrow)">
+    <path d="M460 194 V244"/>
+    <path d="M900 194 V244"/>
+    <path d="M680 374 V424"/>
+  </g>
+  <text x="696" y="408" font-size="20" fill="#5A4250">DDS</text>
+
+  <!-- Legend -->
+  <g font-size="20" fill="#2B1D2E">
+    <rect x="280" y="600" width="22" height="22" fill="#9B6BB0" stroke="#2B1D2E" stroke-width="3"/>
+    <text x="312" y="619">Software architecture</text>
+    <rect x="560" y="600" width="22" height="22" fill="#3E7CB1" stroke="#2B1D2E" stroke-width="3"/>
+    <text x="592" y="619">System integration</text>
+    <rect x="820" y="600" width="22" height="22" fill="#D94F3D" stroke="#2B1D2E" stroke-width="3"/>
+    <text x="852" y="619">Control</text>
+  </g>
+</svg>

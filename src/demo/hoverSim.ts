@@ -24,10 +24,10 @@ export type Phase = 'hover' | 'excite' | 'fit' | 'design' | 'write' | 'verify'
 export type StepState = 'idle' | 'on' | 'done'
 
 export const PHASE_LABEL: Record<Phase, string> = {
-  hover: tr('懸停校準', 'hover trim'),
-  excite: tr('輕推機身', 'nudging the airframe'),
-  fit: tr('辨識模型', 'identifying the model'),
-  design: tr('計算 PID', 'computing PID'),
+  hover: tr('懸停推力偵測', 'hover-thrust detection'),
+  excite: tr('激勵與響應監控', 'excitation'),
+  fit: tr('系統辨識', 'system identification'),
+  design: tr('極點配置', 'pole placement'),
   write: tr('寫入參數', 'writing gains'),
   verify: tr('驗證', 'verifying'),
 }
@@ -196,7 +196,7 @@ export class HoverSim {
     this.sp = this.sp ? 0 : 20
     this.integ = 0
     this.result = this.sp
-      ? tr('目標改成 20°：機身要斜著停住。這是我在真機上做到的姿態。', 'Target is now 20°: the airframe has to hold still while tilted. This is the attitude I achieved on the real aircraft.')
+      ? tr('目標改成 20°：機身要斜著停住。推力向量讓它可以這樣懸停。', 'Target is now 20°: the airframe has to hold still while tilted, which thrust vectoring makes possible.')
       : tr('目標回到 0°。', 'Target back to 0°.')
   }
 
@@ -210,7 +210,7 @@ export class HoverSim {
     this.tune = { t: 0, phase: 'hover', from: null, to: null, rise: null, v0: 0, vt: 0 }
     this.steps = Array.from({ length: 5 }, () => ({ state: 'idle' as StepState, text: '' }))
     this.stepUI(1, tr('懸停中…', 'hovering…'), 'on')
-    this.result = tr('Autotune 啟動：先回到保守的起始參數，穩穩懸停。', 'Autotune started: back to conservative starting gains, holding a steady hover.')
+    this.result = tr('Autotune 啟動：先回到保守的起始參數，維持穩定懸停。', 'Autotune started: back to conservative starting gains, holding a steady hover.')
   }
 
   /** Advance by wall-clock dt (seconds); internally steps at a fixed rate. */
@@ -243,7 +243,7 @@ export class HoverSim {
       T.phase = 'excite'
       this.stepUI(1, tr('基準點已記錄', 'trim point recorded'), 'done')
       this.stepUI(2, tr('打 doublet：±4°', 'doublet: ±4°'), 'on')
-      this.result = tr('輕推機身兩次，記錄它的反應。', 'Nudging the airframe twice and recording how it responds.')
+      this.result = tr('施加兩次 doublet 激勵，記錄機身響應。', 'Applying two doublets and recording the airframe response.')
     }
     if (T.phase === 'excite') {
       const u = (t - 0.9) % 1.2
@@ -294,7 +294,7 @@ export class HoverSim {
         T.v0 = this.th
         T.vt = t
         this.off = 4
-        this.stepUI(5, tr('再推一次，量實際反應…', 'one more nudge to measure the real response…'), 'on')
+        this.stepUI(5, tr('再次激勵，量測實際響應…', 'exciting again to measure the real response…'), 'on')
       }
     }
     if (T.phase === 'verify') {

@@ -183,7 +183,7 @@ function Status() {
         <b>{modeLabel(chapter, mode)}</b>
       </div>
       <div className="mode">
-        {T('背包裡換回的書：', 'Books traded into the pack: ')}
+        {T('看過的經歷：', 'Experiences read: ')}
         <b>
           {visited.length} / {STATIONS.length}
         </b>

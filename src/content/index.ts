@@ -24,12 +24,13 @@ export interface Station {
   role: string
   oneLiner: string
   story: string
-  gave: string
-  gaveDetail: string
-  got: string
-  gotDetail: string
+  /** Short headline + detail: what I built or contributed here. */
+  did: string
+  didDetail: string
+  /** Short headline + detail: what this stop taught me. */
+  learned: string
+  learnedDetail: string
   domains: string[]
-  media?: string
   quote?: string
   demo?: 'hover'
   explain?: boolean
