@@ -13,6 +13,18 @@
       }
     },
     {
+      "file": "scale-prototype",
+      "kind": "photo",
+      "caption": {
+        "zh": "BAMS eVTOL 1/8 縮比測試原型機",
+        "en": "BAMS eVTOL 1/8-scale test prototype"
+      },
+      "alt": {
+        "zh": "放在飛行箱上的縮比測試機：碳纖維管框架上裝有四組涵道風扇，中央機身上方為飛控、電調與配線。",
+        "en": "The scale test prototype on a flight case: four ducted fans on a carbon-fiber tube frame, with the flight controller, ESCs and wiring on top of the central body."
+      }
+    },
+    {
       "file": "bams-booth",
       "kind": "photo",
       "caption": {
