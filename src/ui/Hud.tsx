@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CHAPTERS, DOMAINS, PROFILE, STATIONS, chapterName } from '../content'
 import { MODES, PACK_NAMES, chColor } from '../content/constants'
 import { getVolume, setVolume, toggleMute } from '../audio/music'
-import { freeRoam, goChapter, goFog, openCatalog, openPack, showIntro, startTour, toggleBookmark } from '../engine/actions'
+import { freeRoam, goChapter, goFog, openCatalog, openContact, openPack, showIntro, startTour, toggleBookmark } from '../engine/actions'
 import { heroDef, heroLabel, heroMove } from '../engine/hero'
 import { attachMinimap, minimapClick, modeLabel } from '../engine'
 import { T } from '../i18n'
@@ -69,6 +69,9 @@ function EntryButtons({ after }: { after?: () => void }) {
       </button>
       <button type="button" className="btn gold" onClick={then(openCatalog)}>
         {T('■ 圖書目錄', '■ Catalogue')}
+      </button>
+      <button type="button" className="btn" onClick={then(openContact)}>
+        {T('✉ 聯絡我・履歷', '✉ Contact · Résumé')}
       </button>
     </div>
   )
