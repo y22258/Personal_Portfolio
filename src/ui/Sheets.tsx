@@ -7,7 +7,7 @@ import { shops } from '../engine/world'
 import { T } from '../i18n'
 import { useUI } from '../store'
 import { CatalogBody } from './Catalog'
-import { ContactRows, Todo, untitled } from './common'
+import { Bullets, ContactRows, Todo, untitled } from './common'
 import { HoverDemo } from './HoverDemo'
 import { MediaView } from './MediaView'
 import { ANIM, PG, PS, PixelIcon } from './pixel'
@@ -149,14 +149,10 @@ function ShopSheet() {
                 ))}
               </div>
             )}
-            {st.demo === 'hover' && <HoverDemo key={st.id} explain={!!st.explain} />}
-            <MediaView stationId={st.id} />
             <p className="one">
               <Todo v={st.oneLiner} label={T('一句話', 'one-liner')} />
             </p>
-            <p className="story">
-              <Todo v={st.story} label={T('導覽旁白', 'narration')} />
-            </p>
+            <Bullets v={st.story} label={T('導覽旁白', 'narration')} className="story" />
             <div className="tags-row">
               {st.domains.map((d) => (
                 <span key={d}>
@@ -172,9 +168,7 @@ function ShopSheet() {
                 <div className="n">
                   <Todo v={st.did} label={T('重點', 'headline')} />
                 </div>
-                <p>
-                  <Todo v={st.didDetail} label={T('我的成就', 'my achievements')} />
-                </p>
+                <Bullets v={st.didDetail} label={T('我的成就', 'my achievements')} />
               </div>
             </div>
             <div className="side">
@@ -190,6 +184,8 @@ function ShopSheet() {
               </div>
             </div>
             {has(st.quote) && <div className="quote">{st.quote}</div>}
+            {st.demo === 'hover' && <HoverDemo key={st.id} explain={!!st.explain} />}
+            <MediaView stationId={st.id} />
           </div>
         ) : (
           <div className="media">{T('這個主題還沒有經歷。', 'No experiences under this theme yet.')}</div>

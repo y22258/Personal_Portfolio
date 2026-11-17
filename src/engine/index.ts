@@ -8,7 +8,7 @@ import { MODES } from '../content/constants'
 import { T } from '../i18n'
 import { useUI, type Prompt } from '../store'
 import { initMusic, setMusicStyle } from '../audio/music'
-import { closeOverlay, endTour, openKiosk, openShop, tourLen, tourStop, walkTo } from './actions'
+import { closeOverlay, endTour, freeRoam, openKiosk, openShop, tourLen, tourStop, walkTo } from './actions'
 import { buildPlayer, characterReady, loadCharacters } from './character'
 import { LEGACY_LIGHT } from './colorspace'
 import { cyl, mat } from './gfx'
@@ -274,7 +274,7 @@ function drawMini() {
   c.stroke()
   c.restore()
   c.fillStyle = '#F4EBDD'
-  c.font = '11px DotGothic16, "Noto Sans TC", sans-serif'
+  c.font = '11px "Noto Sans TC", sans-serif'
   c.textAlign = 'center'
   c.fillText(T('↑ 未知', '↑ unknown'), W / 2, 13)
 }
@@ -519,6 +519,12 @@ function onKeyDown(e: KeyboardEvent) {
   if (overlay === 'intro' && ['ArrowLeft', 'KeyA', 'ArrowRight', 'KeyD'].includes(e.code)) {
     e.preventDefault()
     cycleHero(e.code === 'ArrowLeft' || e.code === 'KeyA' ? -1 : 1)
+    return
+  }
+  // Space on the select screen: explore freely as the character on the pedestal (even with a button focused).
+  if (overlay === 'intro' && e.code === 'Space') {
+    e.preventDefault()
+    if (!e.repeat) freeRoam()
     return
   }
   if (e.code === 'Escape' && overlay && overlay !== 'intro') {

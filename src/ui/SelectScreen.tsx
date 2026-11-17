@@ -1,6 +1,6 @@
 /** Opening "choose your class" screen: the character on a pedestal, ◀ ▶ to switch, three ways in. */
 import { useEffect, useRef } from 'react'
-import { PROFILE } from '../content'
+import { CONTACT, PROFILE, has } from '../content'
 import { freeRoam, openCatalog, startTour } from '../engine/actions'
 import { HEROES, cycleHero, heroLabel } from '../engine/hero'
 import { T } from '../i18n'
@@ -59,8 +59,8 @@ export function SelectScreen() {
           <NowPlaying hero={h.key} />
           <p className="sel-note">
             {T(
-              '用 ◀ ▶ 或鍵盤左右鍵切換。角色的操控會隨章節成長：一開始會晃、會過衝，越往後越精準。',
-              'Switch with ◀ ▶ or the left/right keys. The controls grow with each chapter: wobbly and overshooting at first, more precise as you go.',
+              '用 ◀ ▶ 或鍵盤左右鍵切換，按空白鍵直接以這個角色自由探索。角色的操控會隨章節成長：一開始會晃、會過衝，越往後越精準。',
+              'Switch with ◀ ▶ or the left/right keys; press Space to explore freely as this character. The controls grow with each chapter: wobbly and overshooting at first, more precise as you go.',
             )}
           </p>
         </div>
@@ -77,6 +77,19 @@ export function SelectScreen() {
               <b>{T('■ 圖書目錄', '■ Catalogue')}</b>
             </button>
           </div>
+          <p className="sel-quick">
+            {has(CONTACT.resume) && (
+              <a href={CONTACT.resume} target="_blank" rel="noopener noreferrer">
+                {T('履歷', 'Résumé')}
+              </a>
+            )}
+            {has(CONTACT.linkedin) && (
+              <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            )}
+            {has(CONTACT.email) && <a href={'mailto:' + CONTACT.email}>Email</a>}
+          </p>
         </div>
       </div>
     </div>
