@@ -38,6 +38,8 @@ interface UIState {
   cooldown: number
   hintGone: boolean
   modelsReady: boolean
+  /** Walking-control upgrade just unlocked (shown as a notice for a few seconds), or null. */
+  growth: { mode: number; chapter: number; n: number } | null
 
   set: (patch: Partial<UIState>) => void
   visit: (stationId: string) => void
@@ -58,6 +60,7 @@ export const useUI = create<UIState>()((set, get) => ({
   cooldown: 0,
   hintGone: false,
   modelsReady: false,
+  growth: null,
 
   set: (patch) => set(patch),
   visit: (id) => {

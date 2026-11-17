@@ -13,13 +13,15 @@ import { blockers, obstacles } from './world'
 const ZETA = [0.22, 0.5, 0.8, 1.0]
 const WN = [7, 8, 9, 9]
 export const SPEED = 6.4
+/** Speed multiplier while Shift is held. */
+export const SPRINT = 1.7
 const H = 1 / 120
 
 let acc = 0
 
 /** Advance the walker by one rendered frame toward the commanded direction (|dir| ≤ 1). */
 export function simulate(frameDt: number, dx: number, dz: number) {
-  const spd = SPEED * (player.t < hero.boostUntil ? 1.75 : 1)
+  const spd = SPEED * (player.t < hero.boostUntil ? 1.75 : 1) * (hero.sprint ? SPRINT : 1)
   const tvx = dx * spd
   const tvz = dz * spd
   const m = Math.max(0, Math.min(3, player.mode))

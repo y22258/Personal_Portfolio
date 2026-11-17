@@ -414,16 +414,23 @@ export function buildPlayer(level: number): boolean {
     g.add(d)
     hero.drone = d
     box(0.5, 0.16, 0.5, '#2B1D2E', 0, 0, 0, d)
-    box(1.2, 0.06, 0.1, '#5E6B7A', 0, 0.05, 0, d)
-    box(0.1, 0.06, 1.2, '#5E6B7A', 0, 0.05, 0, d)
-    if (level >= 2)
-      for (const [x, z] of [
-        [0.6, 0],
-        [-0.6, 0],
-        [0, 0.6],
-        [0, -0.6],
-      ])
-        hero.rotors.push(box(0.5, 0.03, 0.08, '#C9D2DC', x, 0.14, z, d))
+    // Quad-X: the arms sit at 45° to the direction of travel (+z is forward), with spinning props from the start.
+    const arms = new THREE.Group()
+    arms.rotation.y = Math.PI / 4
+    d.add(arms)
+    box(1.2, 0.06, 0.1, '#5E6B7A', 0, 0.05, 0, arms)
+    box(0.1, 0.06, 1.2, '#5E6B7A', 0, 0.05, 0, arms)
+    for (const [x, z] of [
+      [0.6, 0],
+      [-0.6, 0],
+      [0, 0.6],
+      [0, -0.6],
+    ]) {
+      cyl(0.07, 0.07, 0.1, '#2B1D2E', x, 0.06, z, arms, 8)
+      hero.rotors.push(box(0.5, 0.03, 0.08, '#C9D2DC', x, 0.16, z, arms))
+    }
+    // Nose marker, so the X is clearly flying forward.
+    box(0.12, 0.06, 0.08, '#F2B33D', 0, 0.05, 0.27, d)
     if (level >= 3) box(0.2, 0.18, 0.2, '#3E7CB1', 0, -0.18, 0.2, d)
     if (level >= 4) box(0.14, 0.14, 0.14, '#FFE08A', 0, -0.16, -0.2, d)
   }
@@ -509,7 +516,7 @@ export function tickModel(dt: number, sp: number) {
   if (!rig) return
   const t = player.t
   const perform = performing()
-  const boosting = t < hero.boostUntil
+  const boosting = t < hero.boostUntil || (hero.sprint && sp > 2)
   const tw = sp > 0.6 && !boosting ? 1 : 0
   const tr = sp > 0.6 && boosting ? 1 : 0
   const k = Math.min(1, dt * 10)

@@ -4,7 +4,7 @@ import { INTERESTS, domOf } from '../content'
 import { HERO_DEF, NOTE_COLS, type HeroDef, type HeroKey } from '../content/constants'
 import { useUI } from '../store'
 import { brewNow, buildPlayer, characterReady, danceOffsets, poseProps, tickModel } from './character'
-import { cyl, geo } from './gfx'
+import { box, cyl, geo } from './gfx'
 import { spawn, tickParts } from './particles'
 import { hero, markExplored, player, scene } from './state'
 import { shops } from './world'
@@ -17,6 +17,10 @@ export const heroLabel = (key: HeroKey) => INTERESTS.find((it) => it.icon === ke
 const isChoosing = () => useUI.getState().overlay === 'intro'
 
 export function setHero(key: HeroKey) {
+  if (hero.lounge) {
+    scene.remove(hero.lounge.sofa)
+    hero.lounge = null
+  }
   hero.key = key
   hero.fx = null
   hero.cdUntil = 0
@@ -59,6 +63,90 @@ function placeLantern() {
   markExplored(x, z, 3)
 }
 
+/* ---------------- reader: lazy sofa bed ---------------- */
+
+const LOUNGE_FOR = 5
+const SOFA = '#EFE6D6'
+const SOFA_SHADE = '#DCCFBA'
+const PILLOW = '#F5EEE2'
+
+/** A low, puffy floor sofa bed: rolled arms and back, tufted seat, two pillows. Front is +z. */
+function buildSofa() {
+  const g = new THREE.Group()
+  const inner = new THREE.Group()
+  g.add(inner)
+  box(2.3, 0.12, 2.3, SOFA_SHADE, 0, 0, 0.05, inner) // plinth
+  box(2.2, 0.36, 2.2, SOFA, 0, 0.1, 0.1, inner) // seat cushion
+  for (const x of [-0.37, 0.37]) box(0.03, 0.02, 2.1, SOFA_SHADE, x, 0.46, 0.1, inner) // tufting
+  for (const z of [-0.45, 0.2, 0.75]) box(2.1, 0.02, 0.03, SOFA_SHADE, 0, 0.46, z, inner)
+  for (const x of [-1.25, 1.25]) {
+    const arm = cyl(0.32, 0.32, 2.5, SOFA, 0, 0, 0, inner, 14)
+    arm.rotation.x = Math.PI / 2
+    arm.position.set(x, 0.42, 0)
+  }
+  const back = box(2.6, 0.95, 0.5, SOFA, 0, 0, 0, inner)
+  back.position.set(0, 0.65, -1.15)
+  back.rotation.x = -0.32
+  const roll = cyl(0.3, 0.3, 2.9, SOFA, 0, 0, 0, inner, 14)
+  roll.rotation.z = Math.PI / 2
+  roll.position.set(0, 1.12, -1.33)
+  for (const x of [-0.52, 0.52]) {
+    const p = box(0.95, 0.5, 0.2, PILLOW, 0, 0, 0, inner)
+    p.position.set(x, 0.62, -0.84)
+    p.rotation.x = -0.45
+  }
+  return g
+}
+
+function startLounge() {
+  const sofa = buildSofa()
+  sofa.position.set(player.x, 0, player.z)
+  sofa.rotation.y = player.heading
+  sofa.scale.setScalar(0.001)
+  scene.add(sofa)
+  hero.lounge = { t0: player.t, until: player.t + LOUNGE_FOR, sofa }
+}
+
+/** True while the reader is on the sofa (moving gets up). */
+export const lounging = () => !!hero.lounge && player.t < hero.lounge.until
+
+/** Get up early (a move key or a tap); the sofa folds away. */
+export function endLounge() {
+  if (hero.lounge) hero.lounge.until = Math.min(hero.lounge.until, player.t)
+}
+
+const sm = (x: number) => {
+  const k = Math.max(0, Math.min(1, x))
+  return k * k * (3 - 2 * k)
+}
+
+function tickLounge() {
+  const L = hero.lounge
+  const body = player.body
+  if (!L) return
+  const t = player.t
+  const a = t - L.t0
+  const out = t - L.until
+  // Sofa: pops out with a little overshoot, folds away when getting up.
+  const pop = a < 0.4 ? sm(a / 0.4) * (1 + 0.12 * Math.sin(Math.min(1, a / 0.4) * Math.PI)) : 1
+  const fold = out > 0 ? 1 - sm(out / 0.3) : 1
+  L.sofa.scale.setScalar(Math.max(0.001, Math.min(pop, fold)))
+  // Reader: leans back onto it, reading with the book held up.
+  const r = sm((a - 0.25) / 0.5) * (out > 0 ? 1 - sm(out / 0.25) : 1)
+  if (body) {
+    body.rotation.x = -1.3 * r
+    body.position.set(0, 0.5 * r, 0.9 * r)
+  }
+  if (out > 0.3) {
+    scene.remove(L.sofa)
+    hero.lounge = null
+    if (body) {
+      body.rotation.x = 0
+      body.position.set(0, 0, 0)
+    }
+  }
+}
+
 export function heroMove() {
   if (useUI.getState().overlay || player.t < hero.cdUntil) return
   const d = heroDef()
@@ -67,6 +155,7 @@ export function heroMove() {
   const fx = Math.sin(player.heading)
   const fz = Math.cos(player.heading)
   if (hero.key === 'book') {
+    startLounge()
     hero.revealUntil = player.t + 6
     markExplored(player.x, player.z, 11)
     for (let i = 0; i < 10; i++)
@@ -119,6 +208,8 @@ export function tickHero(dt: number, sp: number) {
   if (hero.key === 'gear' && hero.fx && hero.fx.t < 0.5) spin = Math.sin(hero.fx.t * 30) * 0.15
   if (hero.key === 'book' && t < hero.revealUntil && Math.random() < 0.08)
     spawn('#F4EBDD', player.x + (Math.random() - 0.5) * 2, 2.4, player.z + (Math.random() - 0.5) * 2, 0, 0.8, 0, 0.9, 0.16)
+
+  tickLounge()
 
   const bm = useUI.getState().bm
   for (const sh of shops) {

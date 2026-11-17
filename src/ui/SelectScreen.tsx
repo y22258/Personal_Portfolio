@@ -39,7 +39,7 @@ export function SelectScreen() {
         <div className="sel-class">
           <div className="sel-head">
             <span className="k">
-              {T('選擇角色', 'Choose a character')}　{i + 1} / {HEROES.length}
+              {T('興趣角色', 'Interest')}　{i + 1} / {HEROES.length}
             </span>
             <div className="sel-dots">
               {HEROES.map((x, k) => (
@@ -47,8 +47,8 @@ export function SelectScreen() {
               ))}
             </div>
           </div>
+          <p className="sel-invite">{T('請挑選一個我的興趣角色，並跟我一起探索。', 'Pick one of my interests as your character and explore with me.')}</p>
           <h2 id="selName">{heroLabel(h.key)}</h2>
-          <p>{h.doing}</p>
           <p className="sel-move">
             <b>
               {T('空白鍵｜', 'Space | ')}
@@ -58,7 +58,10 @@ export function SelectScreen() {
           </p>
           <NowPlaying hero={h.key} />
           <p className="sel-note">
-            {T('四個角色，是我的四個興趣。用 ◀ ▶ 或鍵盤左右鍵切換。', 'The four characters are my four interests. Switch with ◀ ▶ or the left/right keys.')}
+            {T(
+              '用 ◀ ▶ 或鍵盤左右鍵切換。角色的操控會隨章節成長：一開始會晃、會過衝，越往後越精準。',
+              'Switch with ◀ ▶ or the left/right keys. The controls grow with each chapter: wobbly and overshooting at first, more precise as you go.',
+            )}
           </p>
         </div>
         <div className="sel-go">
@@ -66,25 +69,12 @@ export function SelectScreen() {
           <div className="entries">
             <button ref={first} type="button" className="entry" style={{ background: '#2F6E5E', color: '#fff' }} onClick={startTour}>
               <b>{T('▶ 完整旅程', '▶ Full tour')}</b>
-              <span>
-                {T(
-                  '從出發點一路走過每一章，聽我說每一段的故事，最後走到已知的盡頭。',
-                  'Walk every chapter from the start, hear the story of each stop, and end at the edge of the known.',
-                )}
-              </span>
             </button>
             <button type="button" className="entry" style={{ background: '#F4EBDD', color: '#2B1D2E' }} onClick={freeRoam}>
               <b>{T('◆ 自由探索', '◆ Explore freely')}</b>
-              <span>
-                {T(
-                  '路上、路外都能走。越往前，地圖越少，最後是一片還沒人走過的霧。',
-                  'Walk on or off the road. The further you go the less map there is, until only fog no one has walked.',
-                )}
-              </span>
             </button>
             <button type="button" className="entry" style={{ background: '#F2B33D', color: '#2B1D2E' }} onClick={openCatalog}>
               <b>{T('■ 圖書目錄', '■ Catalogue')}</b>
-              <span>{T('30 秒看完所有經歷與作品，可以直接傳送到任何一站。', 'Every experience and project in 30 seconds, with a jump to any stop.')}</span>
             </button>
           </div>
         </div>
