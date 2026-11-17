@@ -11,6 +11,42 @@
         "zh": "展示間內的三架 eVTOL 原型機：左側貨架上下各一架，右側一架銀色機體放在展示台上。",
         "en": "Three eVTOL prototypes in a showroom: two on the upper and lower levels of a rack on the left, and a silver airframe on a display stand on the right."
       }
+    },
+    {
+      "file": "bams-booth",
+      "kind": "photo",
+      "caption": {
+        "zh": "BAMS 參展展位（照片：Bellwether Industries）",
+        "en": "BAMS exhibition booth (photo: Bellwether Industries)"
+      },
+      "alt": {
+        "zh": "展位上展出 Oryx 機體模型與一具涵道風扇，背板印有 BAMS 標誌與合作夥伴介紹。",
+        "en": "An Oryx model and a ducted fan on display at the booth, with the BAMS logo and partner panels on the backdrop."
+      }
+    },
+    {
+      "file": "oryx-stand",
+      "kind": "photo",
+      "caption": {
+        "zh": "Oryx 展出模型（照片：Bellwether Industries）",
+        "en": "Oryx on display at a Bellwether stand (photo: Bellwether Industries)"
+      },
+      "alt": {
+        "zh": "白色展台上的銀色 Oryx 機體模型，背板印有 Bellwether Industries 標誌與公司介紹。",
+        "en": "A silver Oryx model on white plinths, with the Bellwether Industries logo and company text on the backdrop."
+      }
+    },
+    {
+      "file": "oryx-render",
+      "kind": "photo",
+      "caption": {
+        "zh": "第三代 Volar「Oryx」渲染圖（Bellwether）",
+        "en": "Rendering of Oryx, the third-generation Volar (Bellwether Industries)"
+      },
+      "alt": {
+        "zh": "銀色 Oryx 機體的側面渲染圖，背景為藍色天空。",
+        "en": "Side-view rendering of the silver Oryx airframe against a blue sky."
+      }
     }
   ]
 }

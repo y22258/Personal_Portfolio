@@ -35,6 +35,8 @@ export interface Station {
   demo?: 'hover'
   explain?: boolean
   draft?: boolean
+  /** External links (company sites, product pages), shown with their address. */
+  links?: { label: string; url: string }[]
 }
 
 export interface Interest {

@@ -131,6 +131,7 @@ button.slot:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pk.later{background:#F7F2EA}
 @media (max-width:760px){.pack-grid{grid-template-columns:minmax(0,1fr)}.pk canvas{width:96px;height:96px}}
 .role{font-size:13px;color:#5A4250}.role b{color:var(--ink);background:#FFF1D1;border:2px solid var(--ink);padding:1px 8px;font-weight:700}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:#5A4250}.links a{display:inline-flex;align-items:baseline;gap:6px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}.links a small{font-weight:400;color:#5A4250}.links a:hover,.links a:focus-visible{color:#2563EB}
 .hv{border:3px solid var(--ink);background:#fff;padding:10px;display:flex;flex-direction:column;gap:8px}
 .hv-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .hv-head b{font-family:var(--f-display);font-weight:400;font-size:17px}.hv-head span{font-size:12px;color:#5A4250}

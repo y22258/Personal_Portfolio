@@ -138,6 +138,17 @@ function ShopSheet() {
                 <b>{st.role}</b>
               </div>
             )}
+            {!!st.links?.length && (
+              <div className="links">
+                {T('相關連結：', 'Links: ')}
+                {st.links.map((l) => (
+                  <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">
+                    {l.label}
+                    <small>{l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</small>
+                  </a>
+                ))}
+              </div>
+            )}
             {st.demo === 'hover' && <HoverDemo key={st.id} explain={!!st.explain} />}
             <MediaView stationId={st.id} optional={st.demo === 'hover'} />
             <p className="one">

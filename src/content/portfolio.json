@@ -333,6 +333,10 @@
         "zh": "建立團隊之後，工作重點從自己解決問題，轉為讓團隊能共同解決問題。",
         "en": "Once the team existed, my focus shifted from solving problems myself to making sure the team could solve them together."
       },
+      "links": [
+        { "label": { "zh": "Bellwether Industries 官網", "en": "Bellwether Industries" }, "url": "https://www.bellwether-industries.com/" },
+        { "label": { "zh": "Volar 機型介紹", "en": "The Volar aircraft" }, "url": "https://www.bellwether-industries.com/volar" }
+      ],
       "oneLiner": {
         "zh": "負責新構型推力向量 eVTOL 的飛行控制，涵蓋懸停控制與結合被動升力的巡航。",
         "en": "Developed flight control for a new thrust-vectoring eVTOL configuration, covering hover and cruise with passive lift."
@@ -362,6 +366,9 @@
         "zh": "GPS 在室內收不到訊號、光流需要地面紋理、視覺受光線影響；融合多種來源，才能在不同環境中維持可靠的定位。",
         "en": "GPS drops out indoors, optical flow needs ground texture, and vision depends on lighting. Fusing several sources is what keeps localization reliable across environments."
       },
+      "links": [
+        { "label": { "zh": "Bellwether Industries 官網", "en": "Bellwether Industries" }, "url": "https://www.bellwether-industries.com/" }
+      ],
       "oneLiner": {
         "zh": "整合 IMU、氣壓計、光流、GPS 與外部 VIO、vSLAM 的定位融合，避障從 2D 光達發展到 3D 光達。",
         "en": "Fused IMU, barometer, optical flow, GPS, VIO and vSLAM data for positioning, and advanced obstacle avoidance from 2D to 3D LiDAR."
