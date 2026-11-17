@@ -114,6 +114,96 @@
   "stations": [
     {
       "chapterId": "ch1",
+      "did": { "zh": "雲嘉之夜總召", "en": "Lead Organizer of Yun-Chia Night" },
+      "didDetail": {
+        "zh": "擔任臺大雲嘉會活動長，統籌由會員組成的大型表演成果發表「雲嘉之夜」，並兼任男舞 Locking 的負責人。",
+        "en": "As activities lead of the NTU Yunlin-Chiayi Alumni Association, I led Yun-Chia Night, a large showcase performed by our members, and also ran the men's Locking dance number."
+      },
+      "domains": [],
+      "draft": true,
+      "id": "st11",
+      "learned": { "zh": "統籌與協調", "en": "Coordinating People" },
+      "learnedDetail": {
+        "zh": "大型活動需要同時掌握多個表演團隊的進度、人力與資源。",
+        "en": "A large event means keeping track of several performance teams' progress, people and resources at once."
+      },
+      "oneLiner": {
+        "zh": "擔任臺大雲嘉會活動長，統籌大型表演成果發表「雲嘉之夜」，並兼任男舞 Locking 負責人。",
+        "en": "Activities lead of the NTU Yunlin-Chiayi Alumni Association: led the Yun-Chia Night showcase and ran the men's Locking number."
+      },
+      "org": { "zh": "臺大雲林嘉義地區校友會", "en": "NTU Yunlin-Chiayi Alumni Association" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "活動長、雲嘉之夜總召", "en": "Activities lead, Yun-Chia Night lead organizer" },
+      "story": {
+        "zh": "大二時擔任臺大雲嘉會的活動長，負責一年一度的雲嘉之夜。",
+        "en": "In my second year I was activities lead of the NTU Yunlin-Chiayi Alumni Association, in charge of the annual Yun-Chia Night."
+      },
+      "themeId": "th6",
+      "title": { "zh": "雲嘉之夜", "en": "Yun-Chia Night" },
+      "when": { "zh": "2019.09 – 2020.06", "en": "Sep 2019 – Jun 2020" }
+    },
+    {
+      "chapterId": "ch1",
+      "did": { "zh": "制服日與機械週總召", "en": "Uniform Day & ME Week Lead" },
+      "didDetail": {
+        "zh": "於機械系系學會活動部擔任機械系制服日與機械週的總召，並在大二上學期籌辦兩場系上活動。",
+        "en": "In the activities team of the ME student association, I led the department's Uniform Day and ME Week, and organized two smaller department events in the fall of my second year."
+      },
+      "domains": [],
+      "draft": true,
+      "id": "st12",
+      "learned": { "zh": "活動規劃與執行", "en": "Planning and Running Events" },
+      "learnedDetail": {
+        "zh": "從規劃、分工到現場執行，完整負責一場活動。",
+        "en": "Owning an event end to end, from planning and dividing the work to running it on the day."
+      },
+      "oneLiner": {
+        "zh": "擔任機械系制服日與機械週的總召，並籌辦兩場系上活動。",
+        "en": "Led the ME department's Uniform Day and ME Week, and organized two department events."
+      },
+      "org": { "zh": "臺大機械系系學會", "en": "NTU ME Student Association" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "活動部、活動總召", "en": "Activities team, event lead" },
+      "story": {
+        "zh": "大二時加入系學會活動部，負責系上的大型活動。",
+        "en": "In my second year I joined the student association's activities team and led the department's major events."
+      },
+      "themeId": "th6",
+      "title": { "zh": "機械系系學會", "en": "ME Student Association" },
+      "when": { "zh": "2019.09 – 2020.06", "en": "Sep 2019 – Jun 2020" }
+    },
+    {
+      "chapterId": "ch1",
+      "did": { "zh": "110 公尺跨欄", "en": "110 m Hurdles" },
+      "didDetail": {
+        "zh": "擔任 110 公尺跨欄選手，於 2022 年大專盃田徑公開賽獲得第 7 名，並於 2022 年全大運獲得乙組第 6 名。",
+        "en": "Competed in the 110 m hurdles, placing 7th at the 2022 intercollegiate open championships and 6th in Division B at the 2022 National Intercollegiate Athletic Games."
+      },
+      "domains": [],
+      "draft": true,
+      "id": "st13",
+      "learned": { "zh": "自律與時間管理", "en": "Discipline and Time Management" },
+      "learnedDetail": {
+        "zh": "在課業與實習之外維持固定訓練，需要長期的自律與時間安排。",
+        "en": "Keeping a regular training schedule alongside classes and an internship takes sustained discipline and careful planning."
+      },
+      "oneLiner": {
+        "zh": "臺大田徑校隊 110 公尺跨欄選手，2022 年全大運乙組第 6 名。",
+        "en": "110 m hurdler on the NTU varsity track team; 6th in Division B at the 2022 National Intercollegiate Athletic Games."
+      },
+      "org": { "zh": "國立臺灣大學 田徑校隊", "en": "NTU Varsity Track and Field Team" },
+      "quote": { "zh": "", "en": "" },
+      "role": { "zh": "110 公尺跨欄選手", "en": "110 m hurdler" },
+      "story": {
+        "zh": "大四加入臺大田徑校隊，以 110 公尺跨欄參加大專賽事。",
+        "en": "In my final year I joined the NTU varsity track team and raced the 110 m hurdles at intercollegiate meets."
+      },
+      "themeId": "th6",
+      "title": { "zh": "臺大田徑校隊", "en": "NTU Track Team" },
+      "when": { "zh": "2021.09 – 2022.06", "en": "Sep 2021 – Jun 2022" }
+    },
+    {
+      "chapterId": "ch1",
       "did": { "zh": "光達底座、CAN 訊號與實車測試", "en": "LiDAR Mount, CAN Signals & Road Tests" },
       "didDetail": {
         "zh": "設計並製作 3D 光達的底座，以 Inventor 出圖；協助拆解 CAN bus 訊號；參與實車戶外繞行實驗。實驗車採用捷能動力（ZEPT）的電動馬達，並由我負責與廠商溝通馬達問題。",
@@ -407,6 +497,15 @@
     }
   ],
   "themes": [
+    {
+      "chapterId": "ch1",
+      "id": "th6",
+      "summary": {
+        "zh": "田徑校隊與學生社團幹部，在課業之外培養自律與統籌能力。",
+        "en": "The varsity track team and student leadership roles, building discipline and organizing skills outside class."
+      },
+      "title": { "zh": "課外活動", "en": "Extracurriculars" }
+    },
     {
       "chapterId": "ch1",
       "id": "th1",
