@@ -20,16 +20,16 @@
         "en": "Autotune system architecture"
       },
       "alt": {
-        "zh": "架構圖：手機 App 以 BLE 連到樹莓派上的調參程式，再以 MAVLink 連到 PX4／ArduPilot 飛控；ESP32-S3 dongle 開發中。",
-        "en": "Diagram: a phone app connects over BLE to the tuning program on a Raspberry Pi, which talks to a PX4 or ArduPilot flight controller over MAVLink; an ESP32-S3 dongle is in progress."
+        "zh": "架構圖：手機 App 以 BLE 連到樹莓派上的調參程式，再以 MAVLink 連到飛控；ESP32-S3 dongle 已能以 USB 連上飛控。",
+        "en": "Diagram: a phone app connects over BLE to the tuning program on a Raspberry Pi, which talks to a PX4 or ArduPilot flight controller over MAVLink; an ESP32-S3 dongle already connects to the flight controller over USB, with its enclosure and wiring still being refined."
       }
     },
     {
       "file": "dongle",
       "kind": "photo",
       "caption": {
-        "zh": "Dongle 原型：麵包板配線，已完成連線測試",
-        "en": "Dongle prototype wired on a breadboard, connection tested"
+        "zh": "Dongle 原型：麵包板配線，已透過 USB 連上飛控",
+        "en": "Dongle prototype wired on a breadboard, connected to the flight controller over USB"
       },
       "alt": {
         "zh": "麵包板上的 Dongle 原型：XIAO ESP32S3 以跳線連接 1S 鋰電池、電源開關、升壓模組、USB-C 轉接板與分壓電阻。",

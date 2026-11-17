@@ -34,9 +34,9 @@
 <text x="380" y="520" font-size="28" fill="#0F172A" font-weight="700">ESP32-S3 dongle</text>
 <text x="780" y="554" font-size="20" fill="#475569" text-anchor="end">In progress</text>
 <text x="380" y="554" font-size="22" fill="#475569">USB host, BLE, OTA</text>
-<path d="M 354 518 L 135 518 L 135 342" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#st9-architecture-arrow)"/>
+<path d="M 354 518 L 135 518 L 135 342" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st9-architecture-arrow)"/>
 <text x="151" y="504" font-size="20" fill="#475569">BLE</text>
-<path d="M 806 518 L 1050 518 L 1050 342" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 6" marker-end="url(#st9-architecture-arrow)"/>
+<path d="M 806 518 L 1050 518 L 1050 342" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st9-architecture-arrow)"/>
 <text x="1034" y="504" font-size="20" fill="#475569" text-anchor="end">USB</text>
 <rect x="40" y="598" width="28" height="20" rx="4" fill="#FAEFEE" stroke="#C0392B" stroke-width="2"/>
 <text x="80" y="616" font-size="20" fill="#475569">Control</text>
