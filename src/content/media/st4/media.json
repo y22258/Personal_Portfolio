@@ -25,6 +25,30 @@
       }
     },
     {
+      "file": "fcs-architecture",
+      "kind": "diagram",
+      "caption": {
+        "zh": "Simulink 飛控架構：整合進 PX4 成為新 airframe",
+        "en": "Simulink flight controller, built into PX4 as a new airframe"
+      },
+      "alt": {
+        "zh": "架構圖：PX4 uORB 的姿態、GPS、VIO 與遙控輸入進入 Simulink 飛控，經位置、高度、姿態與噴嘴控制，由混控輸出 PWM 至涵道風扇與噴嘴。",
+        "en": "Diagram: PX4 uORB attitude, GPS, VIO and RC inputs feed the Simulink controller (position, altitude, PID + MRAC attitude and nozzle control), whose mixer drives PWM to the EDF motors and nozzle servos."
+      }
+    },
+    {
+      "file": "fcs-workflow",
+      "kind": "diagram",
+      "caption": {
+        "zh": "以 MATLAB／Simulink 進行模型化設計的流程",
+        "en": "Model-based design workflow in MATLAB / Simulink"
+      },
+      "alt": {
+        "zh": "流程圖：機體模型、模擬調參、MAVLink 硬體在環、Embedded Coder 產生程式碼、PX4 airframe、縮比機試飛，飛行紀錄回饋調參。",
+        "en": "Flowchart: vehicle model, simulation and tuning, MAVLink hardware-in-the-loop, Embedded Coder code generation, a new PX4 airframe and scale-model flight tests, with flight logs fed back into tuning."
+      }
+    },
+    {
       "file": "bams-booth",
       "kind": "photo",
       "caption": {

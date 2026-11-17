@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs><marker id="st4-fcs-workflow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="1200" height="675" fill="#FFFFFF"/>
+<rect x="40" y="80" width="340" height="150" rx="10" fill="#F5EFFE" stroke="#7C3AED" stroke-width="2"/>
+<rect x="40" y="92" width="5" height="126" rx="2.5" fill="#7C3AED"/>
+<text x="64" y="124" font-size="28" font-weight="700" fill="#0F172A">1  Vehicle model</text>
+<text x="64" y="168" font-size="22" fill="#475569">EDF thrust, 6-DOF,</text>
+<text x="64" y="200" font-size="22" fill="#475569">IMU / GPS models</text>
+<rect x="430" y="80" width="340" height="150" rx="10" fill="#FAEFEE" stroke="#C0392B" stroke-width="2"/>
+<rect x="430" y="92" width="5" height="126" rx="2.5" fill="#C0392B"/>
+<text x="454" y="124" font-size="28" font-weight="700" fill="#0F172A">2  Simulation</text>
+<text x="454" y="168" font-size="22" fill="#475569">controller + vehicle model,</text>
+<text x="454" y="200" font-size="22" fill="#475569">gain tuning</text>
+<rect x="820" y="80" width="340" height="150" rx="10" fill="#EEF3FD" stroke="#2563EB" stroke-width="2"/>
+<rect x="820" y="92" width="5" height="126" rx="2.5" fill="#2563EB"/>
+<text x="844" y="124" font-size="28" font-weight="700" fill="#0F172A">3  HITL</text>
+<text x="844" y="168" font-size="22" fill="#475569">Pixhawk 6C via MAVLink,</text>
+<text x="844" y="200" font-size="22" fill="#475569">simulated IMU / GPS in</text>
+<rect x="820" y="370" width="340" height="150" rx="10" fill="#F5EFFE" stroke="#7C3AED" stroke-width="2"/>
+<rect x="820" y="382" width="5" height="126" rx="2.5" fill="#7C3AED"/>
+<text x="844" y="414" font-size="28" font-weight="700" fill="#0F172A">4  Code generation</text>
+<text x="844" y="458" font-size="22" fill="#475569">Embedded Coder,</text>
+<text x="844" y="490" font-size="22" fill="#475569">PX4 uORB / PWM blocks</text>
+<rect x="430" y="370" width="340" height="150" rx="10" fill="#EEF3FD" stroke="#2563EB" stroke-width="2"/>
+<rect x="430" y="382" width="5" height="126" rx="2.5" fill="#2563EB"/>
+<text x="454" y="414" font-size="28" font-weight="700" fill="#0F172A">5  PX4 airframe</text>
+<text x="454" y="458" font-size="22" fill="#475569">new airframe,</text>
+<text x="454" y="490" font-size="22" fill="#475569">Pixhawk 6X</text>
+<rect x="40" y="370" width="340" height="150" rx="10" fill="#FAEFEE" stroke="#C0392B" stroke-width="2"/>
+<rect x="40" y="382" width="5" height="126" rx="2.5" fill="#C0392B"/>
+<text x="64" y="414" font-size="28" font-weight="700" fill="#0F172A">6  Flight test</text>
+<text x="64" y="458" font-size="22" fill="#475569">1/8-scale prototype,</text>
+<text x="64" y="490" font-size="22" fill="#475569">ULog analysis</text>
+<path d="M 380 155 L 426 155" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st4-fcs-workflow-arrow)"/>
+<path d="M 770 155 L 816 155" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st4-fcs-workflow-arrow)"/>
+<path d="M 990 230 L 990 366" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st4-fcs-workflow-arrow)"/>
+<text x="1006" y="306" font-size="20" fill="#475569" text-anchor="start">deploy</text>
+<path d="M 820 445 L 774 445" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st4-fcs-workflow-arrow)"/>
+<path d="M 430 445 L 384 445" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st4-fcs-workflow-arrow)"/>
+<path d="M 130 366 L 130 300 L 600 300 L 600 234" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st4-fcs-workflow-arrow)"/>
+<text x="150" y="290" font-size="20" fill="#475569" text-anchor="start">ULog data feeds back into tuning</text>
+<text x="40" y="56" font-size="24" font-weight="700" fill="#0F172A">Model-based design with MATLAB / Simulink</text>
+<rect x="40" y="629" width="22" height="20" rx="4" fill="#F5EFFE" stroke="#7C3AED" stroke-width="2"/>
+<text x="72" y="645" font-size="20" fill="#475569">Model &amp; code</text>
+<rect x="244" y="629" width="22" height="20" rx="4" fill="#FAEFEE" stroke="#C0392B" stroke-width="2"/>
+<text x="276" y="645" font-size="20" fill="#475569">Control &amp; test</text>
+<rect x="470" y="629" width="22" height="20" rx="4" fill="#EEF3FD" stroke="#2563EB" stroke-width="2"/>
+<text x="502" y="645" font-size="20" fill="#475569">Hardware integration</text>
+</svg>

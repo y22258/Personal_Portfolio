@@ -323,8 +323,8 @@
       "demo": "hover",
       "did": { "zh": "推力向量控制", "en": "Thrust-Vectoring Control" },
       "didDetail": {
-        "zh": "完成推力向量控制，以及結合被動升力的穩定巡航；獨立設計並製作多旋翼與 VTOL 機體，從機身結構到飛控。",
-        "en": "Delivered thrust-vectoring control and stable cruise with passive lift; independently designed and built multirotor and VTOL airframes, from structure to flight control."
+        "zh": "完成推力向量控制，以及結合被動升力的穩定巡航；獨立設計並製作多旋翼與 VTOL 機體，從機身結構到飛控。以 MATLAB／Simulink 建立機體模型與飛控系統，涵蓋位置、高度、結合 PID 與 MRAC 的姿態控制，以及噴嘴的推力向量控制；經模擬與 MAVLink 硬體在環驗證後，以 Embedded Coder 產生程式碼並整合進 PX4，成為新的 airframe，在 Pixhawk 6X 上執行。",
+        "en": "Delivered thrust-vectoring control and stable cruise with passive lift; independently designed and built multirotor and VTOL airframes, from structure to flight control. Built the vehicle model and flight controller in MATLAB / Simulink, covering position and altitude control, attitude control combining PID and MRAC, and nozzle thrust vectoring; after verifying them in simulation and MAVLink hardware-in-the-loop, generated code with Embedded Coder and integrated it into PX4 as a new airframe running on a Pixhawk 6X."
       },
       "domains": ["ctrl"],
       "id": "st4",
