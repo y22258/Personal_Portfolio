@@ -25,6 +25,18 @@
       }
     },
     {
+      "file": "dongle",
+      "kind": "photo",
+      "caption": {
+        "zh": "Dongle 原型：麵包板配線，已完成連線測試",
+        "en": "Dongle prototype wired on a breadboard, connection tested"
+      },
+      "alt": {
+        "zh": "麵包板上的 Dongle 原型：XIAO ESP32S3 以跳線連接 1S 鋰電池、電源開關、升壓模組、USB-C 轉接板與分壓電阻。",
+        "en": "Breadboard prototype of the dongle: a XIAO ESP32S3 jumper-wired to a 1S LiPo, power switch, boost module, USB-C breakout boards and a voltage divider."
+      }
+    },
+    {
       "file": "app-tuning",
       "kind": "photo",
       "caption": {

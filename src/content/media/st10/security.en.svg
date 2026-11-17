@@ -1,88 +1,88 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
-<defs><marker id="st10-security-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#5A4250"/></marker></defs>
-<rect x="0" y="0" width="1200" height="675" fill="#FFF8EC"/>
-<rect x="40" y="40" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
-<circle cx="80" cy="76" r="17" fill="#9B6BB0"/>
+<defs><marker id="st10-security-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="1200" height="675" fill="#FFFFFF"/>
+<rect x="40" y="40" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<circle cx="80" cy="76" r="17" fill="#7C3AED"/>
 <text x="80" y="84" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
-<text x="110" y="85" font-size="26" fill="#2B1D2E" text-anchor="start" font-weight="700">Network</text>
-<line x1="64" y1="106" x2="373" y2="106" stroke="#9B6BB0" stroke-width="2"/>
-<circle cx="72" cy="137" r="5" fill="#9B6BB0"/>
-<text x="88" y="144" font-size="22" fill="#2B1D2E" text-anchor="start">Cloudflare Tunnel, HTTPS</text>
-<circle cx="72" cy="179" r="5" fill="#9B6BB0"/>
-<text x="88" y="186" font-size="22" fill="#2B1D2E" text-anchor="start">Outbound only, no open ports</text>
-<circle cx="72" cy="221" r="5" fill="#9B6BB0"/>
-<text x="88" y="228" font-size="22" fill="#2B1D2E" text-anchor="start">LAN: local subnet only</text>
-<circle cx="72" cy="263" r="5" fill="#9B6BB0"/>
-<text x="88" y="270" font-size="22" fill="#2B1D2E" text-anchor="start">Runs as LocalService</text>
-<rect x="421" y="40" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
-<circle cx="461" cy="76" r="17" fill="#9B6BB0"/>
+<text x="110" y="85" font-size="26" fill="#0F172A" text-anchor="start" font-weight="700">Network</text>
+<line x1="64" y1="106" x2="373" y2="106" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="72" cy="137" r="5" fill="#7C3AED"/>
+<text x="88" y="144" font-size="22" fill="#0F172A" text-anchor="start">Cloudflare Tunnel, HTTPS</text>
+<circle cx="72" cy="179" r="5" fill="#7C3AED"/>
+<text x="88" y="186" font-size="22" fill="#0F172A" text-anchor="start">Outbound only, no open ports</text>
+<circle cx="72" cy="221" r="5" fill="#7C3AED"/>
+<text x="88" y="228" font-size="22" fill="#0F172A" text-anchor="start">LAN: local subnet only</text>
+<circle cx="72" cy="263" r="5" fill="#7C3AED"/>
+<text x="88" y="270" font-size="22" fill="#0F172A" text-anchor="start">Runs as LocalService</text>
+<rect x="421" y="40" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<circle cx="461" cy="76" r="17" fill="#7C3AED"/>
 <text x="461" y="84" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
-<text x="491" y="85" font-size="26" fill="#2B1D2E" text-anchor="start" font-weight="700">HTTP hardening</text>
-<line x1="445" y1="106" x2="754" y2="106" stroke="#9B6BB0" stroke-width="2"/>
-<circle cx="453" cy="137" r="5" fill="#9B6BB0"/>
-<text x="469" y="144" font-size="22" fill="#2B1D2E" text-anchor="start">Helmet security headers</text>
-<circle cx="453" cy="179" r="5" fill="#9B6BB0"/>
-<text x="469" y="186" font-size="22" fill="#2B1D2E" text-anchor="start">CORS, Socket.IO allow-list</text>
-<circle cx="453" cy="221" r="5" fill="#9B6BB0"/>
-<text x="469" y="228" font-size="22" fill="#2B1D2E" text-anchor="start">Login, AI, OAuth limits</text>
-<circle cx="453" cy="263" r="5" fill="#9B6BB0"/>
-<text x="469" y="270" font-size="22" fill="#2B1D2E" text-anchor="start">SSRF guard on previews</text>
-<rect x="802" y="40" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
-<circle cx="842" cy="76" r="17" fill="#9B6BB0"/>
+<text x="491" y="85" font-size="26" fill="#0F172A" text-anchor="start" font-weight="700">HTTP hardening</text>
+<line x1="445" y1="106" x2="754" y2="106" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="453" cy="137" r="5" fill="#7C3AED"/>
+<text x="469" y="144" font-size="22" fill="#0F172A" text-anchor="start">Helmet security headers</text>
+<circle cx="453" cy="179" r="5" fill="#7C3AED"/>
+<text x="469" y="186" font-size="22" fill="#0F172A" text-anchor="start">CORS, Socket.IO allow-list</text>
+<circle cx="453" cy="221" r="5" fill="#7C3AED"/>
+<text x="469" y="228" font-size="22" fill="#0F172A" text-anchor="start">Login, AI, OAuth limits</text>
+<circle cx="453" cy="263" r="5" fill="#7C3AED"/>
+<text x="469" y="270" font-size="22" fill="#0F172A" text-anchor="start">SSRF guard on previews</text>
+<rect x="802" y="40" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<circle cx="842" cy="76" r="17" fill="#7C3AED"/>
 <text x="842" y="84" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
-<text x="872" y="85" font-size="26" fill="#2B1D2E" text-anchor="start" font-weight="700">Authentication</text>
-<line x1="826" y1="106" x2="1135" y2="106" stroke="#9B6BB0" stroke-width="2"/>
-<circle cx="834" cy="137" r="5" fill="#9B6BB0"/>
-<text x="850" y="144" font-size="22" fill="#2B1D2E" text-anchor="start">JWT 15 min + refresh</text>
-<circle cx="834" cy="179" r="5" fill="#9B6BB0"/>
-<text x="850" y="186" font-size="22" fill="#2B1D2E" text-anchor="start">Refresh tokens rotated</text>
-<circle cx="834" cy="221" r="5" fill="#9B6BB0"/>
-<text x="850" y="228" font-size="22" fill="#2B1D2E" text-anchor="start">Stored as SHA-256 hash</text>
-<circle cx="834" cy="263" r="5" fill="#9B6BB0"/>
-<text x="850" y="270" font-size="22" fill="#2B1D2E" text-anchor="start">bcrypt cost 12</text>
-<rect x="802" y="335" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
-<circle cx="842" cy="371" r="17" fill="#9B6BB0"/>
+<text x="872" y="85" font-size="26" fill="#0F172A" text-anchor="start" font-weight="700">Authentication</text>
+<line x1="826" y1="106" x2="1135" y2="106" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="834" cy="137" r="5" fill="#7C3AED"/>
+<text x="850" y="144" font-size="22" fill="#0F172A" text-anchor="start">JWT 15 min + refresh</text>
+<circle cx="834" cy="179" r="5" fill="#7C3AED"/>
+<text x="850" y="186" font-size="22" fill="#0F172A" text-anchor="start">Refresh tokens rotated</text>
+<circle cx="834" cy="221" r="5" fill="#7C3AED"/>
+<text x="850" y="228" font-size="22" fill="#0F172A" text-anchor="start">Stored as SHA-256 hash</text>
+<circle cx="834" cy="263" r="5" fill="#7C3AED"/>
+<text x="850" y="270" font-size="22" fill="#0F172A" text-anchor="start">bcrypt cost 12</text>
+<rect x="802" y="335" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<circle cx="842" cy="371" r="17" fill="#7C3AED"/>
 <text x="842" y="379" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700">4</text>
-<text x="872" y="380" font-size="26" fill="#2B1D2E" text-anchor="start" font-weight="700">Authorization</text>
-<line x1="826" y1="401" x2="1135" y2="401" stroke="#9B6BB0" stroke-width="2"/>
-<circle cx="834" cy="432" r="5" fill="#9B6BB0"/>
-<text x="850" y="439" font-size="22" fill="#2B1D2E" text-anchor="start">Checked on every request</text>
-<circle cx="834" cy="474" r="5" fill="#9B6BB0"/>
-<text x="850" y="481" font-size="22" fill="#2B1D2E" text-anchor="start">Disabled: cut off at once</text>
-<circle cx="834" cy="516" r="5" fill="#9B6BB0"/>
-<text x="850" y="523" font-size="22" fill="#2B1D2E" text-anchor="start">Per-account permissions</text>
-<circle cx="834" cy="558" r="5" fill="#9B6BB0"/>
-<text x="850" y="565" font-size="22" fill="#2B1D2E" text-anchor="start">Owner and member checks</text>
-<rect x="421" y="335" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
-<circle cx="461" cy="371" r="17" fill="#9B6BB0"/>
+<text x="872" y="380" font-size="26" fill="#0F172A" text-anchor="start" font-weight="700">Authorization</text>
+<line x1="826" y1="401" x2="1135" y2="401" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="834" cy="432" r="5" fill="#7C3AED"/>
+<text x="850" y="439" font-size="22" fill="#0F172A" text-anchor="start">Checked on every request</text>
+<circle cx="834" cy="474" r="5" fill="#7C3AED"/>
+<text x="850" y="481" font-size="22" fill="#0F172A" text-anchor="start">Disabled: cut off at once</text>
+<circle cx="834" cy="516" r="5" fill="#7C3AED"/>
+<text x="850" y="523" font-size="22" fill="#0F172A" text-anchor="start">Per-account permissions</text>
+<circle cx="834" cy="558" r="5" fill="#7C3AED"/>
+<text x="850" y="565" font-size="22" fill="#0F172A" text-anchor="start">Owner and member checks</text>
+<rect x="421" y="335" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<circle cx="461" cy="371" r="17" fill="#7C3AED"/>
 <text x="461" y="379" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700">5</text>
-<text x="491" y="380" font-size="26" fill="#2B1D2E" text-anchor="start" font-weight="700">Input and files</text>
-<line x1="445" y1="401" x2="754" y2="401" stroke="#9B6BB0" stroke-width="2"/>
-<circle cx="453" cy="432" r="5" fill="#9B6BB0"/>
-<text x="469" y="439" font-size="22" fill="#2B1D2E" text-anchor="start">Parameterized SQL only</text>
-<circle cx="453" cy="474" r="5" fill="#9B6BB0"/>
-<text x="469" y="481" font-size="22" fill="#2B1D2E" text-anchor="start">Path traversal blocked</text>
-<circle cx="453" cy="516" r="5" fill="#9B6BB0"/>
-<text x="469" y="523" font-size="22" fill="#2B1D2E" text-anchor="start">Signed, expiring file URLs</text>
-<circle cx="453" cy="558" r="5" fill="#9B6BB0"/>
-<text x="469" y="565" font-size="22" fill="#2B1D2E" text-anchor="start">Risky types downloaded</text>
-<rect x="40" y="335" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
-<circle cx="80" cy="371" r="17" fill="#9B6BB0"/>
+<text x="491" y="380" font-size="26" fill="#0F172A" text-anchor="start" font-weight="700">Input and files</text>
+<line x1="445" y1="401" x2="754" y2="401" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="453" cy="432" r="5" fill="#7C3AED"/>
+<text x="469" y="439" font-size="22" fill="#0F172A" text-anchor="start">Parameterized SQL only</text>
+<circle cx="453" cy="474" r="5" fill="#7C3AED"/>
+<text x="469" y="481" font-size="22" fill="#0F172A" text-anchor="start">Path traversal blocked</text>
+<circle cx="453" cy="516" r="5" fill="#7C3AED"/>
+<text x="469" y="523" font-size="22" fill="#0F172A" text-anchor="start">Signed, expiring file URLs</text>
+<circle cx="453" cy="558" r="5" fill="#7C3AED"/>
+<text x="469" y="565" font-size="22" fill="#0F172A" text-anchor="start">Risky types downloaded</text>
+<rect x="40" y="335" width="357" height="255" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<circle cx="80" cy="371" r="17" fill="#7C3AED"/>
 <text x="80" y="379" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700">6</text>
-<text x="110" y="380" font-size="26" fill="#2B1D2E" text-anchor="start" font-weight="700">Data and recovery</text>
-<line x1="64" y1="401" x2="373" y2="401" stroke="#9B6BB0" stroke-width="2"/>
-<circle cx="72" cy="432" r="5" fill="#9B6BB0"/>
-<text x="88" y="439" font-size="22" fill="#2B1D2E" text-anchor="start">Secrets in .env under ACL</text>
-<circle cx="72" cy="474" r="5" fill="#9B6BB0"/>
-<text x="88" y="481" font-size="22" fill="#2B1D2E" text-anchor="start">Daily backup, keep 14</text>
-<circle cx="72" cy="516" r="5" fill="#9B6BB0"/>
-<text x="88" y="523" font-size="22" fill="#2B1D2E" text-anchor="start">Offsite, SHA-256 verified</text>
-<circle cx="72" cy="558" r="5" fill="#9B6BB0"/>
-<text x="88" y="565" font-size="22" fill="#2B1D2E" text-anchor="start">Backup before migration</text>
-<line x1="397" y1="167" x2="421" y2="167" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-security-arrow)"/>
-<line x1="778" y1="167" x2="802" y2="167" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-security-arrow)"/>
-<line x1="980" y1="295" x2="980" y2="335" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-security-arrow)"/>
-<line x1="802" y1="462" x2="778" y2="462" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-security-arrow)"/>
-<line x1="421" y1="462" x2="397" y2="462" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-security-arrow)"/>
-<text x="600" y="637" font-size="22" fill="#5A4250" text-anchor="middle">Six layers of defense, from the network edge to the data</text>
+<text x="110" y="380" font-size="26" fill="#0F172A" text-anchor="start" font-weight="700">Data and recovery</text>
+<line x1="64" y1="401" x2="373" y2="401" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="72" cy="432" r="5" fill="#7C3AED"/>
+<text x="88" y="439" font-size="22" fill="#0F172A" text-anchor="start">Secrets in .env under ACL</text>
+<circle cx="72" cy="474" r="5" fill="#7C3AED"/>
+<text x="88" y="481" font-size="22" fill="#0F172A" text-anchor="start">Daily backup, keep 14</text>
+<circle cx="72" cy="516" r="5" fill="#7C3AED"/>
+<text x="88" y="523" font-size="22" fill="#0F172A" text-anchor="start">Offsite, SHA-256 verified</text>
+<circle cx="72" cy="558" r="5" fill="#7C3AED"/>
+<text x="88" y="565" font-size="22" fill="#0F172A" text-anchor="start">Backup before migration</text>
+<line x1="397" y1="167" x2="421" y2="167" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-security-arrow)"/>
+<line x1="778" y1="167" x2="802" y2="167" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-security-arrow)"/>
+<line x1="980" y1="295" x2="980" y2="335" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-security-arrow)"/>
+<line x1="802" y1="462" x2="778" y2="462" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-security-arrow)"/>
+<line x1="421" y1="462" x2="397" y2="462" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-security-arrow)"/>
+<text x="600" y="637" font-size="22" fill="#475569" text-anchor="middle">Six layers of defense, from the network edge to the data</text>
 </svg>
