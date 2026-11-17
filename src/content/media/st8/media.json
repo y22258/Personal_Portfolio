@@ -11,6 +11,66 @@
         "zh": "資料流圖：機上飛控、機載電腦與兩台相機，經 wfb-ng 5 GHz 無線電連到地面接收機，再以 UDP 送到地面站顯示影像與遙測。",
         "en": "Data flow diagram: the flight controller, companion computer and two cameras connect over a wfb-ng 5 GHz radio link to a ground receiver, which forwards video and telemetry to the ground station over UDP."
       }
+    },
+    {
+      "file": "aircraft",
+      "kind": "photo",
+      "caption": {
+        "zh": "Alpha 四旋翼實機（Raspberry Pi 4＋Pixhawk）",
+        "en": "The Alpha quadcopter (Raspberry Pi 4 + Pixhawk)"
+      },
+      "alt": {
+        "zh": "放在桌上的黑色四旋翼無人機，機身側邊立著一支無線電天線，下方為起落架。",
+        "en": "A black quadcopter on a desk, with a radio antenna standing at the side of the frame and landing gear underneath."
+      }
+    },
+    {
+      "file": "gcs-operate",
+      "kind": "photo",
+      "caption": {
+        "zh": "地面站操作畫面：即時影像與飛行儀表",
+        "en": "Ground station operate view: live video with flight instruments"
+      },
+      "alt": {
+        "zh": "地面站操作模式：即時影像上疊加姿態儀、地速與高度刻度，下方為解鎖、起飛、懸停、降落、返航與緊急斷電按鈕。",
+        "en": "Operate mode: the live video carries an attitude indicator and speed and altitude tapes, with arm, takeoff, hold, land, return and kill buttons below."
+      }
+    },
+    {
+      "file": "gcs-split",
+      "kind": "photo",
+      "caption": {
+        "zh": "地面站分割畫面：影像、地圖與鏈路狀態",
+        "en": "Split view: video, map and link status"
+      },
+      "alt": {
+        "zh": "分割畫面：左側為 D455 即時影像，右側為衛星地圖，右上角顯示 MAVLink 鏈路狀態、影像傳輸延遲與遺失率。",
+        "en": "Split view with the live D455 video on the left and a satellite map on the right; the top right shows MAVLink link status, video latency and loss."
+      }
+    },
+    {
+      "file": "gcs-map",
+      "kind": "photo",
+      "caption": {
+        "zh": "地面站地圖模式與子母畫面影像",
+        "en": "Map view with picture-in-picture video"
+      },
+      "alt": {
+        "zh": "地圖模式：衛星地圖為主畫面，右側為即時影像、操控來源與資料鏈路狀態，下方為高度、地速、航向與飛行時間。",
+        "en": "Map view: a satellite map fills the screen, with live video, control source and data link status on the right and altitude, speed, heading and flight time below."
+      }
+    },
+    {
+      "file": "gcs-sitl",
+      "kind": "photo",
+      "caption": {
+        "zh": "PX4 SITL 模擬：地圖顯示周邊航空器",
+        "en": "PX4 SITL simulation: nearby aircraft shown on the map"
+      },
+      "alt": {
+        "zh": "模擬環境畫面：衛星地圖上顯示三架模擬的周邊航空器與其編號，左下為經緯度，右側影像區顯示無影像訊號。",
+        "en": "Simulation screen: three simulated nearby aircraft with their IDs on a satellite map, coordinates at the lower left and no video signal on the right."
+      }
     }
   ]
 }
