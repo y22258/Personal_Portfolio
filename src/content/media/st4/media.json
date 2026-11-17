@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "file": "prototypes",
+      "kind": "photo",
+      "caption": {
+        "zh": "BAMS 第 1 至 3 代 eVTOL 原型機",
+        "en": "BAMS eVTOL prototypes, generations 1 to 3"
+      },
+      "alt": {
+        "zh": "展示間內的三架 eVTOL 原型機：左側貨架上下各一架，右側一架銀色機體放在展示台上。",
+        "en": "Three eVTOL prototypes in a showroom: two on the upper and lower levels of a rack on the left, and a silver airframe on a display stand on the right."
+      }
+    }
+  ]
+}
