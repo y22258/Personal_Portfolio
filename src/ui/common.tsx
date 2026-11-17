@@ -27,6 +27,24 @@ export function Todo({ v, label }: { v: string | undefined; label: string }) {
   return has(v) ? <>{v}</> : <span className="todo">{T('【待補：' + label + '】', '[To do: ' + label + ']')}</span>
 }
 
+/** One line per bullet: text with several lines becomes a list, a single line stays a paragraph. */
+export function Bullets({ v, label, className }: { v: string | undefined; label: string; className?: string }) {
+  const items = (v ?? '').split('\n').map((x) => x.trim()).filter(Boolean)
+  if (items.length < 2)
+    return (
+      <p className={className}>
+        <Todo v={v} label={label} />
+      </p>
+    )
+  return (
+    <ul className={'bullets' + (className ? ' ' + className : '')}>
+      {items.map((x, i) => (
+        <li key={i}>{x}</li>
+      ))}
+    </ul>
+  )
+}
+
 function LinkOr({ v, label, text }: { v: string; label: string; text?: string }) {
   return has(v) ? (
     <a href={v} target="_blank" rel="noopener">

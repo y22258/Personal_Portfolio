@@ -285,7 +285,7 @@ function draw(cv: HTMLCanvasElement, s: HoverSim) {
   c.fillRect(-20, -20, 40, 12)
   c.restore()
   c.fillStyle = '#2B1D2E'
-  c.font = '14px DotGothic16, "Noto Sans TC", sans-serif'
+  c.font = '14px "Noto Sans TC", sans-serif'
   c.textAlign = 'left'
   c.fillText(T('姿態 ', 'attitude ') + s.th.toFixed(1) + '°', 10, 22)
   if (s.tune) {
@@ -331,7 +331,7 @@ function draw(cv: HTMLCanvasElement, s: HoverSim) {
   })
   c.stroke()
   c.fillStyle = '#C9B8A6'
-  c.font = '12px DotGothic16, "Noto Sans TC", sans-serif'
+  c.font = '12px "Noto Sans TC", sans-serif'
   c.fillText(T('姿態誤差（最近 6 秒）', 'attitude error (last 6 s)'), X0 + 10, 18)
   c.fillText('+10°', X0 + 10, mid - 10 * sc - 4)
   c.fillText('−10°', X0 + 10, mid + 10 * sc + 14)

@@ -66,7 +66,13 @@ export function CatalogBody({ onOpen, onGoto }: Props) {
                             {inWorld ? (
                               <button type="button" onClick={() => onOpen!(t.id, j)}>
                                 <span className="dot" style={{ background: spineColor(b) }} />
-                                {b.title || untitled()}
+                                <span>
+                                  {b.title || untitled()}
+                                  <small>
+                                    {b.org}
+                                    {b.when && T('・', ' · ') + b.when}
+                                  </small>
+                                </span>
                               </button>
                             ) : (
                               <a href={worldLink(`shop=${t.id}&i=${j}`)}>

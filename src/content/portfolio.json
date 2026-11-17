@@ -116,8 +116,8 @@
       "chapterId": "ch1",
       "did": { "zh": "雲嘉之夜總召", "en": "Lead Organizer of Yun-Chia Night" },
       "didDetail": {
-        "zh": "擔任臺大雲嘉會活動長，統籌由會員組成的大型表演成果發表「雲嘉之夜」，並兼任男舞 Locking 的負責人。",
-        "en": "As activities lead of the NTU Yunlin-Chiayi Alumni Association, I led Yun-Chia Night, a large showcase performed by our members, and also ran the men's Locking dance number."
+        "zh": "統籌由會員組成的大型表演成果發表「雲嘉之夜」\n兼任男舞 Locking 負責人",
+        "en": "Led Yun-Chia Night, a large showcase performed by association members\nRan the men's Locking dance number"
       },
       "domains": [],
       "draft": true,
@@ -135,8 +135,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "活動長、雲嘉之夜總召", "en": "Activities lead, Yun-Chia Night lead organizer" },
       "story": {
-        "zh": "大二時擔任臺大雲嘉會的活動長，負責一年一度的雲嘉之夜。",
-        "en": "In my second year I was activities lead of the NTU Yunlin-Chiayi Alumni Association, in charge of the annual Yun-Chia Night."
+        "zh": "大二時擔任臺大雲嘉會活動長\n負責一年一度的雲嘉之夜",
+        "en": "Activities lead of the NTU Yunlin-Chiayi Alumni Association in my second year\nIn charge of the annual Yun-Chia Night"
       },
       "themeId": "th6",
       "title": { "zh": "雲嘉之夜", "en": "Yun-Chia Night" },
@@ -146,8 +146,8 @@
       "chapterId": "ch1",
       "did": { "zh": "制服日與機械週總召", "en": "Uniform Day & ME Week Lead" },
       "didDetail": {
-        "zh": "於機械系系學會活動部擔任機械系制服日與機械週的總召，並在大二上學期籌辦兩場系上活動。",
-        "en": "In the activities team of the ME student association, I led the department's Uniform Day and ME Week, and organized two smaller department events in the fall of my second year."
+        "zh": "擔任機械系制服日總召\n擔任機械週總召\n大二上學期籌辦兩場系上活動",
+        "en": "Led the department's Uniform Day\nLed ME Week\nOrganized two smaller department events in the fall of my second year"
       },
       "domains": [],
       "draft": true,
@@ -165,8 +165,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "活動部、活動總召", "en": "Activities team, event lead" },
       "story": {
-        "zh": "大二時加入系學會活動部，負責系上的大型活動。",
-        "en": "In my second year I joined the student association's activities team and led the department's major events."
+        "zh": "大二時加入機械系系學會活動部\n負責系上的大型活動",
+        "en": "Joined the ME student association's activities team in my second year\nLed the department's major events"
       },
       "themeId": "th6",
       "title": { "zh": "機械系系學會", "en": "ME Student Association" },
@@ -176,8 +176,8 @@
       "chapterId": "ch1",
       "did": { "zh": "110 公尺跨欄", "en": "110 m Hurdles" },
       "didDetail": {
-        "zh": "擔任 110 公尺跨欄選手，於 2022 年大專盃田徑公開賽獲得第 7 名，並於 2022 年全大運獲得乙組第 6 名。",
-        "en": "Competed in the 110 m hurdles, placing 7th at the 2022 intercollegiate open championships and 6th in Division B at the 2022 National Intercollegiate Athletic Games."
+        "zh": "110 公尺跨欄選手\n2022 大專盃田徑公開賽第 7 名\n2022 全大運乙組第 6 名",
+        "en": "110 m hurdler\n7th at the 2022 intercollegiate open championships\n6th in Division B at the 2022 National Intercollegiate Athletic Games"
       },
       "domains": [],
       "draft": true,
@@ -195,8 +195,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "110 公尺跨欄選手", "en": "110 m hurdler" },
       "story": {
-        "zh": "大四加入臺大田徑校隊，以 110 公尺跨欄參加大專賽事。",
-        "en": "In my final year I joined the NTU varsity track team and raced the 110 m hurdles at intercollegiate meets."
+        "zh": "大四加入臺大田徑校隊\n以 110 公尺跨欄參加大專賽事",
+        "en": "Joined the NTU varsity track team in my final year\nRaced the 110 m hurdles at intercollegiate meets"
       },
       "themeId": "th6",
       "title": { "zh": "臺大田徑校隊", "en": "NTU Track Team" },
@@ -206,8 +206,8 @@
       "chapterId": "ch1",
       "did": { "zh": "光達底座、CAN 訊號與實車測試", "en": "LiDAR Mount, CAN Signals & Road Tests" },
       "didDetail": {
-        "zh": "設計並製作 3D 光達的底座，以 Inventor 出圖；協助拆解 CAN bus 訊號；參與實車戶外繞行實驗。實驗車採用捷能動力（ZEPT）的電動馬達，並由我負責與廠商溝通馬達問題。",
-        "en": "Designed and built the 3D LiDAR mount, with drawings in Inventor; helped decode CAN bus signals; took part in outdoor test drives of the real vehicle. The car used ZEPT electric motors, and I handled motor issues with the supplier."
+        "zh": "設計並製作 3D 光達底座，以 Inventor 出圖\n協助拆解 CAN bus 訊號\n參與實車戶外繞行實驗\n實驗車採用捷能動力（ZEPT）的電動馬達，由我負責與廠商溝通馬達問題",
+        "en": "Designed and built the 3D LiDAR mount, with drawings in Inventor\nHelped decode CAN bus signals\nTook part in outdoor test drives of the real vehicle\nThe car used ZEPT electric motors; I handled motor issues with the supplier"
       },
       "domains": ["ctrl", "sys"],
       "id": "st1",
@@ -224,8 +224,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "研究助理", "en": "Research assistant" },
       "story": {
-        "zh": "大四下學期於實驗室擔任研究助理，協助研究生進行自駕電動車實驗，工作涵蓋機構、通訊與控制。",
-        "en": "In the spring of my final year I worked as a lab research assistant, supporting graduate students' self-driving EV experiments across mechanics, communication and control."
+        "zh": "大四下學期於實驗室擔任研究助理\n協助研究生進行自駕電動車實驗\n工作涵蓋機構、通訊與控制",
+        "en": "Lab research assistant in the spring of my final year\nSupported graduate students' self-driving EV experiments\nWork spanned mechanics, communication and control"
       },
       "themeId": "th1",
       "title": { "zh": "XV 自駕電動車", "en": "XV Self-Driving EV" },
@@ -235,8 +235,8 @@
       "chapterId": "ch1",
       "did": { "zh": "散熱水箱支架與馬達改裝", "en": "Radiator Bracket & Motor Retrofit" },
       "didDetail": {
-        "zh": "設計電動機車的散熱水箱支架，出圖並聯絡製造商；參與電動汽車的馬達改裝，以及馬達散熱的優化。",
-        "en": "Designed the radiator bracket for an electric scooter, produced the drawings and coordinated with the manufacturer; worked on an electric car's motor retrofit and on improving motor cooling."
+        "zh": "設計電動機車的散熱水箱支架，出圖並聯絡製造商\n參與電動汽車的馬達改裝\n優化馬達散熱",
+        "en": "Designed an electric scooter's radiator bracket, produced the drawings and coordinated with the manufacturer\nWorked on an electric car's motor retrofit\nImproved motor cooling"
       },
       "domains": ["sys"],
       "id": "st7",
@@ -253,8 +253,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "機構實習生", "en": "Mechanical engineering intern" },
       "story": {
-        "zh": "大四下學期於捷能動力擔任機構實習生，是我的第一份業界經驗，負責電動車零件的機構設計，並與製造商對接。",
-        "en": "In the spring of my final year I joined ZEPT as a mechanical engineering intern, my first industry role, designing EV components and coordinating with manufacturers."
+        "zh": "大四下學期於捷能動力擔任機構實習生，是我的第一份業界經驗\n負責電動車零件的機構設計\n與製造商對接",
+        "en": "Mechanical engineering intern at ZEPT in the spring of my final year, my first industry role\nDesigned EV components\nCoordinated with manufacturers"
       },
       "themeId": "th1",
       "title": { "zh": "電動車散熱與馬達改裝", "en": "EV Cooling & Motor Retrofit" },
@@ -264,8 +264,8 @@
       "chapterId": "ch2",
       "did": { "zh": "執行管理與通訊管理", "en": "Execution & Communication Management" },
       "didDetail": {
-        "zh": "拆解 Execution Management（EM）的原始碼並依公司需求客製化設計；以 vsomeip 與 Cyclone DDS 為基礎，建立 Communication Management（COM）wrapper。CI/CD 依 V 模型建立驗證流程。同時帶領 2 位實習生，並擔任與國立臺北大學產學合作的主要 mentor，帶領並審核 AUTOSAR AP Cython wrapper 的開發成果。",
-        "en": "Analyzed the Execution Management (EM) source code and customized its design to the company's requirements; built a Communication Management (COM) wrapper on top of vsomeip and Cyclone DDS. The CI/CD verification flow was built along the V-model. During this period I also mentored two interns and was the lead mentor for an industry-academia project with National Taipei University, guiding and reviewing the development of a Cython wrapper for AUTOSAR AP."
+        "zh": "拆解 Execution Management（EM）原始碼，依公司需求客製化設計\n以 vsomeip 與 Cyclone DDS 為基礎，建立 Communication Management（COM）wrapper\n依 V 模型建立 CI/CD 驗證流程\n帶領 2 位實習生\n擔任與國立臺北大學產學合作的主要 mentor，帶領並審核 AUTOSAR AP Cython wrapper 的開發",
+        "en": "Analyzed the Execution Management (EM) source code and customized its design to the company's requirements\nBuilt a Communication Management (COM) wrapper on top of vsomeip and Cyclone DDS\nBuilt the CI/CD verification flow along the V-model\nMentored two interns\nLead mentor for an industry-academia project with National Taipei University, guiding and reviewing a Cython wrapper for AUTOSAR AP"
       },
       "domains": ["sw", "sys"],
       "id": "st2",
@@ -282,8 +282,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "軟體工程師", "en": "Software Engineer" },
       "story": {
-        "zh": "大四下學期以實習生身分加入鴻華先進，6 月畢業後轉為正職軟體工程師，是我從機械領域轉入軟體的第一份工作。",
-        "en": "I joined Foxtron as an intern in the spring of my final year and became a full-time software engineer after graduating in June. It was my first role after moving from mechanical engineering into software."
+        "zh": "大四下學期以實習生身分加入鴻華先進\n6 月畢業後轉為正職軟體工程師\n從機械領域轉入軟體的第一份工作",
+        "en": "Joined Foxtron as an intern in the spring of my final year\nBecame a full-time software engineer after graduating in June\nMy first role after moving from mechanical engineering into software"
       },
       "themeId": "th2",
       "title": { "zh": "AUTOSAR Adaptive 中介軟體", "en": "AUTOSAR Adaptive Middleware" },
@@ -293,8 +293,8 @@
       "chapterId": "ch2",
       "did": { "zh": "充電握手與上下電流程", "en": "Charging Handshake & Power Sequencing" },
       "didDetail": {
-        "zh": "依 GB/T 與 IEC 62196 標準實作充電樁握手流程；實作 VCU 的上下電流程。",
-        "en": "Implemented the charger handshake to the GB/T and IEC 62196 standards; implemented the VCU power-up and power-down sequence."
+        "zh": "依 GB/T 與 IEC 62196 標準實作充電樁握手流程\n實作 VCU 的上下電流程",
+        "en": "Implemented the charger handshake to the GB/T and IEC 62196 standards\nImplemented the VCU power-up and power-down sequence"
       },
       "domains": ["ctrl", "sys"],
       "id": "st3",
@@ -311,8 +311,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "軟體工程師", "en": "Software Engineer" },
       "story": {
-        "zh": "AUTOSAR AP 開發告一段落後，被分配至充電樁握手的開發，負責車端與充電樁之間的通訊流程。",
-        "en": "After the AUTOSAR AP work wrapped up, I was assigned to charger handshake development, owning the communication flow between the vehicle and the charging station."
+        "zh": "AUTOSAR AP 開發告一段落後，被分配至充電樁握手開發\n負責車端與充電樁之間的通訊流程",
+        "en": "Assigned to charger handshake development after the AUTOSAR AP work wrapped up\nOwned the communication flow between the vehicle and the charging station"
       },
       "themeId": "th2",
       "title": { "zh": "電動車充電握手與 VCU 上下電控制", "en": "EV Charging Handshake & VCU Power Sequencing" },
@@ -323,8 +323,8 @@
       "demo": "hover",
       "did": { "zh": "推力向量控制", "en": "Thrust-Vectoring Control" },
       "didDetail": {
-        "zh": "完成推力向量控制，以及結合被動升力的穩定巡航；獨立設計並製作多旋翼與 VTOL 機體，從機身結構到飛控。以 MATLAB／Simulink 建立機體模型與飛控系統，涵蓋位置、高度、結合 PID 與 MRAC 的姿態控制，以及噴嘴的推力向量控制；經模擬與 MAVLink 硬體在環驗證後，以 Embedded Coder 產生程式碼並整合進 PX4，成為新的 airframe，在 Pixhawk 6X 上執行。",
-        "en": "Delivered thrust-vectoring control and stable cruise with passive lift; independently designed and built multirotor and VTOL airframes, from structure to flight control. Built the vehicle model and flight controller in MATLAB / Simulink, covering position and altitude control, attitude control combining PID and MRAC, and nozzle thrust vectoring; after verifying them in simulation and MAVLink hardware-in-the-loop, generated code with Embedded Coder and integrated it into PX4 as a new airframe running on a Pixhawk 6X."
+        "zh": "完成推力向量控制，以及結合被動升力的穩定巡航\n獨立設計並製作多旋翼與 VTOL 機體，從機身結構到飛控\n以 MATLAB／Simulink 建立機體模型與飛控系統：位置、高度、結合 PID 與 MRAC 的姿態控制，以及噴嘴推力向量控制\n經模擬與 MAVLink 硬體在環驗證\n以 Embedded Coder 產生程式碼並整合進 PX4，成為新的 airframe，在 Pixhawk 6X 上執行",
+        "en": "Delivered thrust-vectoring control and stable cruise with passive lift\nIndependently designed and built multirotor and VTOL airframes, from structure to flight control\nBuilt the vehicle model and flight controller in MATLAB / Simulink: position, altitude, attitude control combining PID and MRAC, and nozzle thrust vectoring\nVerified in simulation and MAVLink hardware-in-the-loop\nGenerated code with Embedded Coder and integrated it into PX4 as a new airframe running on a Pixhawk 6X"
       },
       "domains": ["ctrl"],
       "id": "st4",
@@ -345,8 +345,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "飛控工程師（飛控團隊創建者）", "en": "Flight Control Engineer (founded the flight-control team)" },
       "story": {
-        "zh": "以公司第一位飛控工程師的身分加入 BAMS，從零建立飛控團隊，目前團隊共 3 人；同時擔任 SBIR 補助案的工程負責人。上方的模擬可自行操作：飛控中需要調整的就是這四個參數，可藉此體驗推力向量飛行器在風中維持穩定的難度。",
-        "en": "I joined BAMS as the company's first flight control engineer and built the flight-control team from scratch; it now has three people. I'm also the engineering lead on an SBIR grant project. You can try the simulation above: these four parameters are what a flight controller tunes, and they show how hard it is to keep a thrust-vectoring aircraft steady in the wind."
+        "zh": "以公司第一位飛控工程師身分加入 BAMS\n從零建立飛控團隊，目前共 3 人\n擔任 SBIR 補助案的工程負責人\n下方模擬可自行操作：飛控中需要調整的就是這四個參數，可體驗推力向量飛行器在風中維持穩定的難度",
+        "en": "Joined BAMS as the company's first flight control engineer\nBuilt the flight-control team from scratch; it now has three people\nEngineering lead on an SBIR grant project\nTry the simulation below: these four parameters are what a flight controller tunes, and they show how hard it is to keep a thrust-vectoring aircraft steady in the wind"
       },
       "themeId": "th3",
       "title": { "zh": "推力向量 eVTOL 飛行控制", "en": "Thrust-Vectoring eVTOL Flight Control" },
@@ -356,8 +356,8 @@
       "chapterId": "ch3",
       "did": { "zh": "多感測器融合與避障", "en": "Sensor Fusion & Obstacle Avoidance" },
       "didDetail": {
-        "zh": "融合 9 軸 IMU、氣壓計、光流、GPS，以及外部 VIO 與 vSLAM 提供的位置與速度；以 Intel RealSense D455 實作 VIO。避障先以 2D 光達實現平面避障，再進階至 3D 光達的立體避障，目前正在開發視覺避障。",
-        "en": "Fused position and velocity from a 9-axis IMU, barometer, optical flow and GPS, plus external VIO and vSLAM; implemented VIO with an Intel RealSense D455. Obstacle avoidance started as planar avoidance with a 2D LiDAR, then moved to 3D avoidance with a 3D LiDAR; vision-based avoidance is now in development."
+        "zh": "融合 9 軸 IMU、氣壓計、光流、GPS，以及外部 VIO 與 vSLAM 提供的位置與速度\n以 Intel RealSense D455 實作 VIO\n先以 2D 光達實現平面避障，再進階至 3D 光達的立體避障\n視覺避障開發中",
+        "en": "Fused position and velocity from a 9-axis IMU, barometer, optical flow and GPS, plus external VIO and vSLAM\nImplemented VIO with an Intel RealSense D455\nPlanar avoidance with a 2D LiDAR, then 3D avoidance with a 3D LiDAR\nVision-based avoidance in development"
       },
       "domains": ["ctrl", "sys"],
       "id": "st5",
@@ -377,8 +377,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "飛控工程師（帶領團隊）", "en": "Flight Control Engineer (team lead)" },
       "story": {
-        "zh": "2025 年起帶領團隊開發飛行器的定位與避障，目標是在 GPS 不可靠的環境中仍能穩定定位，並自主避開障礙物。",
-        "en": "Since 2025 I have led the team developing the aircraft's localization and obstacle avoidance, so it can hold an accurate position where GPS is unreliable and avoid obstacles on its own."
+        "zh": "2025 年起帶領團隊開發飛行器的定位與避障\n目標是在 GPS 不可靠的環境中仍能穩定定位，並自主避開障礙物",
+        "en": "Since 2025, leading the team developing the aircraft's localization and obstacle avoidance\nGoal: hold an accurate position where GPS is unreliable and avoid obstacles autonomously"
       },
       "themeId": "th3",
       "title": { "zh": "多感測器融合與自主避障", "en": "Multi-Sensor Fusion & Obstacle Avoidance" },
@@ -388,8 +388,8 @@
       "chapterId": "ch4",
       "did": { "zh": "AUTOSAR 觀念的無人機平台", "en": "An AUTOSAR-Style Drone Platform" },
       "didDetail": {
-        "zh": "研讀 AUTOSAR R25-11 規格後獨立設計：任務電腦上的中介軟體 AAM，以及即時飛控層 ACM（在 PX4 上實現 AUTOSAR Classic 觀念）。兩者透過 Cyclone DDS 通訊，並建立 HSI（Hardware-Software Interface）模組，作為與底層韌體溝通的虛擬層。平台已建立 App Store、簽章 OTA 與智慧鑰匙，目前正在整合三者的端到端流程。開發依 ISO 26262 的 V 模型，需求、架構與實作每一層都有對應的自動測試。已在 Raspberry Pi 5 與 Pixhawk 上完成實機飛行。",
-        "en": "Designed on my own from the AUTOSAR R25-11 specification: AAM, middleware on the mission computer, and ACM, a real-time flight-control layer that brings AUTOSAR Classic concepts to PX4. The two communicate over Cyclone DDS, and an HSI (Hardware-Software Interface) module acts as a virtual layer to the underlying firmware. The app store, signed OTA and smart key are built, and I'm now integrating them end to end. Development follows the ISO 26262 V-model, with automated tests at every level: requirements, architecture and implementation. Flown on real hardware with a Raspberry Pi 5 and a Pixhawk."
+        "zh": "AAM：任務電腦上的中介軟體\nACM：即時飛控層，在 PX4 上實現 AUTOSAR Classic 觀念\n兩者透過 Cyclone DDS 通訊；HSI（Hardware-Software Interface）模組作為與底層韌體溝通的虛擬層\n已建立 App Store、簽章 OTA 與智慧鑰匙，正在整合三者的端到端流程\n依 ISO 26262 的 V 模型開發，需求、架構與實作每一層都有對應的自動測試\n已在 Raspberry Pi 5 與 Pixhawk 上完成實機飛行",
+        "en": "AAM: middleware on the mission computer\nACM: a real-time flight-control layer that brings AUTOSAR Classic concepts to PX4\nThe two talk over Cyclone DDS; an HSI (Hardware-Software Interface) module is a virtual layer to the underlying firmware\nApp store, signed OTA and smart key are built; integrating them end to end now\nDeveloped along the ISO 26262 V-model, with automated tests at the requirements, architecture and implementation levels\nFlown on real hardware with a Raspberry Pi 5 and a Pixhawk"
       },
       "domains": ["sw", "sys"],
       "id": "st6",
@@ -406,8 +406,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "獨立開發者", "en": "Sole architect and developer" },
       "story": {
-        "zh": "AUTOSAR 的平台軟體未公開，因此直接研讀 AUTOSAR R25-11 規格，獨立設計並開發這套平台，目前已完成實機飛行驗證。",
-        "en": "AUTOSAR platform software isn't publicly available, so I worked directly from the AUTOSAR R25-11 specification to design and build this platform on my own. It has already flown on real hardware."
+        "zh": "AUTOSAR 的平台軟體未公開，因此直接研讀 AUTOSAR R25-11 規格\n獨立設計並開發這套平台\n已完成實機飛行驗證",
+        "en": "AUTOSAR platform software isn't publicly available, so I worked directly from the AUTOSAR R25-11 specification\nDesigned and built this platform on my own\nAlready flown on real hardware"
       },
       "themeId": "th4",
       "title": { "zh": "軟體定義無人機平台（AAM / ACM）", "en": "Software-Defined Drone Platform (AAM / ACM)" },
@@ -417,8 +417,8 @@
       "chapterId": "ch4",
       "did": { "zh": "數據鏈、地面站與機上視覺", "en": "Data Link, Ground Station & Onboard Vision" },
       "didDetail": {
-        "zh": "以 2.4 GHz／5 GHz Wi-Fi 模組搭配 wfb-ng，建立同時傳輸遙測與兩路影像的遠距數據鏈；基於 QGroundControl 客製化設計並優化地面站。機上以 Global Shutter Pi Camera 與 RealSense D455 實作標記、物件與裂縫偵測，並支援離線語音指令。跟隨模式以 OpenCV CSRT 追蹤操作員在地面站框選的目標，全程在機上運算；比較 CSRT、KCF、NanoTrack、DaSiamRPN 四種追蹤器的重新鎖定率與幀率後選定 CSRT，並加入漂移偵測、跟丟分級處理與安全距離限制。",
-        "en": "Built a long-range data link with 2.4 GHz / 5 GHz Wi-Fi modules and wfb-ng that carries telemetry and two video streams at once; customized and optimized a ground station based on QGroundControl. Onboard, a global-shutter Pi Camera and a RealSense D455 drive marker, object and crack detection, alongside offline voice commands. Follow mode tracks the target the operator selects with a bounding box in the ground station, using an OpenCV CSRT tracker computed entirely on the aircraft. I chose CSRT after comparing CSRT, KCF, NanoTrack and DaSiamRPN on re-lock rate and frame rate, and added drift detection, staged handling of target loss, and minimum-distance safety limits."
+        "zh": "以 2.4 GHz／5 GHz Wi-Fi 模組搭配 wfb-ng，建立同時傳輸遙測與兩路影像的遠距數據鏈\n基於 QGroundControl 客製化設計並優化地面站\n機上以 Global Shutter Pi Camera 與 RealSense D455 實作標記、物件與裂縫偵測，並支援離線語音指令\n跟隨模式以 OpenCV CSRT 追蹤操作員在地面站框選的目標，全程在機上運算\n比較 CSRT、KCF、NanoTrack、DaSiamRPN 的重新鎖定率與幀率後選定 CSRT\n加入漂移偵測、跟丟分級處理與安全距離限制",
+        "en": "Long-range data link carrying telemetry and two video streams at once, built with 2.4 GHz / 5 GHz Wi-Fi modules and wfb-ng\nCustomized and optimized a ground station based on QGroundControl\nOnboard marker, object and crack detection with a global-shutter Pi Camera and a RealSense D455, plus offline voice commands\nFollow mode tracks the target the operator boxes in the ground station with OpenCV CSRT, computed entirely on the aircraft\nChose CSRT after comparing CSRT, KCF, NanoTrack and DaSiamRPN on re-lock rate and frame rate\nAdded drift detection, staged handling of target loss, and minimum-distance safety limits"
       },
       "domains": ["sw", "sys"],
       "id": "st8",
@@ -435,8 +435,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "獨立開發者", "en": "Sole designer and developer" },
       "story": {
-        "zh": "這套地面站與數據鏈和 AAM／ACM 平台搭配開發，涵蓋地面端操作介面、無線傳輸，以及機上的視覺功能，所有功能都已實際試飛。",
-        "en": "The ground station and data link were developed alongside the AAM / ACM platform, covering the operator interface, the wireless link and onboard vision. Every feature has been flight-tested."
+        "zh": "與 AAM／ACM 平台搭配開發\n涵蓋地面端操作介面、無線傳輸與機上視覺功能\n所有功能都已實際試飛",
+        "en": "Developed alongside the AAM / ACM platform\nCovers the operator interface, the wireless link and onboard vision\nEvery feature has been flight-tested"
       },
       "themeId": "th4",
       "title": { "zh": "地面站與整合數據鏈", "en": "Ground Station & Integrated Data Link" },
@@ -447,8 +447,8 @@
       "demo": "hover",
       "did": { "zh": "自動調參 Dongle", "en": "Autotune Dongle" },
       "didDetail": {
-        "zh": "以 ESP32-S3 設計 Dongle，透過 USB-C 連接飛控板並以 UART 通訊；手機 App 以藍牙連線，並支援 Dongle 的 OTA 更新。調參流程分為五個步驟：懸停推力偵測、激勵與響應監控、系統辨識與建模、極點配置、動態調參與驗證。完成後依使用者設定的機體重量與軸距，產出含 Jxx、Jyy、Jzz 轉動慣量的數位分身模型。已在 PX4 上完成測試，ArduPilot 與 Betaflight 的支援開發中。",
-        "en": "Designed the dongle around an ESP32-S3; it connects to the flight controller over USB-C and communicates over UART. The phone app connects over Bluetooth and can update the dongle over the air. Tuning runs in five steps: hover-thrust detection, excitation with response monitoring, system identification and modeling, pole placement, and in-flight tuning with verification. The result includes a digital twin with the Jxx, Jyy and Jzz moments of inertia, derived from the airframe weight and wheelbase the user enters. Tested on PX4; ArduPilot and Betaflight support is in development."
+        "zh": "以 ESP32-S3 設計 Dongle，透過 USB-C 連接飛控並以 UART 通訊\n手機 App 以藍牙連線，並支援 Dongle 的 OTA 更新\n五步驟調參：懸停推力偵測 → 激勵與響應監控 → 系統辨識與建模 → 極點配置 → 動態調參與驗證\n依使用者設定的機體重量與軸距，產出含 Jxx、Jyy、Jzz 轉動慣量的數位分身模型\n已在 PX4 完成測試；ArduPilot 與 Betaflight 支援開發中",
+        "en": "Dongle designed around an ESP32-S3; connects to the flight controller over USB-C and talks UART\nPhone app connects over Bluetooth and updates the dongle over the air\nFive-step tuning: hover-thrust detection → excitation and response monitoring → system identification and modeling → pole placement → in-flight tuning and verification\nOutputs a digital twin with Jxx, Jyy and Jzz moments of inertia, from the airframe weight and wheelbase the user enters\nTested on PX4; ArduPilot and Betaflight support in development"
       },
       "domains": ["ctrl"],
       "explain": true,
@@ -466,8 +466,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "獨立開發者（硬體、韌體、演算法與 App）", "en": "Sole developer (hardware, firmware, algorithms and app)" },
       "story": {
-        "zh": "手動調整 PID 需要大量時間與經驗，因此將調參流程整理成可自動執行的裝置。上方的模擬依實際流程運作：按下「讓我的 Autotune 來」，五個步驟會依序執行。",
-        "en": "Tuning PID by hand takes a lot of time and experience, so I turned the tuning process into a device that runs it automatically. The simulation above follows the real process: press \"Let my Autotune do it\" and the five steps run in order."
+        "zh": "手動調整 PID 需要大量時間與經驗，因此將調參流程做成可自動執行的裝置\n下方模擬依實際流程運作：按下「讓我的 Autotune 來」，五個步驟會依序執行",
+        "en": "Tuning PID by hand takes a lot of time and experience, so I turned the process into a device that runs it automatically\nThe simulation below follows the real process: press \"Let my Autotune do it\" and the five steps run in order"
       },
       "themeId": "th4",
       "title": { "zh": "PID 自動調參 Dongle", "en": "PID Autotune Dongle" },
@@ -477,8 +477,8 @@
       "chapterId": "ch4",
       "did": { "zh": "營運助理與研發助理 App", "en": "Operations & R&D Assistant Apps" },
       "didDetail": {
-        "zh": "桌面版以 Electron 開發，支援 Windows 與 macOS；手機版以 React Native＋Expo 與 TypeScript 開發，目前發布 Android 版，同一套程式可打包為 Desk 版或 Lab 版。後端採 Node.js＋Express，以 Socket.IO 處理即時通訊、JWT 驗證登入；資料庫為 SQLite，以自建的 migration 管理結構變更。系統部署在公司內部的 Windows 伺服器，透過 Cloudflare Tunnel 對外連線，資料留在公司內。工程知識庫有固定模板與定期複審，下載的文件附有追蹤碼與浮水印。AI 助理可使用地端的 Ollama，也可匯入 Claude、ChatGPT 或 Gemini 的 API 金鑰使用雲端模型。",
-        "en": "The desktop app is built with Electron for Windows and macOS; the mobile app is built with React Native, Expo and TypeScript, currently released for Android, and one codebase builds either the Desk or the Lab edition. The backend runs Node.js and Express, with Socket.IO for real-time messaging and JWT for sign-in; the database is SQLite, with schema changes managed by my own migrations. It is hosted on a Windows server inside the company and reached through a Cloudflare Tunnel, so the data stays in-house. The engineering knowledge base uses fixed templates and scheduled reviews, and every downloaded document carries a tracking code and watermark. The AI assistant can run locally on Ollama, or use cloud models by importing a Claude, ChatGPT or Gemini API key."
+        "zh": "桌面版：Electron，支援 Windows 與 macOS\n手機版：React Native＋Expo 與 TypeScript，已發布 Android 版；同一套程式可打包為 Desk 版或 Lab 版\n後端：Node.js＋Express，以 Socket.IO 處理即時通訊、JWT 驗證登入\n資料庫：SQLite，以自建的 migration 管理結構變更\n部署在公司內部的 Windows 伺服器，透過 Cloudflare Tunnel 對外連線，資料留在公司內\n工程知識庫有固定模板與定期複審，下載的文件附追蹤碼與浮水印\nAI 助理可使用地端 Ollama，或匯入 Claude、ChatGPT、Gemini 的 API 金鑰使用雲端模型",
+        "en": "Desktop: Electron, for Windows and macOS\nMobile: React Native, Expo and TypeScript, released for Android; one codebase builds the Desk or Lab edition\nBackend: Node.js and Express, Socket.IO for real-time messaging, JWT sign-in\nDatabase: SQLite, with schema changes managed by my own migrations\nHosted on an in-house Windows server behind a Cloudflare Tunnel, so the data stays in the company\nEngineering knowledge base with fixed templates and scheduled reviews; downloads carry a tracking code and watermark\nAI assistant runs locally on Ollama, or on cloud models via an imported Claude, ChatGPT or Gemini API key"
       },
       "domains": ["sw"],
       "id": "st10",
@@ -495,8 +495,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "獨立開發者與維運者", "en": "Sole developer and maintainer" },
       "story": {
-        "zh": "BAMS 是新創公司，沒有自己的管理與營運系統，先後導入 Slack 與 Monday.com，但使用率與便利性都不理想。因此我結合在鴻華先進的大型企業經驗與自己偏好的專案管理方式，開發營運助理 BAMS Desk 與研發助理 BAMS Lab；目前有 10 人使用，並持續優化中。",
-        "en": "BAMS is a startup without its own management and operations system. We tried Slack and Monday.com, but adoption and convenience fell short. So I combined what I learned at a large company, Foxtron, with the way I like to run projects, and built two apps: BAMS Desk for operations and BAMS Lab for R&D. Ten people use them today, and I keep improving them."
+        "zh": "BAMS 是新創公司，沒有自己的管理與營運系統\n先後導入 Slack 與 Monday.com，但使用率與便利性都不理想\n結合在鴻華先進的大型企業經驗與自己偏好的專案管理方式，開發營運助理 BAMS Desk 與研發助理 BAMS Lab\n目前 10 人使用，持續優化中",
+        "en": "BAMS is a startup without its own management and operations system\nWe tried Slack and Monday.com, but adoption and convenience fell short\nCombining my large-company experience at Foxtron with how I like to run projects, I built BAMS Desk for operations and BAMS Lab for R&D\nTen people use them today, and I keep improving them"
       },
       "themeId": "th5",
       "title": { "zh": "企業溝通與研發協作平台", "en": "Company Communication & R&D Collaboration Platform" },
