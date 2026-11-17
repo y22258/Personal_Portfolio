@@ -1,0 +1,88 @@
+{
+  "items": [
+    {
+      "file": "architecture",
+      "kind": "diagram",
+      "caption": {
+        "zh": "自架協作平台架構",
+        "en": "Self-hosted collaboration platform architecture"
+      },
+      "alt": {
+        "zh": "架構圖：桌面版與手機版經 Cloudflare Tunnel 連到自架的 Node.js 伺服器，資料存於 SQLite 與檔案並每日備份。",
+        "en": "Diagram: BAMS Desk, BAMS Lab and the mobile app reach a self-hosted Node.js server through Cloudflare Tunnel. Data stays in SQLite and local files with daily backups; Claude and FCM are the only external services."
+      }
+    },
+    {
+      "file": "security",
+      "kind": "diagram",
+      "caption": {
+        "zh": "後端資安防護：由外到內的六層防禦",
+        "en": "Backend security: six layers of defense in depth"
+      },
+      "alt": {
+        "zh": "資安圖：網路層、HTTP 防護、身分驗證、權限控管、輸入與檔案、資料與復原六層，各列出主要防護措施。",
+        "en": "Diagram: six security layers (network, HTTP hardening, authentication, authorization, input and files, data and recovery), each listing its main safeguards."
+      }
+    },
+    {
+      "file": "modules",
+      "kind": "diagram",
+      "caption": {
+        "zh": "平台功能模組",
+        "en": "Platform feature modules"
+      },
+      "alt": {
+        "zh": "模組圖：BAMS Desk 的營運功能、BAMS Lab 的研發功能與兩者共用的模組，都由同一個後端與資料庫提供。",
+        "en": "Diagram: operations features in BAMS Desk, R&D features in BAMS Lab and the modules both share, all served by one backend and database."
+      }
+    },
+    {
+      "file": "desk-dashboard",
+      "kind": "photo",
+      "caption": {
+        "zh": "BAMS Desk 今日總覽（示範資料）",
+        "en": "BAMS Desk dashboard (demo data)"
+      },
+      "alt": {
+        "zh": "BAMS Desk 今日總覽，依逾期、緊急與重要程度列出待辦任務，右側為快捷操作與專案進度。",
+        "en": "BAMS Desk dashboard listing tasks by overdue, urgent and important, with quick actions and project progress on the right."
+      }
+    },
+    {
+      "file": "lab-knowledge",
+      "kind": "photo",
+      "caption": {
+        "zh": "BAMS Lab 技術知識庫（示範資料）",
+        "en": "BAMS Lab technical knowledge base (demo data)"
+      },
+      "alt": {
+        "zh": "技術知識庫書架，文件依研發專案分架，書脊顏色代表文件類型，書頂色帶代表結案狀態。",
+        "en": "Knowledge base bookshelf grouped by R&D project; spine color shows the document type and the top band shows the outcome."
+      }
+    },
+    {
+      "file": "kb-ai-prompt",
+      "kind": "diagram",
+      "caption": {
+        "zh": "BAMS Lab 知識庫的 AI 文件歸檔流程",
+        "en": "AI-assisted document filing in the BAMS Lab knowledge base"
+      },
+      "alt": {
+        "zh": "流程圖：依文件模板產生 Prompt，連同筆記貼給 AI；回覆的 JSON 經容錯解析成為草稿，由人確認後歸檔。",
+        "en": "Diagram: a prompt generated from the document template goes to an AI chat with the user's notes; the JSON reply is parsed with error repair into a draft that a person checks before filing."
+      }
+    },
+    {
+      "file": "desk-messaging",
+      "kind": "photo",
+      "caption": {
+        "zh": "內部通訊：團隊頻道與私訊（示範資料）",
+        "en": "Internal messaging with team channels and direct messages (demo data)"
+      },
+      "alt": {
+        "zh": "內部通訊畫面，左側為全公司頻道、部門頻道與私訊清單，右側為部門頻道的對話。",
+        "en": "Messaging screen with company, department and direct-message lists on the left and a department channel conversation on the right."
+      }
+    }
+  ]
+}

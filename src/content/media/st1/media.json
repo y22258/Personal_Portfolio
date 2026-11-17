@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "file": "xv-car",
+      "kind": "photo",
+      "caption": {
+        "zh": "XV 自駕電動車與車上測試設備",
+        "en": "The XV self-driving EV with its onboard test equipment"
+      },
+      "alt": {
+        "zh": "停在戶外的 XV 自駕電動車，車殼掀開露出車上設備，一旁有人以筆電操作。",
+        "en": "The XV self-driving EV parked outdoors with its shell open to show the onboard equipment, while a person works on a laptop beside it."
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "file": "architecture",
+      "kind": "diagram",
+      "caption": {
+        "zh": "AAM／ACM 平台架構：任務電腦、HSI 與飛控",
+        "en": "AAM / ACM platform architecture: mission computer, HSI and flight controller"
+      },
+      "alt": {
+        "zh": "架構圖：地面站 App Store 用戶端連到任務電腦上的 UCM；任務電腦內以 ara::com 與 Cyclone DDS 連接各模組；HSI bridge 經 UART 連到 PX4 上的 HSI gateway；往飛控的 DDS 遙測開發中。",
+        "en": "Diagram: the ground station App Store client connects to UCM on the mission computer; modules communicate over ara::com and Cyclone DDS; the HSI bridge reaches the HSI gateway on PX4 over UART; DDS telemetry to the flight controller is in progress."
+      }
+    },
+    {
+      "file": "platform-stack",
+      "kind": "diagram",
+      "caption": {
+        "zh": "AAM 平台分層：AUTOSAR Adaptive 功能叢集與 AAM 擴充",
+        "en": "AAM platform layers: AUTOSAR Adaptive functional clusters and AAM extensions"
+      },
+      "alt": {
+        "zh": "分層圖，由上而下：應用層、平台服務、AAM 擴充、平台基礎、核心、作業系統抽象層、硬體。虛線方塊為部分實作或僅有介面的模組。",
+        "en": "Layer diagram, top to bottom: applications, platform services, AAM extensions, platform foundation, core, OS abstraction and hardware. Dashed boxes are partially implemented or interface-only modules."
+      }
+    }
+  ]
+}

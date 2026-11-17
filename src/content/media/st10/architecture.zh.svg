@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs><marker id="st10-architecture-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="1200" height="675" fill="#FFFFFF"/>
+<text x="40" y="76" font-size="22" fill="#475569" text-anchor="start">&#29992;&#25142;&#31471;</text>
+<rect x="40" y="100" width="240" height="120" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="160" y="140" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">BAMS Desk</text>
+<text x="160" y="172" font-size="22" fill="#475569" text-anchor="middle">Electron</text>
+<text x="160" y="204" font-size="22" fill="#475569" text-anchor="middle">Windows &#183; macOS</text>
+<rect x="40" y="260" width="240" height="120" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="160" y="300" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">BAMS Lab</text>
+<text x="160" y="332" font-size="22" fill="#475569" text-anchor="middle">Electron</text>
+<text x="160" y="364" font-size="22" fill="#475569" text-anchor="middle">Windows &#183; macOS</text>
+<rect x="40" y="420" width="240" height="120" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="160" y="460" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">&#25163;&#27231;&#29256;</text>
+<text x="160" y="492" font-size="22" fill="#475569" text-anchor="middle">React Native</text>
+<text x="160" y="524" font-size="22" fill="#475569" text-anchor="middle">Android</text>
+<rect x="320" y="100" width="190" height="440" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+<text x="415" y="290" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">Cloudflare</text>
+<text x="415" y="324" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">Tunnel</text>
+<text x="415" y="366" font-size="22" fill="#475569" text-anchor="middle">HTTPS &#183; WSS</text>
+<text x="415" y="398" font-size="20" fill="#475569" text-anchor="middle">&#21482;&#26377;&#23565;&#22806;&#36899;&#32218;</text>
+<polyline points="280,160 320,160" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-architecture-arrow)"/>
+<polyline points="280,320 320,320" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-architecture-arrow)"/>
+<polyline points="280,480 320,480" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-architecture-arrow)"/>
+<rect x="550" y="40" width="380" height="550" rx="20" fill="#F8FAFC"/>
+<text x="570" y="76" font-size="24" fill="#0F172A" text-anchor="start" font-weight="700">&#33258;&#26550;&#20282;&#26381;&#22120;</text>
+<rect x="570" y="100" width="340" height="180" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="740" y="154" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">Node.js &#20282;&#26381;&#22120;</text>
+<text x="740" y="186" font-size="22" fill="#475569" text-anchor="middle">Express REST API</text>
+<text x="740" y="218" font-size="22" fill="#475569" text-anchor="middle">Socket.IO &#21363;&#26178;&#36890;&#35338;</text>
+<text x="740" y="250" font-size="22" fill="#475569" text-anchor="middle">JWT &#39511;&#35657;</text>
+<rect x="570" y="320" width="150" height="100" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="645" y="366" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">SQLite</text>
+<text x="645" y="398" font-size="22" fill="#475569" text-anchor="middle">WAL &#27169;&#24335;</text>
+<rect x="760" y="320" width="150" height="100" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="835" y="366" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">&#27284;&#26696;</text>
+<text x="835" y="398" font-size="22" fill="#475569" text-anchor="middle">&#19978;&#20659;&#27284;&#26696;</text>
+<rect x="570" y="460" width="340" height="100" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="740" y="506" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">&#20633;&#20221;</text>
+<text x="740" y="538" font-size="22" fill="#475569" text-anchor="middle">&#27599;&#26085; &#183; &#30064;&#22320;&#20633;&#20221;</text>
+<polyline points="510,200 570,200" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-architecture-arrow)"/>
+<polyline points="645,280 645,320" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-architecture-arrow)"/>
+<polyline points="835,280 835,320" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-architecture-arrow)"/>
+<polyline points="645,420 645,460" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-architecture-arrow)"/>
+<polyline points="835,420 835,460" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-architecture-arrow)"/>
+<rect x="970" y="100" width="190" height="90" rx="14" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+<text x="1065" y="141" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">Claude API</text>
+<text x="1065" y="173" font-size="22" fill="#475569" text-anchor="middle">&#25910;&#25818;&#36776;&#35672;</text>
+<rect x="970" y="230" width="190" height="90" rx="14" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+<text x="1065" y="271" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">FCM</text>
+<text x="1065" y="303" font-size="22" fill="#475569" text-anchor="middle">Android &#25512;&#25773;</text>
+<polyline points="910,145 970,145" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-architecture-arrow)"/>
+<polyline points="910,275 970,275" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-architecture-arrow)"/>
+<rect x="40" y="603" width="24" height="24" rx="6" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="76" y="622" font-size="20" fill="#475569" text-anchor="start">&#36575;&#39636;&#26550;&#27083;</text>
+<rect x="340" y="603" width="24" height="24" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5"/>
+<text x="376" y="622" font-size="20" fill="#475569" text-anchor="start">&#31995;&#32113;&#25972;&#21512;</text>
+<rect x="640" y="603" width="24" height="24" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2.5"/>
+<text x="676" y="622" font-size="20" fill="#475569" text-anchor="start">&#31532;&#19977;&#26041;&#26381;&#21209;</text>
+</svg>

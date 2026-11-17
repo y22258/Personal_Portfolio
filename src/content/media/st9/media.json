@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "file": "autotune-flow",
+      "kind": "diagram",
+      "caption": {
+        "zh": "PID 自動調參的五個步驟",
+        "en": "The five steps of automatic PID tuning"
+      },
+      "alt": {
+        "zh": "流程圖：懸停校準、自動激勵、動態辨識、增益設計與寫入、閉環驗證與精修依序進行，安全層全程監控，驗證結果可回頭調整 K。",
+        "en": "Flowchart: hover calibration, excitation, identification, gain design and closed-loop check run in order under a safety layer; the check can loop back to adjust K."
+      }
+    },
+    {
+      "file": "architecture",
+      "kind": "diagram",
+      "caption": {
+        "zh": "自動調參系統架構",
+        "en": "Autotune system architecture"
+      },
+      "alt": {
+        "zh": "架構圖：手機 App 以 BLE 連到樹莓派上的調參程式，再以 MAVLink 連到飛控；ESP32-S3 dongle 已能以 USB 連上飛控。",
+        "en": "Diagram: a phone app connects over BLE to the tuning program on a Raspberry Pi, which talks to a PX4 or ArduPilot flight controller over MAVLink; an ESP32-S3 dongle already connects to the flight controller over USB, with its enclosure and wiring still being refined."
+      }
+    },
+    {
+      "file": "dongle",
+      "kind": "photo",
+      "caption": {
+        "zh": "Dongle 原型：麵包板配線，已透過 USB 連上飛控",
+        "en": "Dongle prototype wired on a breadboard, connected to the flight controller over USB"
+      },
+      "alt": {
+        "zh": "麵包板上的 Dongle 原型：XIAO ESP32S3 以跳線連接 1S 鋰電池、電源開關、升壓模組、USB-C 轉接板與分壓電阻。",
+        "en": "Breadboard prototype of the dongle: a XIAO ESP32S3 jumper-wired to a 1S LiPo, power switch, boost module, USB-C breakout boards and a voltage divider."
+      }
+    },
+    {
+      "file": "app-tuning",
+      "kind": "photo",
+      "caption": {
+        "zh": "App 調參中畫面（示範資料）",
+        "en": "App screen during tuning (demo data)"
+      },
+      "alt": {
+        "zh": "平板版 App 畫面：左側為調參狀態與參數寫入進度，右側圖表比對各軸設計與實測的閉環時間常數，下方為各軸設計與驗證表。",
+        "en": "Tablet app screen: tuning state and parameter write progress on the left, a chart of designed versus measured closed-loop time constants per axis, and a per-axis design and verification table."
+      }
+    },
+    {
+      "file": "wiring",
+      "kind": "diagram",
+      "caption": {
+        "zh": "Dongle 零件配線圖（設計版本）",
+        "en": "Dongle wiring diagram with part numbers (design version)"
+      },
+      "alt": {
+        "zh": "配線圖：XIAO ESP32S3 與 1S 鋰電池、電池開關、5 V 升壓、TPS2553 限流開關、狀態燈、按鈕、分壓電阻的接線，標出零件編號與腳位。",
+        "en": "Wiring diagram of the XIAO ESP32S3 with the 1S LiPo, battery switch, 5 V boost, TPS2553 current limiter, status LED, button and voltage divider, with part numbers and pins."
+      }
+    }
+  ]
+}

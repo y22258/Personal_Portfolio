@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs><marker id="st6-architecture-arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#334155"/></marker></defs>
+<rect x="0" y="0" width="1200" height="675" fill="#FFFFFF"/>
+<rect x="60" y="40" width="660" height="64" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="60" y="48" width="5" height="48" rx="2.5" fill="#7C3AED"/>
+<text x="390.0" y="80" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">Ground station · App Store client</text>
+<rect x="40" y="156" width="700" height="400" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="720" y="188" font-size="22" fill="#0F172A" text-anchor="end" font-weight="600">Mission computer (Raspberry Pi 5) · AAM</text>
+<rect x="860" y="156" width="300" height="479" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="880" y="188" font-size="22" fill="#0F172A" text-anchor="start" font-weight="600">Flight controller · ACM</text>
+<text x="880" y="214" font-size="20" fill="#475569" text-anchor="start">Pixhawk · PX4</text>
+<polyline points="156,104 156,210" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#st6-architecture-arrow)" stroke-dasharray="8 6"/>
+<text x="172" y="136" font-size="20" fill="#475569" text-anchor="start">HTTPS + WebSocket</text>
+<rect x="60" y="212" width="193" height="100" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="60" y="220" width="5" height="84" rx="2.5" fill="#7C3AED"/>
+<text x="156.5" y="246" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">UCM</text>
+<text x="156.5" y="270" font-size="20" fill="#475569" text-anchor="middle">App Store</text>
+<text x="156.5" y="294" font-size="20" fill="#475569" text-anchor="middle">signed OTA</text>
+<rect x="293" y="212" width="194" height="100" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="293" y="220" width="5" height="84" rx="2.5" fill="#7C3AED"/>
+<text x="390.0" y="246" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">IAM</text>
+<text x="390.0" y="270" font-size="20" fill="#475569" text-anchor="middle">smart key</text>
+<text x="390.0" y="294" font-size="20" fill="#475569" text-anchor="middle">pairing</text>
+<rect x="527" y="212" width="193" height="100" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="527" y="220" width="5" height="84" rx="2.5" fill="#7C3AED"/>
+<text x="623.5" y="258" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">Lifecycle</text>
+<text x="623.5" y="282" font-size="20" fill="#475569" text-anchor="middle">EM · SM · PHM</text>
+<rect x="60" y="352" width="660" height="64" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="60" y="360" width="5" height="48" rx="2.5" fill="#7C3AED"/>
+<text x="390.0" y="392" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">ara::com · Cyclone DDS</text>
+<rect x="60" y="456" width="310" height="80" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="60" y="464" width="5" height="64" rx="2.5" fill="#7C3AED"/>
+<text x="215.0" y="504" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">Adaptive Applications</text>
+<rect x="410" y="456" width="310" height="80" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="410" y="464" width="5" height="64" rx="2.5" fill="#2563EB"/>
+<text x="565.0" y="492" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">HSI bridge</text>
+<text x="565.0" y="516" font-size="20" fill="#475569" text-anchor="middle">attested commands</text>
+<rect x="880" y="348" width="260" height="72" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="1010.0" y="380" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">uXRCE-DDS client</text>
+<text x="1010.0" y="404" font-size="20" fill="#475569" text-anchor="middle">In progress</text>
+<rect x="880" y="456" width="260" height="80" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="880" y="464" width="5" height="64" rx="2.5" fill="#2563EB"/>
+<text x="1010.0" y="492" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">HSI gateway</text>
+<text x="1010.0" y="516" font-size="20" fill="#475569" text-anchor="middle">authority, failsafe</text>
+<rect x="880" y="576" width="260" height="44" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="880" y="584" width="5" height="28" rx="2.5" fill="#C0392B"/>
+<text x="1010.0" y="605" font-size="22" fill="#0F172A" text-anchor="middle" font-weight="600">PX4 firmware</text>
+<polyline points="880,384 720,384" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#st6-architecture-arrow)" stroke-dasharray="8 6"/>
+<text x="800" y="372" font-size="20" fill="#475569" text-anchor="middle">uXRCE-DDS</text>
+<text x="800" y="408" font-size="20" fill="#475569" text-anchor="middle">telemetry</text>
+<polyline points="720,496 880,496" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#st6-architecture-arrow)" marker-start="url(#st6-architecture-arrow)"/>
+<text x="800" y="484" font-size="20" fill="#475569" text-anchor="middle">HSI</text>
+<text x="800" y="520" font-size="20" fill="#475569" text-anchor="middle">UART</text>
+<polyline points="1010,536 1010,576" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#st6-architecture-arrow)" marker-start="url(#st6-architecture-arrow)"/>
+<rect x="40" y="598" width="5" height="20" rx="2.5" fill="#7C3AED"/>
+<text x="54" y="615" font-size="20" fill="#475569" text-anchor="start">Software</text>
+<rect x="186" y="598" width="5" height="20" rx="2.5" fill="#2563EB"/>
+<text x="200" y="615" font-size="20" fill="#475569" text-anchor="start">Integration</text>
+<rect x="354" y="598" width="5" height="20" rx="2.5" fill="#C0392B"/>
+<text x="368" y="615" font-size="20" fill="#475569" text-anchor="start">Control</text>
+<line x1="484" y1="608" x2="512" y2="608" stroke="#334155" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="522" y="615" font-size="20" fill="#475569" text-anchor="start">In progress</text>
+</svg>

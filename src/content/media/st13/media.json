@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "file": "track-team",
+      "kind": "photo",
+      "caption": {
+        "zh": "臺大田徑隊於 2022 年全大運合照",
+        "en": "The NTU track team at the 2022 National Intercollegiate Athletic Games"
+      },
+      "alt": {
+        "zh": "穿著淺綠色隊服的田徑隊員，在全大運背板前拉著「臺灣大學田徑隊」紅布條合照。",
+        "en": "Team members in light green shirts hold a red National Taiwan University Track and Field banner in front of the games backdrop."
+      }
+    }
+  ]
+}

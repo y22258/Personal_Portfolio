@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs><marker id="st10-modules-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="1200" height="675" fill="#FFFFFF"/>
+<rect x="40" y="40" width="346" height="430" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="68" y="90" font-size="28" fill="#0F172A" text-anchor="start" font-weight="700">BAMS Desk</text>
+<text x="68" y="124" font-size="22" fill="#475569" text-anchor="start">Operations</text>
+<line x1="68" y1="146" x2="358" y2="146" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="76" cy="181" r="5" fill="#7C3AED"/>
+<text x="94" y="188" font-size="22" fill="#0F172A" text-anchor="start">Tasks and projects</text>
+<circle cx="76" cy="225" r="5" fill="#7C3AED"/>
+<text x="94" y="232" font-size="22" fill="#0F172A" text-anchor="start">Payroll</text>
+<circle cx="76" cy="269" r="5" fill="#7C3AED"/>
+<text x="94" y="276" font-size="22" fill="#0F172A" text-anchor="start">Reimbursements</text>
+<circle cx="76" cy="313" r="5" fill="#7C3AED"/>
+<text x="94" y="320" font-size="22" fill="#0F172A" text-anchor="start">ERP and month close</text>
+<circle cx="76" cy="357" r="5" fill="#7C3AED"/>
+<text x="94" y="364" font-size="22" fill="#0F172A" text-anchor="start">Employees</text>
+<circle cx="76" cy="401" r="5" fill="#7C3AED"/>
+<text x="94" y="408" font-size="22" fill="#0F172A" text-anchor="start">Command Center</text>
+<rect x="427" y="40" width="346" height="430" rx="14" fill="#F8FAFC" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="455" y="90" font-size="28" fill="#0F172A" text-anchor="start" font-weight="700">Shared modules</text>
+<text x="455" y="124" font-size="22" fill="#475569" text-anchor="start">Desk &#183; Lab</text>
+<line x1="455" y1="146" x2="745" y2="146" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="463" cy="181" r="5" fill="#7C3AED"/>
+<text x="481" y="188" font-size="22" fill="#0F172A" text-anchor="start">Messaging</text>
+<circle cx="463" cy="225" r="5" fill="#7C3AED"/>
+<text x="481" y="232" font-size="22" fill="#0F172A" text-anchor="start">Calendar</text>
+<circle cx="463" cy="269" r="5" fill="#7C3AED"/>
+<text x="481" y="276" font-size="22" fill="#0F172A" text-anchor="start">Attendance</text>
+<circle cx="463" cy="313" r="5" fill="#7C3AED"/>
+<text x="481" y="320" font-size="22" fill="#0F172A" text-anchor="start">Feature permissions</text>
+<circle cx="463" cy="357" r="5" fill="#7C3AED"/>
+<text x="481" y="364" font-size="22" fill="#0F172A" text-anchor="start">Google integrations</text>
+<circle cx="463" cy="401" r="5" fill="#7C3AED"/>
+<text x="481" y="408" font-size="22" fill="#0F172A" text-anchor="start">Mobile app and push</text>
+<rect x="814" y="40" width="346" height="430" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="842" y="90" font-size="28" fill="#0F172A" text-anchor="start" font-weight="700">BAMS Lab</text>
+<text x="842" y="124" font-size="22" fill="#475569" text-anchor="start">R&amp;D</text>
+<line x1="842" y1="146" x2="1132" y2="146" stroke="#7C3AED" stroke-width="2"/>
+<circle cx="850" cy="181" r="5" fill="#7C3AED"/>
+<text x="868" y="188" font-size="22" fill="#0F172A" text-anchor="start">R&amp;D projects</text>
+<circle cx="850" cy="225" r="5" fill="#7C3AED"/>
+<text x="868" y="232" font-size="22" fill="#0F172A" text-anchor="start">Work logs</text>
+<circle cx="850" cy="269" r="5" fill="#7C3AED"/>
+<text x="868" y="276" font-size="22" fill="#0F172A" text-anchor="start">Bug tracker</text>
+<circle cx="850" cy="313" r="5" fill="#7C3AED"/>
+<text x="868" y="320" font-size="22" fill="#0F172A" text-anchor="start">Knowledge base</text>
+<circle cx="850" cy="357" r="5" fill="#7C3AED"/>
+<text x="868" y="364" font-size="22" fill="#0F172A" text-anchor="start">Org chart</text>
+<rect x="40" y="530" width="1120" height="100" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+<text x="600" y="572" font-size="28" fill="#0F172A" text-anchor="middle" font-weight="700">One backend and database</text>
+<text x="600" y="606" font-size="22" fill="#475569" text-anchor="middle">Node.js REST API &#183; Socket.IO &#183; SQLite</text>
+<line x1="213" y1="470" x2="213" y2="530" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-modules-arrow)"/>
+<line x1="600" y1="470" x2="600" y2="530" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-modules-arrow)"/>
+<line x1="987" y1="470" x2="987" y2="530" stroke="#475569" stroke-width="2.5" marker-end="url(#st10-modules-arrow)"/>
+</svg>
