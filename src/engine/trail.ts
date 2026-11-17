@@ -6,8 +6,8 @@ import { CHAPTERS, THEMES, chIdx } from '../content'
 
 export const nCh = Math.max(1, CHAPTERS.length)
 
-/** Length of each chapter's stretch: longer when it holds more shops. */
-export const SEG = CHAPTERS.map((_, i) => Math.max(34, 18 + 14 * THEMES.filter((t) => chIdx(t.chapterId) === i).length))
+/** Length of each chapter's stretch: longer when it holds more shops (about 10 units of road per shop). */
+export const SEG = CHAPTERS.map((_, i) => Math.max(24, 12 + 9.5 * THEMES.filter((t) => chIdx(t.chapterId) === i).length))
 export const SEG_START: number[] = []
 {
   let a = 10

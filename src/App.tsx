@@ -3,7 +3,7 @@ import { mountEngine } from './engine'
 import { gotoShop, openShop } from './engine/actions'
 import { LANG, T } from './i18n'
 import { siteName } from './ui/common'
-import { Hud } from './ui/Hud'
+import { GrowthNotice, Hud } from './ui/Hud'
 import { Prompt } from './ui/Prompt'
 import { SelectScreen } from './ui/SelectScreen'
 import { Sheets } from './ui/Sheets'
@@ -36,6 +36,7 @@ export default function App() {
     <>
       <div id="stage" ref={stage} />
       <Hud />
+      <GrowthNotice />
       <Prompt />
       <SelectScreen />
       <Sheets />

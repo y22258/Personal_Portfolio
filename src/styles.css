@@ -12,7 +12,8 @@ body{background:var(--sky);color:var(--paper);font-family:var(--f-body);overflow
 #stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #stage canvas.dragging{cursor:grabbing}
 .hud{position:fixed;z-index:5;pointer-events:none}
-.hud > *{pointer-events:auto}
+/* Own compositing layer per panel: without it the browser can mis-place a panel's repaint over the 3D canvas (a flashing rectangle). */
+.hud > *{pointer-events:auto;will-change:transform}
 .top{top:0;left:0;right:0;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between}
 .brand{background:var(--panel);border:3px solid var(--paper);padding:6px 12px;display:flex;flex-direction:column}
 .brand b{font-family:var(--f-display);font-weight:400;font-size:18px;line-height:1.3}
@@ -184,6 +185,7 @@ button.slot:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sel-dots{display:flex;gap:6px}.sel-dots i{width:12px;height:12px;border:2px solid var(--ink);background:#fff;display:block}.sel-dots i.on{background:var(--gold)}
 .sel-class h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:34px;line-height:1.15}
 .sel-class p{margin:0;font-size:14px;line-height:1.65;color:#3A2A36}
+.sel-class .sel-invite{font-size:15px;font-weight:700;color:var(--ink);background:#FFF1D1;border:3px solid var(--ink);padding:4px 10px}
 .sel-move b{display:inline-block;font-family:var(--f-display);font-weight:400;background:var(--gold);border:2px solid var(--ink);padding:0 8px;margin-right:8px}
 .sel-note{font-size:12px!important;color:#5A4250!important}
 .sel-go{padding:14px 18px;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
@@ -368,3 +370,13 @@ body.page{overflow:auto;background:var(--sky);color:var(--ink)}
   .sel-arrow.r{right:max(calc(50% - 330px),448px)}
 }
 .now-playing{margin:6px 0 0!important;font-size:12px!important;line-height:1.5;color:#5A4250!important}
+
+/* Control-upgrade notice when a new chapter improves the walking feel. */
+.hud.growth{top:140px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 32px));background:var(--paper);color:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:10px 14px;display:flex;flex-direction:column;gap:4px;animation:growth-in .35s ease-out}
+.hud.growth .k{font-family:var(--f-display);font-size:12px;color:#5A4250}
+.hud.growth b{font-size:17px}
+.hud.growth p{margin:0;font-size:14px;line-height:1.6;color:#3A2A36}
+@keyframes growth-in{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.hud.growth{animation:none}}
+.mode .mode-note{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:2px}
+@media (max-width:760px), (max-height:500px){.hud.growth{top:auto;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}

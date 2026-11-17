@@ -4,7 +4,7 @@ import { CHAPTERS, THEMES, chIdx, chapterName, spineColor, type Theme } from '..
 import { T } from '../i18n'
 import { chColor } from '../content/constants'
 import { blob, box, cone, cyl, geo, hipRoof, mat, mix, shade, signPlane } from './gfx'
-import { FRONTIER, KNOWN_END, SEG, SEG_START, SIDE_LIMIT, chapterAtS, pathSlope, pathX } from './trail'
+import { FRONTIER, KNOWN_END, SEG, SEG_START, SIDE_LIMIT, chapterAtS, nCh, pathSlope, pathX } from './trail'
 import { scene } from './state'
 
 export interface Obstacle {
@@ -73,11 +73,48 @@ export function groundColorAt(s: number) {
   return mix('#A9BC8E', '#7F8C7A', t)
 }
 
+/** Unquantised ground colour, used for the smooth blend on the 3D ground. */
+function rawGround(s: number) {
+  if (s >= KNOWN_END) return new THREE.Color(mix('#A9BC8E', '#7F8C7A', Math.min(1, (s - KNOWN_END) / 120)))
+  return new THREE.Color(groundColorAt(s))
+}
+/** Chapter and fog boundaries, where the ground colour changes. */
+const BOUNDS = () => [...SEG_START.slice(0, nCh), KNOWN_END]
+const BLEND = 5
+const smooth = (t: number) => t * t * (3 - 2 * t)
+
+/** Ground colour at distance s, blended across each boundary so there is no hard edge. */
+export function groundColorSmooth(s: number) {
+  for (const b of BOUNDS()) {
+    if (Math.abs(s - b) < BLEND) {
+      const left = rawGround(b - BLEND)
+      const right = rawGround(Math.max(s, b + 0.01))
+      return left.lerp(right, smooth((s - (b - BLEND)) / (2 * BLEND)))
+    }
+  }
+  return rawGround(s)
+}
+
 /* ---------------- procedural chunks ---------------- */
 
 const CHUNK = 16
+const ROWS = 16
 const chunks = new Map<number, THREE.Group>()
-const groundGeo = geo('ground', () => new THREE.PlaneGeometry(SIDE_LIMIT * 2 + 30, CHUNK + 0.4))
+const groundMat = new THREE.MeshLambertMaterial({ vertexColors: true })
+
+/** One chunk of ground with per-row vertex colours (no overlap with its neighbours, so no z-fighting). */
+function groundGeometry(s0: number) {
+  const g = new THREE.PlaneGeometry(SIDE_LIMIT * 2 + 30, CHUNK, 1, ROWS)
+  const pos = g.attributes.position
+  const col = new Float32Array(pos.count * 3)
+  for (let i = 0; i < pos.count; i++) {
+    // Plane y runs +CHUNK/2 (far, larger s after the -90° tilt) to -CHUNK/2.
+    const c = groundColorSmooth(s0 + CHUNK / 2 + pos.getY(i))
+    col.set([c.r, c.g, c.b], i * 3)
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3))
+  return g
+}
 
 function buildChunk(j: number) {
   const s0 = j * CHUNK
@@ -86,7 +123,8 @@ function buildChunk(j: number) {
   const grp = new THREE.Group()
   scene.add(grp)
   const frontier = s0 >= KNOWN_END
-  const g = new THREE.Mesh(groundGeo, mat(groundColorAt(sm)))
+  const g = new THREE.Mesh(groundGeometry(s0), groundMat)
+  grp.userData.ground = g.geometry
   g.rotation.x = -Math.PI / 2
   g.position.set(pathX(sm), 0, -sm)
   g.receiveShadow = true
@@ -98,7 +136,7 @@ function buildChunk(j: number) {
     const a = -Math.atan(pathSlope(s + 1))
     if (fade > 0.05) {
       const q = Math.round(fade * 20) / 20
-      const seg = box(4 * (0.45 + 0.55 * q), 0.06, 2.1, frontier ? mix('#B9A88A', groundColorAt(s), 1 - q) : '#D8C3A0', x, 0, -(s + 1), grp)
+      const seg = box(4 * (0.45 + 0.55 * q), (s / 2) % 2 ? 0.064 : 0.06, 2.1, frontier ? mix('#B9A88A', groundColorAt(s), 1 - q) : '#D8C3A0', x, 0, -(s + 1), grp)
       seg.rotation.y = a
       seg.castShadow = false
     } else if (R() < 0.35) {
@@ -137,7 +175,8 @@ export function ensureChunks(s: number) {
   for (let j = Math.max(-2, j0); j <= j1; j++) if (!chunks.has(j)) buildChunk(j)
   for (const [j, grp] of chunks) {
     if (j < j0 - 2 || j > j1 + 2) {
-      scene.remove(grp) // shared geometry/materials: nothing to dispose
+      scene.remove(grp) // shared geometry/materials, except the chunk's own ground
+      ;(grp.userData.ground as THREE.BufferGeometry | undefined)?.dispose()
       for (let i = obstacles.length - 1; i >= 0; i--) if (obstacles[i].chunk === j) obstacles.splice(i, 1)
       chunks.delete(j)
       worldVersion.n++
@@ -222,7 +261,7 @@ function gateAt(s: number, label: string, color: string, ruined: boolean) {
 function buildShop(th: Theme, k: number, nInCh: number) {
   const i = chIdx(th.chapterId)
   const col = chColor(Math.max(0, i))
-  const s = SEG_START[i] + 9 + (SEG[i] - 14) * ((k + 0.5) / nInCh)
+  const s = SEG_START[i] + 6 + (SEG[i] - 10) * ((k + 0.5) / nInCh)
   const side = k % 2 ? 1 : -1
   const nb = th.books.length
   const W = 4.6 + Math.min(4, Math.max(0, nb - 1)) * 0.9

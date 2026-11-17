@@ -30,11 +30,8 @@ function Figure({ item, svg }: { item: MediaItem; svg: string | null }) {
   return <div className="mv-wait">{T('載入中…', 'Loading…')}</div>
 }
 
-/**
- * The shop's work area: diagrams and photos from src/content/media/<stationId>/, with a full-screen view.
- * `optional`: render nothing when the station has no media (used next to the hover demo).
- */
-export function MediaView({ stationId, optional = false }: { stationId: string; optional?: boolean }) {
+/** The shop's work area: diagrams and photos from src/content/media/<stationId>/, with a full-screen view. */
+export function MediaView({ stationId }: { stationId: string }) {
   const items = mediaFor(stationId)
   const [i, setI] = useState(0)
   const [big, setBig] = useState(false)
@@ -57,13 +54,8 @@ export function MediaView({ stationId, optional = false }: { stationId: string; 
     return () => window.removeEventListener('keydown', key, true)
   }, [big, items.length])
 
-  if (!item && optional) return null
-  if (!item)
-    return (
-      <div className="media" style={{ minHeight: 150 }}>
-        {T('【作品內容】架構圖與照片整理中', '[Work] diagrams and photos coming soon')}
-      </div>
-    )
+  // No diagrams or photos for this stop: show nothing rather than an empty box.
+  if (!item) return null
 
   const many = items.length > 1
   const step = (d: number) => setI((x) => (x + items.length + d) % items.length)

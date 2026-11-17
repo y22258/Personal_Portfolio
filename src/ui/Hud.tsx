@@ -4,13 +4,12 @@
  * mini-map on top, the ability and a menu button at the bottom, everything else in a drawer.
  */
 import { useEffect, useRef, useState } from 'react'
-import { CHAPTERS, DOMAINS, INTERESTS, PROFILE, STATIONS, chIdx, chapterName } from '../content'
-import { PACK_NAMES, chColor } from '../content/constants'
+import { CHAPTERS, DOMAINS, PROFILE, STATIONS, chapterName } from '../content'
+import { MODES, PACK_NAMES, chColor } from '../content/constants'
 import { getVolume, setVolume, toggleMute } from '../audio/music'
 import { freeRoam, goChapter, goFog, openCatalog, openPack, showIntro, startTour, toggleBookmark } from '../engine/actions'
 import { heroDef, heroLabel, heroMove } from '../engine/hero'
 import { attachMinimap, minimapClick, modeLabel } from '../engine'
-import { nCh } from '../engine/trail'
 import { T } from '../i18n'
 import { useUI } from '../store'
 import { NowPlaying, siteName } from './common'
@@ -144,30 +143,34 @@ function abilityText(cooldown: number, compact = false) {
 const whereText = (chapter: number) =>
   chapter >= 0 ? chapterName(chapter) : chapter === -2 ? T('未知領域', 'Unknown territory') : T('出發點', 'Start')
 
-function PackSlots() {
-  const chapter = useUI((s) => s.chapter)
-  const ci = chapter >= 0 ? chapter : chapter === -2 ? nCh - 1 : 0
+/** What each walking mode feels like, and which chapter of my career it stands for. */
+const GROWTH = [
+  T('一開始的控制只有開和關，所以會晃、停下時會過衝。', 'Control starts as plain on/off, so the walk wobbles and overshoots when stopping.'),
+  T('換成閉迴路 PID：依誤差平滑修正，走起來平穩、停得準。', 'Now closed-loop PID: it corrects smoothly against the error, so the walk is steady and stops on the spot.'),
+  T('加入感測融合：用方向鍵走時，會自己繞開附近的障礙物。', 'Sensor fusion added: when you steer with the keys, it steers around nearby obstacles by itself.'),
+  T('自主導航：阻尼調到臨界，轉向與停止最俐落。', 'Autonomous: critically damped, the sharpest turns and cleanest stops so far.'),
+]
+
+/** A notice when the walking control improves in a new chapter, so the growth doesn't go unnoticed. */
+export function GrowthNotice() {
+  const growth = useUI((s) => s.growth)
+  const overlay = useUI((s) => s.overlay)
+  const [shown, setShown] = useState<number | null>(null)
+  useEffect(() => {
+    if (!growth) return
+    setShown(growth.n)
+    const id = window.setTimeout(() => setShown(null), 6500)
+    return () => window.clearTimeout(id)
+  }, [growth])
+  if (!growth || shown !== growth.n || overlay) return null
   return (
-    <div className="pack">
-      {INTERESTS.map((it) => {
-        const at = chIdx(it.chapterId)
-        return at <= ci ? (
-          <button key={it.id} type="button" className="slot" aria-label={T('打開背包：', 'Open the backpack: ') + it.label} onClick={openPack}>
-            <PixelIcon name={it.icon} size={28} />
-            <em>{it.label}</em>
-          </button>
-        ) : (
-          <button
-            key={it.id}
-            type="button"
-            className="slot off"
-            aria-label={T('打開背包：之後的章節才出現', 'Open the backpack: appears in a later chapter')}
-            onClick={openPack}
-          >
-            <em>{T('第' + (at + 1) + '章', 'Ch. ' + (at + 1))}</em>
-          </button>
-        )
-      })}
+    <div className="hud growth" role="status" aria-live="polite">
+      <span className="k">
+        {chapterName(growth.chapter)}
+        {T('・操控升級', ' · Control upgrade')}
+      </span>
+      <b>{MODES[growth.mode]}</b>
+      <p>{GROWTH[growth.mode]}</p>
     </div>
   )
 }
@@ -179,8 +182,11 @@ function Status() {
       <div className="mode">
         {T('所在：', 'Where: ')}
         <b>{whereText(chapter)}</b>
-        {T('　腳步：', '　Gait: ')}
+      </div>
+      <div className="mode">
+        {T('操控：', 'Control: ')}
         <b>{modeLabel(chapter, mode)}</b>
+        <small className="mode-note">{GROWTH[mode]}</small>
       </div>
       <div className="mode">
         {T('看過的經歷：', 'Experiences read: ')}
@@ -219,7 +225,6 @@ function PackCard() {
         {T('：', ': ')}
         {def.desc}
       </div>
-      <PackSlots />
       <Status />
     </div>
   )
@@ -231,8 +236,8 @@ function Hint() {
   return (
     <span className="hint">
       {T(
-        'WASD／方向鍵移動・點地面或小地圖自動前往・拖曳旋轉視角・滾輪縮放・E 進店・空白鍵 特色動作・一直往前走就是未知',
-        'WASD / arrow keys to walk · click the ground or mini-map to go there · drag to look around · scroll to zoom · E to enter · Space for your move · keep going forward into the unknown',
+        'WASD／方向鍵移動・按住左 Shift 加速・點地面或小地圖自動前往・拖曳旋轉視角・滾輪縮放・E 進店・空白鍵 特色動作・一直往前走就是未知',
+        'WASD / arrow keys to walk · hold Left Shift to run · click the ground or mini-map to go there · drag to look around · scroll to zoom · E to enter · Space for your move · keep going forward into the unknown',
       )}
     </span>
   )
@@ -303,7 +308,7 @@ function CompactHud() {
           <span className="hint">
             {isTouch()
               ? T('點地面就走過去・拖曳轉視角・兩指縮放・一直往前走就是未知', 'Tap the ground to walk · drag to look · pinch to zoom · keep going forward into the unknown')
-              : T('點地面或方向鍵移動・拖曳轉視角・E 進店・空白鍵 特色動作', 'Click the ground or use the arrow keys · drag to look · E to enter · Space for your move')}
+              : T('點地面或方向鍵移動・左 Shift 加速・拖曳轉視角・E 進店・空白鍵 特色動作', 'Click the ground or use the arrow keys · Left Shift to run · drag to look · E to enter · Space for your move')}
           </span>
         </div>
       )}
@@ -372,7 +377,6 @@ function MenuSheet({ onClose }: { onClose: () => void }) {
               {T('：', ': ')}
               {def.desc}
             </p>
-            <PackSlots />
             <Status />
             <div className="row-btns">
               <button type="button" className="btn sm" onClick={then(openPack)}>

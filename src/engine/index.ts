@@ -12,7 +12,7 @@ import { closeOverlay, endTour, openKiosk, openShop, tourLen, tourStop, walkTo }
 import { buildPlayer, characterReady, loadCharacters } from './character'
 import { LEGACY_LIGHT } from './colorspace'
 import { cyl, mat } from './gfx'
-import { HEROES, afterMove, cycleHero, heroMove, setHero, tickHero } from './hero'
+import { HEROES, afterMove, cycleHero, endLounge, heroMove, lounging, setHero, tickHero } from './hero'
 import { avoid, simulate } from './movement'
 import { clearNav, navDirection, navRoute } from './nav'
 import { spawn } from './particles'
@@ -69,10 +69,14 @@ function setChapter(ci: number) {
     player.level = lvl
     buildPlayer(lvl)
   }
+  const before = player.mode
   if (ci >= 0) player.mode = CHAPTERS[ci].mode ?? Math.min(ci, 3)
   else if (ci === -2) player.mode = 3
   else player.mode = CHAPTERS[0]?.mode ?? 0
   ui().set({ chapter: ci, level: player.level, mode: player.mode })
+  // Tell the visitor when the walking control gets better, so the growth is noticed.
+  if (player.mode > before && ci >= 0 && ui().overlay !== 'intro')
+    ui().set({ growth: { mode: player.mode, chapter: ci, n: (ui().growth?.n ?? 0) + 1 } })
 }
 export const modeLabel = (ci: number, mode: number) => (ci === -2 ? T('探索中（燈亮著）', 'exploring (lamp on)') : MODES[mode])
 
@@ -291,16 +295,48 @@ export function minimapClick(clientX: number, clientY: number) {
 let last = performance.now()
 const tmpV = new THREE.Vector3()
 
+/** Fixed sun direction and its light-space axes (for texel snapping). */
+const SUN_OFFSET = new THREE.Vector3(-18, 30, 12)
+const SUN_FWD = SUN_OFFSET.clone().negate().normalize()
+const SUN_RIGHT = new THREE.Vector3().crossVectors(SUN_FWD, new THREE.Vector3(0, 1, 0)).normalize()
+const SUN_UP = new THREE.Vector3().crossVectors(SUN_RIGHT, SUN_FWD).normalize()
+
+/* ---------------- opening fly-in ---------------- */
+
+/** Entering the map: start far above the whole street and fly down to the character. */
+const INTRO_CAM_DUR = 3.6
+const introCam = { t: -1, wasChoosing: true, done: false }
+const flyFrom = new THREE.Vector3()
+const flyLook = new THREE.Vector3()
+const lookV = new THREE.Vector3()
+const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2)
+
+function startIntroCam() {
+  if (introCam.done) return
+  introCam.done = true
+  const mid = KNOWN_END * 0.5
+  flyLook.set(pathX(mid), 0, -mid)
+  flyFrom.set(flyLook.x + 70, 120, flyLook.z + 75)
+  introCam.t = 0
+}
+/** A key press or tap skips the fly-in. */
+function skipIntroCam() {
+  if (introCam.t >= 0) introCam.t = INTRO_CAM_DUR
+}
+
 function step(now: number) {
   const dt = Math.min(0.05, (now - last) / 1000)
   last = now
   player.t += dt
   const { overlay, tour } = ui()
   const choosing = overlay === 'intro'
+  if (introCam.wasChoosing && !choosing) startIntroCam()
+  introCam.wasChoosing = choosing
 
   // Commanded direction: keyboard (camera-relative) wins over navigation.
   let ix = 0
   let iz = 0
+  hero.sprint = !overlay && !!(keys.ShiftLeft || keys.ShiftRight)
   if (!overlay) {
     if (keys.KeyW || keys.ArrowUp) iz -= 1
     if (keys.KeyS || keys.ArrowDown) iz += 1
@@ -309,7 +345,10 @@ function step(now: number) {
   }
   let dx = 0
   let dz = 0
-  if (ix || iz) {
+  if ((ix || iz || nav.target) && lounging()) endLounge()
+  if (lounging()) {
+    // On the sofa: stay put.
+  } else if (ix || iz) {
     clearNav()
     if (tour.active) endTour()
     const sy = Math.sin(cam.yaw)
@@ -370,8 +409,15 @@ function step(now: number) {
   lantern.intensity = 1.6 * f * LEGACY_LIGHT
   lantern.position.set(player.x + Math.sin(player.heading) * 1.4, 2.4, player.z + Math.cos(player.heading) * 1.4)
   if (player.lamp) player.lamp.material = mat(f > 0.2 ? '#FFF2C4' : '#FFE7A8')
-  sun.position.set(player.x - 18, 30, player.z + 12)
-  sun.target.position.set(player.x, 0, player.z)
+  // Snap the shadow camera to whole shadow-map texels so shadow edges don't shimmer as the walker moves.
+  const tex = 72 / sun.shadow.mapSize.x
+  const r = tmpV.set(player.x, 0, player.z)
+  const u = r.dot(SUN_RIGHT)
+  const v = r.dot(SUN_UP)
+  const w = r.dot(SUN_FWD)
+  r.copy(SUN_RIGHT).multiplyScalar(Math.round(u / tex) * tex).addScaledVector(SUN_UP, Math.round(v / tex) * tex).addScaledVector(SUN_FWD, w)
+  sun.target.position.copy(r)
+  sun.position.copy(r).add(SUN_OFFSET)
 
   // Nearest thing to interact with.
   let best: typeof near = null
@@ -417,7 +463,18 @@ function step(now: number) {
     const side = !tall && window.innerHeight <= 500 ? 2.4 : 0
     camera.lookAt(player.x + Math.cos(a) * side, tall ? -0.7 : 0.85, player.z - Math.sin(a) * side)
     fill.intensity = 0.6 * LEGACY_LIGHT
+  } else if (introCam.t >= 0 && introCam.t < INTRO_CAM_DUR) {
+    introCam.t += dt
+    const k = ease(Math.min(1, introCam.t / INTRO_CAM_DUR))
+    camera.position.copy(flyFrom).lerp(tmpV, k)
+    lookV.copy(flyLook).lerp(tmpV.set(player.x, 1.2, player.z - 2), k)
+    camera.lookAt(lookV)
+    // See the whole street from up there: push the fog out, then bring it back in.
+    fog.near += (1 - k) * 260
+    fog.far += (1 - k) * 320
+    fill.intensity = 0.2 * LEGACY_LIGHT
   } else {
+    introCam.t = -1
     camera.position.lerp(tmpV, Math.min(1, dt * 6))
     camera.lookAt(player.x, 1.2, player.z - 2)
     fill.intensity = 0.2 * LEGACY_LIGHT
@@ -453,6 +510,7 @@ function step(now: number) {
 /* ---------------- input ---------------- */
 
 const MOVE_KEYS = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
+const SPRINT_KEYS = ['ShiftLeft', 'ShiftRight']
 
 function onKeyDown(e: KeyboardEvent) {
   const { overlay } = ui()
@@ -471,7 +529,9 @@ function onKeyDown(e: KeyboardEvent) {
   if (MOVE_KEYS.includes(e.code)) {
     keys[e.code] = true
     e.preventDefault()
+    skipIntroCam()
   }
+  if (SPRINT_KEYS.includes(e.code)) keys[e.code] = true
   if (e.code === 'Space') {
     e.preventDefault()
     heroMove()
@@ -495,6 +555,7 @@ function bindCanvas(cv: HTMLCanvasElement) {
     if (touches.size < 2) pinch = null
   }
   cv.addEventListener('pointerdown', (e) => {
+    skipIntroCam()
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY })
     if (touches.size === 2) {
       pinch = { d0: spread(), dist0: cam.dist }
@@ -610,5 +671,5 @@ async function boot() {
     step(t)
   })
   // Dev-only handle for poking at the world from the console or test scripts.
-  if (import.meta.env.DEV) Object.assign(window, { __bookstreet: { player, nav, cam, shops, kiosks, ui: useUI, walkTo } })
+  if (import.meta.env.DEV) Object.assign(window, { __bookstreet: { player, nav, cam, shops, kiosks, ui: useUI, walkTo, scene, camera, THREE } })
 }

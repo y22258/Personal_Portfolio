@@ -53,6 +53,10 @@ export const hero = {
   revealUntil: 0,
   jump: 0,
   idleT: 0,
+  /** Left Shift held: sprinting. */
+  sprint: false,
+  /** Reader's ability: lying on the sofa bed (start time, end time, the sofa). */
+  lounge: null as { t0: number; until: number; sofa: THREE.Group } | null,
   lanterns: [] as Lantern[],
 }
 
