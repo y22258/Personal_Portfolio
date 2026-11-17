@@ -345,8 +345,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "飛控工程師（飛控團隊創建者）", "en": "Flight Control Engineer (founded the flight-control team)" },
       "story": {
-        "zh": "以公司第一位飛控工程師身分加入 BAMS\n從零建立飛控團隊，目前共 3 人\n擔任 SBIR 補助案的工程負責人\n下方模擬可自行操作：飛控中需要調整的就是這四個參數，可體驗推力向量飛行器在風中維持穩定的難度",
-        "en": "Joined BAMS as the company's first flight control engineer\nBuilt the flight-control team from scratch; it now has three people\nEngineering lead on an SBIR grant project\nTry the simulation below: these four parameters are what a flight controller tunes, and they show how hard it is to keep a thrust-vectoring aircraft steady in the wind"
+        "zh": "以公司第一位飛控工程師身分加入 BAMS\n從零建立飛控團隊，目前共 3 人\n擔任 SBIR 補助案的工程負責人\n點下方「試玩」可自行操作：飛控中需要調整的就是這四個參數，可體驗推力向量飛行器在風中維持穩定的難度",
+        "en": "Joined BAMS as the company's first flight control engineer\nBuilt the flight-control team from scratch; it now has three people\nEngineering lead on an SBIR grant project\nPress \"Play\" below to try it: these four parameters are what a flight controller tunes, and they show how hard it is to keep a thrust-vectoring aircraft steady in the wind"
       },
       "themeId": "th3",
       "title": { "zh": "推力向量 eVTOL 飛行控制", "en": "Thrust-Vectoring eVTOL Flight Control" },
@@ -466,8 +466,8 @@
       "quote": { "zh": "", "en": "" },
       "role": { "zh": "獨立開發者（硬體、韌體、演算法與 App）", "en": "Sole developer (hardware, firmware, algorithms and app)" },
       "story": {
-        "zh": "手動調整 PID 需要大量時間與經驗，因此將調參流程做成可自動執行的裝置\n下方模擬依實際流程運作：按下「讓我的 Autotune 來」，五個步驟會依序執行",
-        "en": "Tuning PID by hand takes a lot of time and experience, so I turned the process into a device that runs it automatically\nThe simulation below follows the real process: press \"Let my Autotune do it\" and the five steps run in order"
+        "zh": "手動調整 PID 需要大量時間與經驗，因此將調參流程做成可自動執行的裝置\n點下方「試玩」，模擬依實際流程運作：按下「讓我的 Autotune 來」，五個步驟會依序執行",
+        "en": "Tuning PID by hand takes a lot of time and experience, so I turned the process into a device that runs it automatically\nPress \"Play\" below: the simulation follows the real process: press \"Let my Autotune do it\" and the five steps run in order"
       },
       "themeId": "th4",
       "title": { "zh": "PID 自動調參 Dongle", "en": "PID Autotune Dongle" },

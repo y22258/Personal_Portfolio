@@ -1,5 +1,5 @@
 /** Full-screen panels: a shop's shelf, the contact kiosk, the catalogue and the backpack. */
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { CHAPTERS, CONTACT, INTERESTS, PROFILE, THEMES, chIdx, chapterName, domOf, has, spineColor, themeById } from '../content'
 import { PACK_NAMES } from '../content/constants'
 import { closeOverlay, goContact, goFog, goNextShop, gotoShop, openCatalog, openShop } from '../engine/actions'
@@ -49,6 +49,54 @@ export function Sheets() {
   if (overlay === 'catalog') return <CatalogSheet />
   if (overlay === 'pack') return <PackSheet />
   return null
+}
+
+/* ---------------- mini-game ---------------- */
+
+/** The hover mini-game stays out of the way: a button after the experience, a pop-up window on demand. */
+function DemoLauncher({ explain }: { explain: boolean }) {
+  const [open, setOpen] = useState(false)
+  const closeBtn = useRef<HTMLButtonElement>(null)
+  const opener = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (open) closeBtn.current?.focus()
+  }, [open])
+  const close = () => {
+    setOpen(false)
+    opener.current?.focus()
+  }
+  return (
+    <>
+      <button ref={opener} type="button" className="demo-open" onClick={() => setOpen(true)}>
+        <span className="demo-ico">▶</span>
+        <span>
+          <b>{explain ? T('試玩：讓 Autotune 幫你調參', 'Play: let Autotune do the tuning') : T('試玩：讓它在陣風裡穩住', 'Play: keep it steady in a gust')}</b>
+          <small>{T('互動小遊戲，點擊後開啟', 'Interactive mini-game; opens in a window')}</small>
+        </span>
+      </button>
+      {open && (
+        <div
+          className="overlay demo-pop"
+          onClick={(e) => e.target === e.currentTarget && close()}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') {
+              e.stopPropagation()
+              close()
+            }
+          }}
+        >
+          <div className="demo-box" role="dialog" aria-modal="true" aria-label={T('互動小遊戲', 'Interactive mini-game')}>
+            <div className="demo-bar">
+              <button ref={closeBtn} type="button" className="btn sm" onClick={close}>
+                {T('關閉小遊戲', 'Close game')}
+              </button>
+            </div>
+            <HoverDemo explain={explain} />
+          </div>
+        </div>
+      )}
+    </>
+  )
 }
 
 /* ---------------- shop ---------------- */
@@ -184,8 +232,8 @@ function ShopSheet() {
               </div>
             </div>
             {has(st.quote) && <div className="quote">{st.quote}</div>}
-            {st.demo === 'hover' && <HoverDemo key={st.id} explain={!!st.explain} />}
             <MediaView stationId={st.id} />
+            {st.demo === 'hover' && <DemoLauncher key={st.id} explain={!!st.explain} />}
           </div>
         ) : (
           <div className="media">{T('這個主題還沒有經歷。', 'No experiences under this theme yet.')}</div>
