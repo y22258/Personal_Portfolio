@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs><marker id="st10-kb-ai-prompt-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#5A4250"/></marker></defs>
+<rect x="0" y="0" width="1200" height="675" fill="#FFF8EC"/>
+<rect x="40" y="40" width="192" height="110" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="136" y="88" font-size="24" fill="#2B1D2E" text-anchor="middle" font-weight="700">&#27169;&#26495;</text>
+<text x="136" y="120" font-size="20" fill="#5A4250" text-anchor="middle">10 &#31278;&#25991;&#20214;&#39006;&#22411;</text>
+<rect x="272" y="40" width="192" height="110" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="368" y="88" font-size="24" fill="#2B1D2E" text-anchor="middle" font-weight="700">Prompt</text>
+<text x="368" y="120" font-size="20" fill="#5A4250" text-anchor="middle">&#20381;&#39006;&#22411;&#29986;&#29983;</text>
+<rect x="504" y="40" width="192" height="110" rx="14" fill="#EFE6DA" stroke="#B5A493" stroke-width="2.5"/>
+<text x="600" y="88" font-size="24" fill="#2B1D2E" text-anchor="middle" font-weight="700">AI &#23565;&#35441;</text>
+<text x="600" y="120" font-size="20" fill="#5A4250" text-anchor="middle">&#31558;&#35352;&#12289;log&#12289;&#22294;&#29255;</text>
+<rect x="736" y="40" width="192" height="110" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="832" y="88" font-size="24" fill="#2B1D2E" text-anchor="middle" font-weight="700">&#21295;&#20837;</text>
+<text x="832" y="120" font-size="20" fill="#5A4250" text-anchor="middle">&#35299;&#26512;&#33287;&#20462;&#27491;</text>
+<rect x="968" y="40" width="192" height="110" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="1064" y="88" font-size="24" fill="#2B1D2E" text-anchor="middle" font-weight="700">&#33609;&#31295;</text>
+<text x="1064" y="120" font-size="20" fill="#5A4250" text-anchor="middle">&#20154;&#24037;&#30906;&#35469;</text>
+<line x1="232" y1="95" x2="272" y2="95" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-kb-ai-prompt-arrow)"/>
+<line x1="464" y1="95" x2="504" y2="95" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-kb-ai-prompt-arrow)"/>
+<line x1="696" y1="95" x2="736" y2="95" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-kb-ai-prompt-arrow)"/>
+<line x1="928" y1="95" x2="968" y2="95" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-kb-ai-prompt-arrow)"/>
+<rect x="40" y="190" width="357" height="380" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="64" y="236" font-size="26" fill="#2B1D2E" text-anchor="start" font-weight="700">Prompt &#35373;&#35336;</text>
+<line x1="64" y1="256" x2="373" y2="256" stroke="#9B6BB0" stroke-width="2"/>
+<circle cx="72" cy="291" r="5" fill="#9B6BB0"/>
+<text x="88" y="298" font-size="22" fill="#2B1D2E" text-anchor="start">&#30001;&#27169;&#26495;&#33258;&#21205;&#29986;&#29983;</text>
+<circle cx="72" cy="335" r="5" fill="#9B6BB0"/>
+<text x="88" y="342" font-size="22" fill="#2B1D2E" text-anchor="start">&#31456;&#31680;&#12289;&#27396;&#20301;&#33287;&#36984;&#38917;</text>
+<circle cx="72" cy="379" r="5" fill="#9B6BB0"/>
+<text x="88" y="386" font-size="22" fill="#2B1D2E" text-anchor="start">&#21482;&#22238;&#19968;&#20491; JSON &#29289;&#20214;</text>
+<circle cx="72" cy="423" r="5" fill="#9B6BB0"/>
+<text x="88" y="430" font-size="22" fill="#2B1D2E" text-anchor="start">&#27794;&#26377;&#30340;&#36039;&#26009;&#30041;&#31354;</text>
+<circle cx="72" cy="467" r="5" fill="#9B6BB0"/>
+<text x="88" y="474" font-size="22" fill="#2B1D2E" text-anchor="start">&#19981;&#30906;&#23450;&#30340;&#23531;&#36914; questions</text>
+<circle cx="72" cy="511" r="5" fill="#9B6BB0"/>
+<text x="88" y="518" font-size="22" fill="#2B1D2E" text-anchor="start">&#31995;&#32113;&#27396;&#20301;&#19981;&#32102; AI &#22635;</text>
+<rect x="421" y="190" width="357" height="380" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="445" y="236" font-size="26" fill="#2B1D2E" text-anchor="start" font-weight="700">&#23481;&#37679;&#21295;&#20837;</text>
+<line x1="445" y1="256" x2="754" y2="256" stroke="#9B6BB0" stroke-width="2"/>
+<circle cx="453" cy="291" r="5" fill="#9B6BB0"/>
+<text x="469" y="298" font-size="22" fill="#2B1D2E" text-anchor="start">&#24478;&#22238;&#35206;&#20013;&#25214;&#20986; JSON</text>
+<circle cx="453" cy="335" r="5" fill="#9B6BB0"/>
+<text x="469" y="342" font-size="22" fill="#2B1D2E" text-anchor="start">&#20462;&#27491;&#24120;&#35211; JSON &#37679;&#35492;</text>
+<circle cx="453" cy="379" r="5" fill="#9B6BB0"/>
+<text x="469" y="386" font-size="22" fill="#2B1D2E" text-anchor="start">&#25351;&#20986;&#37679;&#35492;&#34892;&#25976;&#33287;&#25130;&#26039;</text>
+<circle cx="453" cy="423" r="5" fill="#9B6BB0"/>
+<text x="469" y="430" font-size="22" fill="#2B1D2E" text-anchor="start">&#31456;&#31680;&#20381;&#21517;&#31281;&#23565;&#25033;</text>
+<circle cx="453" cy="467" r="5" fill="#9B6BB0"/>
+<text x="469" y="474" font-size="22" fill="#2B1D2E" text-anchor="start">&#35036;&#40778;&#27396;&#20301;&#12289;&#26657;&#27491;&#36984;&#38917;</text>
+<circle cx="453" cy="511" r="5" fill="#9B6BB0"/>
+<text x="469" y="518" font-size="22" fill="#2B1D2E" text-anchor="start">&#36776;&#35672;&#35492;&#36028;&#30340; Prompt</text>
+<rect x="802" y="190" width="357" height="380" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="826" y="236" font-size="26" fill="#2B1D2E" text-anchor="start" font-weight="700">&#20154;&#20445;&#30041;&#26368;&#24460;&#27770;&#23450;&#27402;</text>
+<line x1="826" y1="256" x2="1135" y2="256" stroke="#9B6BB0" stroke-width="2"/>
+<circle cx="834" cy="291" r="5" fill="#9B6BB0"/>
+<text x="850" y="298" font-size="22" fill="#2B1D2E" text-anchor="start">&#21295;&#20837;&#19968;&#24459;&#25104;&#28858;&#33609;&#31295;</text>
+<circle cx="834" cy="335" r="5" fill="#9B6BB0"/>
+<text x="850" y="342" font-size="22" fill="#2B1D2E" text-anchor="start">&#20808;&#39023;&#31034; AI &#24453;&#30906;&#35469;&#20107;&#38917;</text>
+<circle cx="834" cy="379" r="5" fill="#9B6BB0"/>
+<text x="850" y="386" font-size="22" fill="#2B1D2E" text-anchor="start">&#22294;&#29255;&#20381;&#27284;&#21517;&#25918;&#21040;&#20301;&#32622;</text>
+<circle cx="834" cy="423" r="5" fill="#9B6BB0"/>
+<text x="850" y="430" font-size="22" fill="#2B1D2E" text-anchor="start">&#38928;&#35373;&#36865;&#23529;&#24460;&#19978;&#26550;</text>
+<circle cx="834" cy="467" r="5" fill="#9B6BB0"/>
+<text x="850" y="474" font-size="22" fill="#2B1D2E" text-anchor="start">&#20219;&#20309;&#23565;&#35441;&#24335; AI&#65292;&#20813;&#37329;&#38000;</text>
+<rect x="40" y="603" width="24" height="24" rx="6" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="76" y="622" font-size="20" fill="#5A4250" text-anchor="start">&#36575;&#39636;&#26550;&#27083;</text>
+<rect x="340" y="603" width="24" height="24" rx="6" fill="#EFE6DA" stroke="#B5A493" stroke-width="2.5"/>
+<text x="376" y="622" font-size="20" fill="#5A4250" text-anchor="start">&#31532;&#19977;&#26041;&#26381;&#21209;</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs><marker id="st8-data-link-arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L9 4 L0 8 Z" fill="#334155"/></marker></defs>
+<rect x="0" y="0" width="1200" height="675" fill="#FFFFFF"/>
+<rect x="40" y="40" width="360" height="500" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="60" y="74" font-size="22" fill="#0F172A" text-anchor="start" font-weight="600">Aircraft</text>
+<rect x="800" y="190" width="360" height="350" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="820" y="224" font-size="22" fill="#0F172A" text-anchor="start" font-weight="600">Ground</text>
+<rect x="60" y="100" width="320" height="80" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="60" y="108" width="5" height="64" rx="2.5" fill="#EA580C"/>
+<text x="220.0" y="136" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">Flight controller</text>
+<text x="220.0" y="160" font-size="20" fill="#475569" text-anchor="middle">PX4</text>
+<rect x="60" y="250" width="320" height="90" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="60" y="258" width="5" height="74" rx="2.5" fill="#0D9488"/>
+<text x="220.0" y="291" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">Companion computer</text>
+<text x="220.0" y="315" font-size="20" fill="#475569" text-anchor="middle">follow-me tracking</text>
+<rect x="60" y="410" width="320" height="80" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="220.0" y="458" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">Cameras x 2</text>
+<polyline points="220,180 220,250" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#st8-data-link-arrow)" marker-start="url(#st8-data-link-arrow)"/>
+<text x="236" y="222" font-size="20" fill="#475569" text-anchor="start">MAVLink</text>
+<polyline points="220,410 220,340" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#st8-data-link-arrow)"/>
+<text x="236" y="382" font-size="20" fill="#475569" text-anchor="start">video</text>
+<rect x="820" y="250" width="320" height="90" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="820" y="258" width="5" height="74" rx="2.5" fill="#0D9488"/>
+<text x="980.0" y="291" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">Ground receiver</text>
+<text x="980.0" y="315" font-size="20" fill="#475569" text-anchor="middle">Raspberry Pi 4</text>
+<rect x="820" y="410" width="320" height="110" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<rect x="820" y="418" width="5" height="94" rx="2.5" fill="#2563EB"/>
+<text x="980.0" y="449" font-size="24" fill="#0F172A" text-anchor="middle" font-weight="600">Ground station</text>
+<text x="980.0" y="473" font-size="20" fill="#475569" text-anchor="middle">video, telemetry</text>
+<text x="980.0" y="497" font-size="20" fill="#475569" text-anchor="middle">detection, voice</text>
+<polyline points="980,340 980,410" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#st8-data-link-arrow)" marker-start="url(#st8-data-link-arrow)"/>
+<text x="996" y="382" font-size="20" fill="#475569" text-anchor="start">UDP</text>
+<polyline points="380,295 820,295" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#st8-data-link-arrow)" marker-start="url(#st8-data-link-arrow)"/>
+<text x="600" y="281" font-size="22" fill="#0F172A" text-anchor="middle" font-weight="600">wfb-ng · 5 GHz radio link</text>
+<text x="600" y="325" font-size="20" fill="#475569" text-anchor="middle">telemetry + 2 video streams</text>
+<rect x="40" y="598" width="5" height="20" rx="2.5" fill="#EA580C"/>
+<text x="54" y="615" font-size="20" fill="#475569" text-anchor="start">Control</text>
+<rect x="170" y="598" width="5" height="20" rx="2.5" fill="#0D9488"/>
+<text x="184" y="615" font-size="20" fill="#475569" text-anchor="start">Integration</text>
+<rect x="338" y="598" width="5" height="20" rx="2.5" fill="#2563EB"/>
+<text x="352" y="615" font-size="20" fill="#475569" text-anchor="start">Software</text>
+</svg>

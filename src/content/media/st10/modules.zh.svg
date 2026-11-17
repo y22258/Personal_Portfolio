@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs><marker id="st10-modules-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,1 L10,5 L0,9 Z" fill="#5A4250"/></marker></defs>
+<rect x="0" y="0" width="1200" height="675" fill="#FFF8EC"/>
+<rect x="40" y="40" width="346" height="430" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="68" y="90" font-size="28" fill="#2B1D2E" text-anchor="start" font-weight="700">BAMS Desk</text>
+<text x="68" y="124" font-size="22" fill="#5A4250" text-anchor="start">&#29151;&#36939;</text>
+<line x1="68" y1="146" x2="358" y2="146" stroke="#9B6BB0" stroke-width="2"/>
+<circle cx="76" cy="181" r="5" fill="#9B6BB0"/>
+<text x="94" y="188" font-size="22" fill="#2B1D2E" text-anchor="start">&#20219;&#21209;&#33287;&#23560;&#26696;&#36861;&#36452;</text>
+<circle cx="76" cy="225" r="5" fill="#9B6BB0"/>
+<text x="94" y="232" font-size="22" fill="#2B1D2E" text-anchor="start">&#34218;&#36039;&#35336;&#31639;</text>
+<circle cx="76" cy="269" r="5" fill="#9B6BB0"/>
+<text x="94" y="276" font-size="22" fill="#2B1D2E" text-anchor="start">&#25505;&#36092;&#22577;&#37559;</text>
+<circle cx="76" cy="313" r="5" fill="#9B6BB0"/>
+<text x="94" y="320" font-size="22" fill="#2B1D2E" text-anchor="start">ERP &#24115;&#21209;&#33287;&#26376;&#32080;</text>
+<circle cx="76" cy="357" r="5" fill="#9B6BB0"/>
+<text x="94" y="364" font-size="22" fill="#2B1D2E" text-anchor="start">&#21729;&#24037;&#32068;&#32340;</text>
+<circle cx="76" cy="401" r="5" fill="#9B6BB0"/>
+<text x="94" y="408" font-size="22" fill="#2B1D2E" text-anchor="start">&#21629;&#20196;&#20013;&#24515;</text>
+<rect x="427" y="40" width="346" height="430" rx="14" fill="#F4EBDD" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="455" y="90" font-size="28" fill="#2B1D2E" text-anchor="start" font-weight="700">&#20849;&#29992;&#27169;&#32068;</text>
+<text x="455" y="124" font-size="22" fill="#5A4250" text-anchor="start">Desk &#183; Lab</text>
+<line x1="455" y1="146" x2="745" y2="146" stroke="#9B6BB0" stroke-width="2"/>
+<circle cx="463" cy="181" r="5" fill="#9B6BB0"/>
+<text x="481" y="188" font-size="22" fill="#2B1D2E" text-anchor="start">&#20839;&#37096;&#36890;&#35338;</text>
+<circle cx="463" cy="225" r="5" fill="#9B6BB0"/>
+<text x="481" y="232" font-size="22" fill="#2B1D2E" text-anchor="start">&#34892;&#20107;&#26310;</text>
+<circle cx="463" cy="269" r="5" fill="#9B6BB0"/>
+<text x="481" y="276" font-size="22" fill="#2B1D2E" text-anchor="start">&#20986;&#21220;&#25171;&#21345;</text>
+<circle cx="463" cy="313" r="5" fill="#9B6BB0"/>
+<text x="481" y="320" font-size="22" fill="#2B1D2E" text-anchor="start">&#21151;&#33021;&#27402;&#38480;</text>
+<circle cx="463" cy="357" r="5" fill="#9B6BB0"/>
+<text x="481" y="364" font-size="22" fill="#2B1D2E" text-anchor="start">Google &#25972;&#21512;</text>
+<circle cx="463" cy="401" r="5" fill="#9B6BB0"/>
+<text x="481" y="408" font-size="22" fill="#2B1D2E" text-anchor="start">&#25163;&#27231;&#29256;&#33287;&#25512;&#25773;</text>
+<rect x="814" y="40" width="346" height="430" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="842" y="90" font-size="28" fill="#2B1D2E" text-anchor="start" font-weight="700">BAMS Lab</text>
+<text x="842" y="124" font-size="22" fill="#5A4250" text-anchor="start">&#30740;&#30332;</text>
+<line x1="842" y1="146" x2="1132" y2="146" stroke="#9B6BB0" stroke-width="2"/>
+<circle cx="850" cy="181" r="5" fill="#9B6BB0"/>
+<text x="868" y="188" font-size="22" fill="#2B1D2E" text-anchor="start">&#30740;&#30332;&#23560;&#26696;</text>
+<circle cx="850" cy="225" r="5" fill="#9B6BB0"/>
+<text x="868" y="232" font-size="22" fill="#2B1D2E" text-anchor="start">&#24037;&#20316;&#26085;&#35468;</text>
+<circle cx="850" cy="269" r="5" fill="#9B6BB0"/>
+<text x="868" y="276" font-size="22" fill="#2B1D2E" text-anchor="start">Bug &#36861;&#36452;</text>
+<circle cx="850" cy="313" r="5" fill="#9B6BB0"/>
+<text x="868" y="320" font-size="22" fill="#2B1D2E" text-anchor="start">&#25216;&#34899;&#30693;&#35672;&#24235;</text>
+<circle cx="850" cy="357" r="5" fill="#9B6BB0"/>
+<text x="868" y="364" font-size="22" fill="#2B1D2E" text-anchor="start">&#32068;&#32340;&#26550;&#27083;</text>
+<rect x="40" y="530" width="1120" height="100" rx="14" fill="#FFFFFF" stroke="#9B6BB0" stroke-width="2.5"/>
+<text x="600" y="572" font-size="28" fill="#2B1D2E" text-anchor="middle" font-weight="700">&#21516;&#19968;&#20491;&#24460;&#31471;&#33287;&#36039;&#26009;&#24235;</text>
+<text x="600" y="606" font-size="22" fill="#5A4250" text-anchor="middle">Node.js REST API &#183; Socket.IO &#183; SQLite</text>
+<line x1="213" y1="470" x2="213" y2="530" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-modules-arrow)"/>
+<line x1="600" y1="470" x2="600" y2="530" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-modules-arrow)"/>
+<line x1="987" y1="470" x2="987" y2="530" stroke="#5A4250" stroke-width="2.5" marker-end="url(#st10-modules-arrow)"/>
+</svg>

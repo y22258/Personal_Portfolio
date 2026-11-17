@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<defs><marker id="st9-autotune-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="1200" height="675" fill="#FFFFFF"/>
+<rect x="40" y="48" width="340" height="210" rx="10" fill="#FAEFEE" stroke="#C0392B" stroke-width="2"/>
+<text x="64" y="110" font-size="30" fill="#0F172A" font-weight="700">1 懸停校準</text>
+<text x="64" y="144" font-size="20" fill="#475569">HOVER_CAL</text>
+<text x="64" y="190" font-size="22" fill="#0F172A">量測懸停推力與電壓</text>
+<text x="64" y="224" font-size="22" fill="#0F172A">建立推力曲線錨點</text>
+<rect x="430" y="48" width="340" height="210" rx="10" fill="#FAEFEE" stroke="#C0392B" stroke-width="2"/>
+<text x="454" y="110" font-size="30" fill="#0F172A" font-weight="700">2 自動激勵</text>
+<text x="454" y="144" font-size="20" fill="#475569">EXCITATION</text>
+<text x="454" y="190" font-size="22" fill="#0F172A">OFFBOARD 位置 doublet</text>
+<text x="454" y="224" font-size="22" fill="#0F172A">或手動搖桿 doublet</text>
+<rect x="820" y="48" width="340" height="210" rx="10" fill="#FAEFEE" stroke="#C0392B" stroke-width="2"/>
+<text x="844" y="110" font-size="30" fill="#0F172A" font-weight="700">3 動態辨識</text>
+<text x="844" y="144" font-size="20" fill="#475569">ITERATING</text>
+<text x="844" y="190" font-size="22" fill="#0F172A">各軸 K_plant、τm</text>
+<text x="844" y="224" font-size="22" fill="#0F172A">背景執行緒計算</text>
+<rect x="820" y="340" width="340" height="210" rx="10" fill="#FAEFEE" stroke="#C0392B" stroke-width="2"/>
+<text x="844" y="402" font-size="30" fill="#0F172A" font-weight="700">4 增益設計與寫入</text>
+<text x="844" y="436" font-size="20" fill="#475569">ParamWriter</text>
+<text x="844" y="482" font-size="22" fill="#0F172A">極點配置（λ）</text>
+<text x="844" y="516" font-size="22" fill="#0F172A">每步 5% 以內漸進寫入</text>
+<rect x="430" y="340" width="340" height="210" rx="10" fill="#FAEFEE" stroke="#C0392B" stroke-width="2"/>
+<text x="454" y="402" font-size="30" fill="#0F172A" font-weight="700">5 閉環驗證與精修</text>
+<text x="454" y="436" font-size="20" fill="#475569">ONLINE_TUNING</text>
+<text x="454" y="482" font-size="22" fill="#0F172A">量測 τ_cl 與 λ 比對</text>
+<text x="454" y="516" font-size="22" fill="#0F172A">偏慢加 K、振盪減 K</text>
+<rect x="40" y="340" width="340" height="210" rx="10" fill="#ECF4F3" stroke="#0F766E" stroke-width="2"/>
+<text x="64" y="402" font-size="30" fill="#0F172A" font-weight="700">安全層</text>
+<text x="64" y="436" font-size="20" fill="#475569">全程監控</text>
+<text x="64" y="482" font-size="22" fill="#0F172A">參數驗證、地理圍欄</text>
+<text x="64" y="516" font-size="22" fill="#0F172A">振盪偵測、分級回滾</text>
+<path d="M 384 153 L 424 153" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st9-autotune-flow-arrow)"/>
+<path d="M 774 153 L 814 153" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st9-autotune-flow-arrow)"/>
+<path d="M 990 270 L 990 334" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st9-autotune-flow-arrow)"/>
+<path d="M 816 445 L 776 445" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st9-autotune-flow-arrow)"/>
+<path d="M 600 562 L 600 594 L 990 594 L 990 568" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#st9-autotune-flow-arrow)"/>
+<text x="795" y="582" font-size="20" fill="#475569" text-anchor="middle">調整 K</text>
+</svg>

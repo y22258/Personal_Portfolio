@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+<rect x="0" y="0" width="1200" height="675" fill="#FFFFFF"/>
+<rect x="40" y="40" width="1120" height="68" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="40" y="48" width="5" height="52" rx="2.5" fill="#2563EB"/>
+<text x="62" y="82" font-size="22" fill="#0F172A" text-anchor="start" font-weight="600">Applications</text>
+<rect x="300" y="54" width="198" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="399.0" y="81" font-size="20" fill="#0F172A" text-anchor="middle">flight-manager</text>
+<rect x="510" y="54" width="162" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="591.0" y="81" font-size="20" fill="#0F172A" text-anchor="middle">ucm-ingress</text>
+<rect x="684" y="54" width="150" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="759.0" y="81" font-size="20" fill="#0F172A" text-anchor="middle">hsi-bridge</text>
+<rect x="846" y="54" width="198" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="945.0" y="81" font-size="20" fill="#0F172A" text-anchor="middle">pairing-broker</text>
+<rect x="1056" y="54" width="54" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="1083.0" y="81" font-size="20" fill="#0F172A" text-anchor="middle">+6</text>
+<rect x="40" y="118" width="1120" height="68" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="40" y="126" width="5" height="52" rx="2.5" fill="#2563EB"/>
+<text x="62" y="160" font-size="22" fill="#0F172A" text-anchor="start" font-weight="600">Platform services</text>
+<rect x="300" y="132" width="54" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="327.0" y="159" font-size="20" fill="#0F172A" text-anchor="middle">SM</text>
+<rect x="366" y="132" width="66" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="399.0" y="159" font-size="20" fill="#0F172A" text-anchor="middle">PHM</text>
+<rect x="444" y="132" width="66" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="477.0" y="159" font-size="20" fill="#0F172A" text-anchor="middle">UCM</text>
+<rect x="522" y="132" width="66" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="555.0" y="159" font-size="20" fill="#0F172A" text-anchor="middle">IAM</text>
+<rect x="600" y="132" width="78" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="639.0" y="159" font-size="20" fill="#0F172A" text-anchor="middle">DIAG</text>
+<rect x="690" y="132" width="54" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="717.0" y="159" font-size="20" fill="#0F172A" text-anchor="middle">NM</text>
+<rect x="756" y="132" width="78" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="795.0" y="159" font-size="20" fill="#0F172A" text-anchor="middle">IDSM</text>
+<rect x="846" y="132" width="66" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="879.0" y="159" font-size="20" fill="#0F172A" text-anchor="middle">RDS</text>
+<rect x="40" y="196" width="1120" height="68" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="40" y="204" width="5" height="52" rx="2.5" fill="#0D9488"/>
+<text x="62" y="238" font-size="22" fill="#0F172A" text-anchor="start" font-weight="600">AAM extensions</text>
+<rect x="300" y="210" width="66" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="333.0" y="237" font-size="20" fill="#0F172A" text-anchor="middle">SES</text>
+<rect x="378" y="210" width="66" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="411.0" y="237" font-size="20" fill="#0F172A" text-anchor="middle">HSI</text>
+<rect x="456" y="210" width="126" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="519.0" y="237" font-size="20" fill="#0F172A" text-anchor="middle">Hardware</text>
+<rect x="594" y="210" width="198" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="693.0" y="237" font-size="20" fill="#0F172A" text-anchor="middle">LaunchRegistry</text>
+<rect x="40" y="274" width="1120" height="68" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="40" y="282" width="5" height="52" rx="2.5" fill="#2563EB"/>
+<text x="62" y="316" font-size="22" fill="#0F172A" text-anchor="start" font-weight="600">Platform foundation</text>
+<rect x="300" y="288" width="66" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="333.0" y="315" font-size="20" fill="#0F172A" text-anchor="middle">COM</text>
+<rect x="378" y="288" width="78" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="417.0" y="315" font-size="20" fill="#0F172A" text-anchor="middle">EXEC</text>
+<rect x="468" y="288" width="66" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="501.0" y="315" font-size="20" fill="#0F172A" text-anchor="middle">PER</text>
+<rect x="546" y="288" width="66" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="579.0" y="315" font-size="20" fill="#0F172A" text-anchor="middle">LOG</text>
+<rect x="624" y="288" width="54" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="651.0" y="315" font-size="20" fill="#0F172A" text-anchor="middle">FW</text>
+<rect x="690" y="288" width="102" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="741.0" y="315" font-size="20" fill="#0F172A" text-anchor="middle">CRYPTO</text>
+<rect x="804" y="288" width="90" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="849.0" y="315" font-size="20" fill="#0F172A" text-anchor="middle">TSYNC</text>
+<rect x="906" y="288" width="102" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="957.0" y="315" font-size="20" fill="#0F172A" text-anchor="middle">SENSOR</text>
+<rect x="1020" y="288" width="78" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="1059.0" y="315" font-size="20" fill="#0F172A" text-anchor="middle">SHWA</text>
+<rect x="40" y="352" width="1120" height="68" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="40" y="360" width="5" height="52" rx="2.5" fill="#2563EB"/>
+<text x="62" y="394" font-size="22" fill="#0F172A" text-anchor="start" font-weight="600">Core</text>
+<rect x="300" y="366" width="78" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="339.0" y="393" font-size="20" fill="#0F172A" text-anchor="middle">core</text>
+<rect x="390" y="366" width="150" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="465.0" y="393" font-size="20" fill="#0F172A" text-anchor="middle">core-types</text>
+<rect x="552" y="366" width="66" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="585.0" y="393" font-size="20" fill="#0F172A" text-anchor="middle">apd</text>
+<rect x="630" y="366" width="210" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="735.0" y="393" font-size="20" fill="#0F172A" text-anchor="middle">manifest reader</text>
+<rect x="40" y="430" width="1120" height="68" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="40" y="438" width="5" height="52" rx="2.5" fill="#64748B"/>
+<text x="62" y="472" font-size="22" fill="#0F172A" text-anchor="start" font-weight="600">OS abstraction</text>
+<rect x="300" y="444" width="174" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="387.0" y="471" font-size="20" fill="#0F172A" text-anchor="middle">OSAL · POSIX</text>
+<rect x="40" y="508" width="1120" height="68" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="40" y="516" width="5" height="52" rx="2.5" fill="#64748B"/>
+<text x="62" y="550" font-size="22" fill="#0F172A" text-anchor="start" font-weight="600">Hardware</text>
+<rect x="300" y="522" width="294" height="40" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+<text x="447.0" y="549" font-size="20" fill="#0F172A" text-anchor="middle">Linux · Raspberry Pi 5</text>
+<rect x="40" y="598" width="5" height="20" rx="2.5" fill="#2563EB"/>
+<text x="54" y="615" font-size="20" fill="#475569" text-anchor="start">AUTOSAR Adaptive R25-11</text>
+<rect x="340" y="598" width="5" height="20" rx="2.5" fill="#0D9488"/>
+<text x="354" y="615" font-size="20" fill="#475569" text-anchor="start">AAM extension</text>
+<rect x="540" y="596" width="36" height="24" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="8 6"/>
+<text x="588" y="615" font-size="20" fill="#475569" text-anchor="start">Partial or stub</text>
+</svg>

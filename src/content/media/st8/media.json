@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "file": "data-link",
+      "kind": "diagram",
+      "caption": {
+        "zh": "整合數據鏈：單一無線電傳輸遙測與兩路影像",
+        "en": "Integrated data link: telemetry and two video streams over one radio"
+      },
+      "alt": {
+        "zh": "資料流圖：機上飛控、機載電腦與兩台相機，經 wfb-ng 5 GHz 無線電連到地面接收機，再以 UDP 送到地面站顯示影像與遙測。",
+        "en": "Data flow diagram: the flight controller, companion computer and two cameras connect over a wfb-ng 5 GHz radio link to a ground receiver, which forwards video and telemetry to the ground station over UDP."
+      }
+    }
+  ]
+}
