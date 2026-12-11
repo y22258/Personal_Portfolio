@@ -2,7 +2,7 @@
 // Build command: npm run build  ·  Deploy command: npx wrangler deploy
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "personal-profolio",
+  "name": "personal-portfolio",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist"
