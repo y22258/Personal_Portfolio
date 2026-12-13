@@ -7,18 +7,19 @@ import { CHAPTERS, domOf } from '../content'
 import { MODES } from '../content/constants'
 import { T } from '../i18n'
 import { useUI, type Prompt } from '../store'
+import { theme } from '../theme'
 import { initMusic, setMusicStyle } from '../audio/music'
 import { closeOverlay, endTour, freeRoam, openKiosk, openShop, tourLen, tourStop, walkTo } from './actions'
 import { buildPlayer, characterReady, loadCharacters } from './character'
 import { LEGACY_LIGHT } from './colorspace'
-import { cyl, mat } from './gfx'
+import { cyl, mat, signMats } from './gfx'
 import { HEROES, afterMove, cycleHero, endLounge, heroMove, lounging, setHero, tickHero } from './hero'
 import { avoid, simulate } from './movement'
 import { clearNav, navDirection, navRoute } from './nav'
 import { spawn } from './particles'
 import { CELL, SKY_FOG, SKY_KNOWN, cam, camera, explored, hero, keys, markExplored, nav, player, scene } from './state'
 import { KNOWN_END, chapterAtS, nCh, pathX, sOf } from './trail'
-import { buildWorld, ensureChunks, gates, groundColorAt, kiosks, shops } from './world'
+import { buildWorld, ensureChunks, gates, kiosks, shops } from './world'
 
 const ui = () => useUI.getState()
 
@@ -42,6 +43,15 @@ scene.add(fill, fill.target)
 /** The lamp the walker carries into the fog. */
 const lantern = new THREE.PointLight('#FFD98A', 0, 16, 1.6)
 scene.add(lantern)
+/** 暗房 (dark theme): the window of the shop you are next to glows warm. */
+const shopLight = new THREE.PointLight('#FFD38A', 0, 14, 1.4)
+scene.add(shopLight)
+/** 0 = day, 1 = night; eases toward the chosen theme so the street dims like a lamp, not a cut. */
+let nightK = theme() === 'dark' ? 1 : 0
+const NIGHT_SKY = new THREE.Color('#0B0907')
+const NIGHT_FOG = new THREE.Color('#050403')
+const dayCol = new THREE.Color()
+const shopPos = new THREE.Vector3()
 /** Little stage under the character on the select screen. */
 const ped = new THREE.Group()
 ped.visible = false
@@ -186,6 +196,10 @@ function m2w(px: number, py: number) {
   return { x: player.x + (px - mini!.width / 2) / sc, z: player.z + (py - mini!.height * 0.62) / sc }
 }
 
+/** Mini-map colours from the 礦燈工坊 tokens, per theme. */
+const MINI_DARK = { bg: '#0B0907', ground: '#14110E', road: '#2A241E', shop: '#4F483F', visited: '#EBC47A', kiosk: '#A59A88', me: '#F3E9D2', flame: '#EBC47A', label: '#A59A88' }
+const MINI_DAY = { bg: '#D9D1BC', ground: '#E6DFCE', road: '#C4B9A0', shop: '#7A715F', visited: '#C98A2B', kiosk: '#4A433A', me: '#1F1C17', flame: '#C98A2B', label: '#4A433A' }
+
 function drawMini() {
   if (!mini || !mctx) return
   const c = mctx
@@ -193,7 +207,8 @@ function drawMini() {
   const H = mini.height
   const sc = W / MINI_SPAN
   const { bm, visited } = ui()
-  c.fillStyle = '#5E6470'
+  const P = theme() === 'dark' ? MINI_DARK : MINI_DAY
+  c.fillStyle = P.bg
   c.fillRect(0, 0, W, H)
   const x0 = player.x - MINI_SPAN / 2
   const z0 = player.z - MINI_SPAN * 0.62
@@ -201,10 +216,10 @@ function drawMini() {
     for (let gz = Math.floor(z0 / CELL); gz <= Math.ceil((z0 + MINI_SPAN) / CELL); gz++) {
       if (!explored.has(gx + ',' + gz)) continue
       const [mx, my] = w2m(gx * CELL, gz * CELL)
-      c.fillStyle = groundColorAt(-(gz + 0.5) * CELL)
+      c.fillStyle = P.ground
       c.fillRect(Math.floor(mx), Math.floor(my), Math.ceil(CELL * sc) + 1, Math.ceil(CELL * sc) + 1)
     }
-  c.strokeStyle = '#D8C3A0'
+  c.strokeStyle = P.road
   c.lineWidth = 3
   c.beginPath()
   let first = true
@@ -228,23 +243,23 @@ function drawMini() {
     const hi = !!bm && sh.th.doms.includes(bm)
     if (!explored.has(gx + ',' + gz) && !hi) continue
     const [x, y] = w2m(sh.pos.x, sh.pos.z)
-    c.fillStyle = hi ? domOf(bm).color : '#2B1D2E'
+    c.fillStyle = hi ? domOf(bm).color : P.shop
     c.fillRect(x - 3.5, y - 3.5, 7, 7)
     if (sh.th.books.some((b) => visited.includes(b.id))) {
-      c.fillStyle = '#F2B33D'
+      c.fillStyle = P.visited
       c.fillRect(x - 1.5, y - 1.5, 3, 3)
     }
   }
   for (const [k, kk] of Object.entries(kiosks)) {
     const [x, y] = w2m(kk.pos.x, kk.pos.z)
-    c.fillStyle = k === 'catalog' ? '#F2B33D' : '#2F6E5E'
+    c.fillStyle = k === 'catalog' ? P.kiosk : P.shop
     c.fillRect(x - 4, y - 3, 8, 6)
   }
   // The planned route (not just a straight line to the target).
   const route = navRoute()
   if (route.length) {
     const [px, py] = w2m(player.x, player.z)
-    c.strokeStyle = '#F4EBDD'
+    c.strokeStyle = P.me
     c.setLineDash([3, 3])
     c.lineWidth = 1.5
     c.beginPath()
@@ -255,15 +270,15 @@ function drawMini() {
   }
   for (const l of hero.lanterns) {
     const [x, y] = w2m(l.x, l.z)
-    c.fillStyle = '#FFE08A'
+    c.fillStyle = P.flame
     c.fillRect(x - 2, y - 2, 4, 4)
   }
   const [px, py] = w2m(player.x, player.z)
   c.save()
   c.translate(px, py)
   c.rotate(-player.heading + Math.PI)
-  c.fillStyle = '#C8553D'
-  c.strokeStyle = '#2B1D2E'
+  c.fillStyle = P.me
+  c.strokeStyle = P.bg
   c.lineWidth = 1.5
   c.beginPath()
   c.moveTo(0, -6)
@@ -273,7 +288,7 @@ function drawMini() {
   c.fill()
   c.stroke()
   c.restore()
-  c.fillStyle = '#F4EBDD'
+  c.fillStyle = P.label
   c.font = '11px "Noto Sans TC", sans-serif'
   c.textAlign = 'center'
   c.fillText(T('↑ 未知', '↑ unknown'), W / 2, 13)
@@ -402,11 +417,34 @@ function step(now: number) {
   const fog = scene.fog as THREE.Fog
   fog.near = 55 - 50 * f
   fog.far = 120 - 92 * f
-  fog.color.copy(SKY_KNOWN).lerp(SKY_FOG, f)
+  nightK += ((theme() === 'dark' ? 1 : 0) - nightK) * Math.min(1, dt * 1.6)
+  const nk = nightK
+  dayCol.copy(SKY_KNOWN).lerp(SKY_FOG, f)
+  fog.color.copy(NIGHT_SKY).lerp(NIGHT_FOG, f)
+  fog.color.lerp(dayCol, 1 - nk)
   ;(scene.background as THREE.Color).copy(fog.color)
-  hemi.intensity = (0.52 - 0.12 * f) * LEGACY_LIGHT
-  sun.intensity = (0.5 - 0.3 * f) * LEGACY_LIGHT
-  lantern.intensity = 1.6 * f * LEGACY_LIGHT
+  hemi.intensity = ((0.52 - 0.12 * f) * (1 - nk) + 0.075 * nk) * LEGACY_LIGHT
+  sun.intensity = ((0.5 - 0.3 * f) * (1 - nk) + 0.05 * nk) * LEGACY_LIGHT
+  lantern.intensity = Math.max(1.6 * f, 2.4 * nk) * LEGACY_LIGHT
+  lantern.distance = 16 + 6 * nk
+  // Signs are unlit materials: dim them at night so only the lamps glow.
+  const signK = 1 - 0.6 * nk
+  for (const m of signMats) m.color.setScalar(signK)
+  // The nearest shop's window glows while you stand near it.
+  let shopNear: (typeof shops)[number] | null = null
+  let shopD = 16
+  for (const sh of shops) {
+    const d = Math.hypot(player.x - sh.approach.x, player.z - sh.approach.z)
+    if (d < shopD) {
+      shopD = d
+      shopNear = sh
+    }
+  }
+  if (shopNear) {
+    shopPos.set(shopNear.approach.x, 2.2, shopNear.approach.z).lerp(tmpV.set(shopNear.pos.x, 2.2, shopNear.pos.z), 0.35)
+    shopLight.position.copy(shopPos)
+  }
+  shopLight.intensity = shopNear ? 3.2 * nk * Math.min(1, (16 - shopD) / 6) * LEGACY_LIGHT : 0
   lantern.position.set(player.x + Math.sin(player.heading) * 1.4, 2.4, player.z + Math.cos(player.heading) * 1.4)
   if (player.lamp) player.lamp.material = mat(f > 0.2 ? '#FFF2C4' : '#FFE7A8')
   // Snap the shadow camera to whole shadow-map texels so shadow edges don't shimmer as the walker moves.
@@ -462,7 +500,7 @@ function step(now: number) {
     // Landscape phone: the class panel takes the right half, so aim to the right and the character sits on the left.
     const side = !tall && window.innerHeight <= 500 ? 2.4 : 0
     camera.lookAt(player.x + Math.cos(a) * side, tall ? -0.7 : 0.85, player.z - Math.sin(a) * side)
-    fill.intensity = 0.6 * LEGACY_LIGHT
+    fill.intensity = (0.6 - 0.32 * nk) * LEGACY_LIGHT
   } else if (introCam.t >= 0 && introCam.t < INTRO_CAM_DUR) {
     introCam.t += dt
     const k = ease(Math.min(1, introCam.t / INTRO_CAM_DUR))
@@ -658,9 +696,9 @@ async function boot() {
   })
   bindCanvas(renderer.domElement)
   camera.position.set(player.x + Math.sin(cam.yaw) * cam.dist, 12, player.z + Math.cos(cam.yaw) * cam.dist)
-  cyl(1.7, 1.9, 0.14, '#2B1D2E', 0, 0, 0, ped, 20)
-  cyl(1.55, 1.55, 0.1, '#F4EBDD', 0, 0.13, 0, ped, 20)
-  cyl(1.2, 1.2, 0.02, '#F2B33D', 0, 0.22, 0, ped, 20)
+  cyl(1.7, 1.9, 0.14, '#1F1C17', 0, 0, 0, ped, 20)
+  cyl(1.55, 1.55, 0.1, '#D9D1BC', 0, 0.13, 0, ped, 20)
+  cyl(1.2, 1.2, 0.02, '#C4B9A0', 0, 0.22, 0, ped, 20)
 
   initMusic()
   useUI.subscribe((s, prev) => {

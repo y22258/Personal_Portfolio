@@ -8,6 +8,7 @@ import { PROFILE } from './content'
 import { LANG, T } from './i18n'
 import { CatalogBody } from './ui/Catalog'
 import { LangToggle } from './ui/LangToggle'
+import { ThemeToggle } from './ui/ThemeToggle'
 import './styles.css'
 
 export function CatalogPage({ noWebGL = false }: { noWebGL?: boolean }) {
@@ -22,10 +23,13 @@ export function CatalogPage({ noWebGL = false }: { noWebGL?: boolean }) {
           <p className="todo">{T('這個瀏覽器不支援 3D，所以先顯示圖書目錄。', 'This browser can\'t show 3D, so here is the catalogue instead.')}</p>
         ) : (
           <a className="btn primary" href={'./?lang=' + LANG}>
-            {T('▶ 走進書店街', '▶ Walk into the Bookstreet')}
+            {T('走進書店街', 'Walk into the Bookstreet')}
           </a>
         )}
-        <LangToggle className="btn sm cp-lang" />
+        <div className="cp-tools">
+          <LangToggle className="unlit-btn" />
+          <ThemeToggle />
+        </div>
       </header>
       <div className="sheet">
         <CatalogBody />

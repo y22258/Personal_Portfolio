@@ -1,10 +1,12 @@
 // Cloudflare Workers deployment: serve the static build in ./dist (no server code).
-// Build command: npm run build  ·  Deploy command: npx wrangler deploy
+// Build command: npm run build  ·  Deploy command: npx wrangler deploy (main) / npx wrangler preview (other branches)
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "personal-portfolio",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist"
-  }
+  },
+  // Non-main branches run `npx wrangler preview`, which needs this block (it may stay empty).
+  "previews": {}
 }

@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { CHAPTERS, CONTACT, INTERESTS, PROFILE, THEMES, chIdx, chapterName, domOf, has, spineColor, themeById } from '../content'
 import { PACK_NAMES } from '../content/constants'
 import { closeOverlay, goContact, goFog, goNextShop, gotoShop, openCatalog, openShop } from '../engine/actions'
-import { shops } from '../engine/world'
 import { T } from '../i18n'
 import { useUI } from '../store'
 import { CatalogBody } from './Catalog'
@@ -111,12 +110,10 @@ function ShopSheet() {
   const bi = shop.bi
   const st = th.books[bi]
   const nextTh = THEMES[THEMES.indexOf(th) + 1]
-  const color = shops.find((s) => s.id === th.id)?.color
 
   return (
     <Sheet
       labelledBy="shopTitle"
-      headerStyle={{ background: color }}
       header={
         <>
           <span className="k">
@@ -251,7 +248,6 @@ function ContactSheet() {
     <Sheet
       labelledBy="ctTitle"
       wide={false}
-      headerStyle={{ background: '#F2B33D' }}
       header={
         <>
           <span className="k">{T('已知的路的盡頭', 'Where the known road ends')}</span>
@@ -314,10 +310,9 @@ function PackSheet() {
   return (
     <Sheet
       labelledBy="packTitle"
-      headerStyle={{ background: '#C8553D', color: '#F4EBDD' }}
       header={
         <>
-          <span className="k" style={{ color: '#F4EBDD' }}>
+          <span className="k">
             {PACK_NAMES[level - 1]}
             {T('・走到哪一章，背包裡就多一樣', ' · every chapter adds something to the pack')}
           </span>
