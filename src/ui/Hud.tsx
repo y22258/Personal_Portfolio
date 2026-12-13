@@ -14,7 +14,8 @@ import { T } from '../i18n'
 import { useUI } from '../store'
 import { NowPlaying, siteName } from './common'
 import { LangToggle } from './LangToggle'
-import { PixelIcon } from './pixel'
+import { ThemeToggle } from './ThemeToggle'
+import { LineIcon } from './icons'
 import { packTitle } from './Sheets'
 import { isTouch, useCompact } from './useCompact'
 
@@ -35,8 +36,11 @@ function DesktopHud() {
           <b>{siteName()}</b>
           <span>{PROFILE.role}</span>
         </div>
-        <EntryButtons />
-        <LangToggle />
+        <div className="top-tools">
+          <EntryButtons />
+          <LangToggle />
+          <ThemeToggle />
+        </div>
       </div>
       <div className="hud row2">
         <Chapters />
@@ -61,14 +65,14 @@ function EntryButtons({ after }: { after?: () => void }) {
   }
   return (
     <div className="bar">
-      <button type="button" className="btn primary" onClick={then(startTour)}>
-        {T('▶ 完整旅程', '▶ Full tour')}
+      <button type="button" className="btn" onClick={then(startTour)}>
+        {T('完整旅程', 'Full tour')}
       </button>
       <button type="button" className="btn" onClick={then(freeRoam)}>
-        {T('◆ 自由探索', '◆ Explore freely')}
+        {T('自由探索', 'Explore freely')}
       </button>
-      <button type="button" className="btn gold" onClick={then(openCatalog)}>
-        {T('■ 圖書目錄', '■ Catalogue')}
+      <button type="button" className="btn" onClick={then(openCatalog)}>
+        {T('圖書目錄', 'Catalogue')}
       </button>
       <button type="button" className="btn" onClick={then(openContact)}>
         {T('✉ 聯絡我・履歷', '✉ Contact · Résumé')}
@@ -213,7 +217,7 @@ function PackCard() {
         <small>{PACK_NAMES[level - 1]}</small>
       </h3>
       <div className="row-btns">
-        <button type="button" className="btn sm primary" aria-disabled={cooldown > 0} onClick={heroMove}>
+        <button type="button" className="btn sm" aria-disabled={cooldown > 0} onClick={heroMove}>
           {abilityText(cooldown)}
         </button>
         <button type="button" className="btn sm" onClick={openPack}>
@@ -317,7 +321,7 @@ function CompactHud() {
       )}
       <div className="hud m-bottom">
         <button type="button" className="btn primary m-ability" aria-disabled={cooldown > 0} onClick={heroMove}>
-          <PixelIcon name={heroKey} size={22} />
+          <LineIcon name={heroKey} />
           {abilityText(cooldown, true)}
         </button>
         <button type="button" className="btn m-menu-btn" aria-haspopup="dialog" onClick={() => setMenu(true)}>
@@ -354,7 +358,8 @@ function MenuSheet({ onClose }: { onClose: () => void }) {
             </span>
             <h2 id="menuTitle">{T('選單', 'Menu')}</h2>
           </div>
-          <LangToggle />
+          <LangToggle className="unlit-btn" />
+          <ThemeToggle />
           <button type="button" className="btn sm m-menu-close" onClick={onClose}>
             {T('關閉', 'Close')}
           </button>

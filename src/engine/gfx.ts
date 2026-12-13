@@ -121,7 +121,7 @@ function textTexture(text: string, bg: string, fg: string, w: number, h: number)
   ctx.textBaseline = 'middle'
   let size = Math.floor(h * 0.56)
   do {
-    ctx.font = size + 'px DotGothic16, "Noto Sans TC", sans-serif'
+    ctx.font = '500 ' + size + 'px "Noto Sans TC", sans-serif'
     size -= 2
   } while (ctx.measureText(text).width > w * 0.92 && size > 10)
   ctx.fillText(text, w / 2, h / 2 + 2)
@@ -130,6 +130,9 @@ function textTexture(text: string, bg: string, fg: string, w: number, h: number)
   t.minFilter = THREE.LinearFilter
   return t
 }
+
+/** Every sign's material, so the night theme can dim them together. */
+export const signMats: THREE.MeshBasicMaterial[] = []
 
 export function signPlane(
   text: string,
@@ -143,10 +146,9 @@ export function signPlane(
   z: number,
   ry = 0,
 ) {
-  const m = new THREE.Mesh(
-    new THREE.PlaneGeometry(w, h),
-    new THREE.MeshBasicMaterial({ map: textTexture(text, bg, fg, 512, Math.round((512 * h) / w)), fog: true }),
-  )
+  const sm = new THREE.MeshBasicMaterial({ map: textTexture(text, bg, fg, 512, Math.round((512 * h) / w)), fog: true })
+  signMats.push(sm)
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), sm)
   m.position.set(x, y, z)
   m.rotation.y = ry
   parent.add(m)
